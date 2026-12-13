@@ -230,24 +230,47 @@ export default function App({ data }: { data: Dataset }) {
         </div>
 
         <div className={styles.topbarActions}>
-          <a href="/guide/" className={styles.guideLink} aria-label="申込みガイド">
-            <svg
-              className={styles.guideIcon}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 7v14" />
-              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-            </svg>
-            <span>
-              <span className={styles.guideLinkLong}>申込み</span>ガイド
-            </span>
-          </a>
+          <div className={styles.topbarLinks}>
+            <a href="/ai/" className={styles.headerLink} aria-label="AI連携ガイド">
+              <svg
+                className={styles.headerLinkIcon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                <path d="M20 3v4" />
+                <path d="M22 5h-4" />
+                <path d="M4 17v2" />
+                <path d="M5 18H3" />
+              </svg>
+              <span>
+                AI<span className={styles.headerLinkLong}>連携</span>
+              </span>
+            </a>
+            <a href="/guide/" className={styles.headerLink} aria-label="申込みガイド">
+              <svg
+                className={styles.headerLinkIcon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14" />
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+              </svg>
+              <span>
+                <span className={styles.headerLinkLong}>申込み</span>ガイド
+              </span>
+            </a>
+          </div>
           <ThemeToggle />
         </div>
       </header>
