@@ -166,7 +166,7 @@ for (const [device, viewport] of [
       expect(linkBox!.x + linkBox!.width).toBeLessThanOrEqual(toggleBox!.x);
       expect(Math.abs(linkBox!.y + linkBox!.height / 2 - (toggleBox!.y + toggleBox!.height / 2))).toBeLessThanOrEqual(2);
     } else {
-      // モバイル（iPhone SE 幅 375px）では時点ピルの右隣にガイドが並び、時点ピルは1行に収まる。
+      // モバイル（iPhone SE 幅 375px）では時点ピルの右側にガイドが並び、時点ピルは1行に収まる。
       expect(infoBox!.x + infoBox!.width).toBeLessThanOrEqual(linkBox!.x);
       expect(Math.abs(linkBox!.y + linkBox!.height / 2 - (infoBox!.y + infoBox!.height / 2))).toBeLessThanOrEqual(2);
       expect(infoBox!.height).toBeLessThanOrEqual(32);
@@ -178,4 +178,44 @@ for (const [device, viewport] of [
     await expect(page).toHaveURL(/\/guide\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市の保育園 申込み・保活ガイド');
   });
+
+  test(`${device}で地図アプリのヘッダーから AI 連携ガイドへ移れる`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const banner = page.getByRole('banner');
+    const link = banner.getByRole('link', { name: 'AI連携ガイド' });
+    const [aiBox, guideBox, infoBox] = await Promise.all([
+      link.boundingBox(),
+      banner.getByRole('link', { name: '申込みガイド' }).boundingBox(),
+      banner.getByRole('button', { name: /空き情報と出典の詳細/ }).boundingBox(),
+    ]);
+    expect(aiBox!.x + aiBox!.width).toBeLessThanOrEqual(guideBox!.x);
+    expect(Math.abs(aiBox!.y + aiBox!.height / 2 - (guideBox!.y + guideBox!.height / 2))).toBeLessThanOrEqual(2);
+    if (device === 'モバイル') {
+      // 時点ピルは AI リンクより左に収まり、1行のまま。
+      expect(infoBox!.x + infoBox!.width).toBeLessThanOrEqual(aiBox!.x);
+      expect(infoBox!.height).toBeLessThanOrEqual(32);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expectAccessible(page, ['header:has(h1)']);
+
+    await link.click();
+    await expect(page).toHaveURL(/\/ai\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('AI エージェントで大阪市の保育施設を探す');
+  });
 }
+
+test('360px 幅でもヘッダーのリンクと時点ピルが1行に収まり横スクロールしない', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  const banner = page.getByRole('banner');
+  const [aiBox, guideBox, infoBox] = await Promise.all([
+    banner.getByRole('link', { name: 'AI連携ガイド' }).boundingBox(),
+    banner.getByRole('link', { name: '申込みガイド' }).boundingBox(),
+    banner.getByRole('button', { name: /空き情報と出典の詳細/ }).boundingBox(),
+  ]);
+  expect(infoBox!.x + infoBox!.width).toBeLessThanOrEqual(aiBox!.x);
+  expect(aiBox!.x + aiBox!.width).toBeLessThanOrEqual(guideBox!.x);
+  expect(infoBox!.height).toBeLessThanOrEqual(32);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
