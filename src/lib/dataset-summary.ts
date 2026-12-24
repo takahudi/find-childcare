@@ -1,4 +1,16 @@
-import type { Dataset } from '../schema';
+import type { Dataset } from '../schema.ts';
+import { vacancyCount } from './vacancy.ts';
+
+export function wardVacancies(data: Dataset) {
+  const counts = new Map(data.wards.map((w) => [w.id, { total: 0, open: 0 }]));
+  for (const facility of data.facilities) {
+    const count = counts.get(facility.ward);
+    if (!count) continue;
+    count.total++;
+    if (vacancyCount(facility, []) > 0) count.open++;
+  }
+  return data.wards.map((ward) => ({ ward, ...counts.get(ward.id)! }));
+}
 
 export function summarizeDataset(data: Dataset) {
   const wardNames = data.wards.map((w) => w.name);

@@ -33,10 +33,8 @@ for (const [name, viewport, headingAccent] of [
       await expect(page.getByRole('article')).toHaveCount(0);
       await expect(page.getByRole('heading', { level: 1, name: '大阪市の保育園 空き状況マップ' })).toBeVisible();
       await expect(page.getByRole('status')).toHaveText('施設データを読み込んでいます…');
-      await expect(page.locator('.loading-card')).toHaveCount(4);
-      await expect(page.locator('.loading-cards')).toHaveCSS('opacity', '1');
-      await expect(page.locator('.loading-card').first()).toBeVisible();
-      await expect(page.locator('.loading-overview')).toHaveCount(0);
+      await expect(page.locator('.loading-overview li a')).toHaveCount(24);
+      await expect(page.locator('.loading-overview')).toHaveCSS('opacity', '1');
       await expect(page.getByRole('heading', { level: 1 }).locator('span')).toHaveCSS('color', headingAccent);
       await expectAccessible(page);
     } finally {
@@ -157,9 +155,12 @@ test('JavaScriptが無効でも表示に必要な設定を案内する', async (
     const page = await context.newPage();
     await page.goto(baseURL!);
     await expect(page.locator('noscript')).toBeVisible();
-    await expect(page.locator('noscript > p')).toHaveText('施設の空き状況を表示するには JavaScript を有効にしてください。');
-    await expect(page.locator('noscript li a')).toHaveCount(24);
-    await expect(page.locator('noscript').getByRole('link', { name: /申込みガイド/ })).toHaveAttribute('href', '/guide/');
+    await expect(page.locator('noscript > p')).toHaveText('地図と絞り込みを使うには JavaScript を有効にしてください。');
+    await expect(page.locator('.loading-overview li a')).toHaveCount(24);
+    await expect(page.locator('.loading-overview').getByRole('link', { name: /申込みガイド/ })).toHaveAttribute(
+      'href',
+      '/guide/',
+    );
   } finally {
     await context.close();
   }

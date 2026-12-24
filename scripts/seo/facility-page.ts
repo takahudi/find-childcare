@@ -7,7 +7,7 @@ import { formatMonthFull, formatVacancyChangeBadge, vacancyChange } from '../../
 import {
   LEGEND,
   admissionLabel,
-  appUrl,
+  mapLink,
   facilityPath,
   formatHours,
   hiddenText,
@@ -164,6 +164,24 @@ function renderVacancyHistory(facility: Facility, ward: Ward): string {
           </div>`;
 }
 
+function renderWardAlternatives(facility: Facility, ward: Ward, facilities: readonly Facility[]): string {
+  const full = AGES.filter((age) => facility.vacancies[age] === 0);
+  if (!full.length) return '';
+  const others = facilities.filter((f) => f.ward === ward.id && f.id !== facility.id);
+  const links = full.map((age) => {
+    const count = others.filter((f) => vacancyCount(f, [age]) > 0).length;
+    const label = `${age}歳：${count}施設`;
+    if (!count) return `<li>${label}</li>`;
+    const href = `${mapLink(ward)}&age=${age}&open=1`;
+    return `<li><a href="${escapeHtml(href)}">${label}</a></li>`;
+  });
+  return `<div class="detail-subsection">
+              <h3>この施設で空きがない年齢の候補</h3>
+              <p class="section-note">${escapeHtml(ward.name)}で空きがある施設数です。共有枠も対象年齢ごとに含みます。</p>
+              <ul class="age-alternatives">${links.join('')}</ul>
+            </div>`;
+}
+
 function renderNearbySection(ward: Ward, nearby: readonly NearbyFacility[]): string {
   if (nearby.length === 0) return '';
   const items = nearby.map(({ facility: f, distance }) => {
@@ -269,7 +287,7 @@ export function renderFacilityPageBody(
           }
           ${expiry ? `<p class="expiry" role="note" data-admission-date="${ward.admissionDate}" hidden>${escapeHtml(expiry)}</p>` : ''}
           <div class="hero-cta">
-            <a class="cta" href="${escapeHtml(appUrl(ward, facility))}"><span aria-hidden="true">📍</span>地図でこの施設を見る</a>
+            <a class="cta" href="${escapeHtml(mapLink(ward, facility))}"><span aria-hidden="true">📍</span>地図でこの施設を見る</a>
             <a class="cta-secondary" href="${escapeHtml(wardPath(ward))}">${wardName}の一覧へ戻る</a>
           </div>
           <p class="hero-note">空き人数は月1回の公表値です。申込み前に${isKigyo ? '施設' : `${wardName}役所または施設`}へご確認ください。</p>
@@ -284,6 +302,7 @@ export function renderFacilityPageBody(
               <tbody><tr>${vacancyCells(facility)}</tr></tbody>
             </table>
             ${LEGEND}
+            ${renderWardAlternatives(facility, ward, openFacilities ?? data.facilities)}
             ${renderVacancyHistory(facility, ward)}
           </div>
         </section>

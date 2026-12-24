@@ -125,7 +125,10 @@ describe('施設ページ', () => {
     });
     const body = renderFacilityPageBody(datasetWith([rich, neighbor]), rich, kita);
     expect(body).toContain('<h1 id="facility-heading">テスト保育園の空き状況</h1>');
-    expect(body).toContain('href="/?ward=kita&amp;facility=kita-rich"');
+    expect(body).toContain('href="/#map?ward=kita&amp;facility=kita-rich"');
+    expect(body).toContain('href="/#map?ward=kita&amp;age=1&amp;open=1">1歳：1施設</a>');
+    expect(body).toContain('<li>3歳：0施設</li>');
+    expect(body).not.toContain('2歳：');
     expect(body).toContain('href="/kita/"');
     expect(body).toContain('クラス年齢別の定員内訳');
     expect(body).toContain('<td>3<span class="capacity-unit">人</span></td>');

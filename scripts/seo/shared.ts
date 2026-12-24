@@ -9,10 +9,14 @@ export const GUIDE_PATH = '/guide/';
 
 export const AI_GUIDE_PATH = '/ai/';
 
-export const facilityPath = (facility: Pick<Facility, 'id'>) => `/facility/${encodeURIComponent(facility.id)}/`;
+export { facilityPath } from '../../src/lib/facility-path.ts';
 
-export const appUrl = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) =>
-  `/?ward=${encodeURIComponent(ward.id)}${facility ? `&facility=${encodeURIComponent(facility.id)}` : ''}`;
+const mapQuery = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) =>
+  `?ward=${encodeURIComponent(ward.id)}${facility ? `&facility=${encodeURIComponent(facility.id)}` : ''}`;
+
+export const appUrl = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) => `/${mapQuery(ward, facility)}`;
+
+export const mapLink = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) => `/#map${mapQuery(ward, facility)}`;
 
 /** "2026-12-01" → "2026年12月入所" */
 export function admissionLabel(ward: Pick<Ward, 'admissionDate'>): string {

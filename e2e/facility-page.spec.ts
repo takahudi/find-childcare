@@ -27,6 +27,15 @@ test('施設ページは JavaScript なしで詳細情報と構造化データ�
   await expectOgImage(request, html);
 });
 
+test('満員の年齢から同じ区の空き施設だけを開ける', async ({ page }) => {
+  const full = data.facilities.find((f) => f.ward === 'kita' && f.vacancies[0] === 0)!;
+  const count = data.facilities.filter((f) => f.ward === 'kita' && (f.vacancies[0] ?? 0) > 0).length;
+  await page.goto(`/facility/${full.id}/`);
+  await page.getByRole('link', { name: `0歳：${count}施設`, exact: true }).click();
+  await expect(page).toHaveURL(/\/\?ward=kita&age=0&open=1$/);
+  await expect(page.getByRole('article')).toHaveCount(count);
+});
+
 test('区ページから施設ページへ移動し、詳細確認・地図アプリ起動までできる', async ({ page }) => {
   const cspViolations: string[] = [];
   page.on('console', (message) => {

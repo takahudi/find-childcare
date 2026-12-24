@@ -81,8 +81,8 @@ describe('区ページ', () => {
 
   it('アプリと施設詳細ページへのリンクを出力する', () => {
     const body = renderWardPageBody(single([base]), ward);
-    expect(body).toContain('href="/?ward=kita"');
-    expect(body).toContain(`href="/?ward=kita&amp;facility=${base.id}"`);
+    expect(body).toContain('href="/#map?ward=kita"');
+    expect(body).toContain(`href="/#map?ward=kita&amp;facility=${base.id}"`);
     expect(body).toContain(`href="/facility/${base.id}/"`);
   });
 
