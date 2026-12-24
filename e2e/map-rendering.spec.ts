@@ -97,7 +97,7 @@ test('選択・並べ替え・自宅の変更では全施設のデータを再�
   await context.setGeolocation({ latitude: 34.6937, longitude: 135.5023 });
   const before = await page.evaluate(() => ({ ...window.pinSourceLoads }));
   expect(before['facility-pins']).toBeGreaterThan(0);
-  await page.locator(`article[data-facility-id="${data.facilities[0].id}"]`).getByRole('heading').click();
+  await page.locator(`article[data-facility-id="${data.facilities[0].id}"]`).getByRole('list', { name: '分類' }).click();
   await expectSelectedPinCount(page, 1);
   const after = await page.evaluate(() => ({ ...window.pinSourceLoads }));
   expect(after['facility-pins']).toBe(before['facility-pins']);

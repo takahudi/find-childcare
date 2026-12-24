@@ -195,12 +195,12 @@ test('閉じた詳細は別のカードを選んでから選び直すと再び�
   await expectPinProbe(page);
   const [first, second] = data.facilities;
   const card = (id: string) => page.locator('article[data-facility-id="' + id + '"]');
-  await card(first.id).getByRole('heading').click();
+  await card(first.id).getByRole('list', { name: '分類' }).click();
   await expect(page.getByRole('group', { name: '施設の詳細' })).toContainText(first.name);
   await page.locator('section[aria-label="地図"]').getByRole('button', { name: 'Close popup' }).click();
-  await card(second.id).getByRole('heading').click();
+  await card(second.id).getByRole('list', { name: '分類' }).click();
   await expect(page.getByRole('group', { name: '施設の詳細' })).toContainText(second.name);
-  await card(first.id).getByRole('heading').click();
+  await card(first.id).getByRole('list', { name: '分類' }).click();
   await expect(page.getByRole('group', { name: '施設の詳細' })).toContainText(first.name);
 });
 
@@ -661,7 +661,7 @@ test('mobile: 地図で施設を選択した状態で自宅ピンをタップす
     await expect(page.locator('article[aria-current="true"]')).toHaveCount(0);
 
     // 同じ施設をリストから選び直しても古いピン留めが復活しない。
-    await page.locator(`article[data-facility-id="${facility.id}"]`).getByRole('heading').tap();
+    await page.locator(`article[data-facility-id="${facility.id}"]`).getByRole('list', { name: '分類' }).tap();
     await expect(page.locator('article[aria-current="true"]')).toHaveAttribute('data-facility-id', facility.id);
     await expect(page.getByRole('region', { name: '地図で選択中の施設', exact: true })).toHaveCount(0);
   } finally {

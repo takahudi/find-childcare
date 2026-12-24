@@ -129,14 +129,29 @@
   font-size: 0.78rem;
 }
 
-.cardSelectBtn {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
+.cardNameLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cardNameLink::after {
+  content: '';
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+}
+
+.cardNameLink:hover,
+.cardNameLink:focus-visible {
+  text-decoration: underline;
 }
 
 .cardKana {
@@ -303,14 +318,14 @@
   font-size: 0.8rem;
 }
 
-.cardExternalLinks {
+.cardDetailLinks {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
   font-size: 0.8rem;
 }
 
-.cardExternalLinks a,
+.cardDetailLinks a,
 .cardMapBtn,
 .cardDetailsBtn {
   display: inline-flex;

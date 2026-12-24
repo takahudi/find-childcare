@@ -74,12 +74,26 @@ test('施設のカードが表示される', async ({ page }) => {
   expect(await cards.count()).toBeGreaterThan(0);
 });
 
-test('施設名のボタンからキーボードでカードを選択できる', async ({ page }) => {
+test('施設名からキーボードで施設ページを開ける', async ({ page }) => {
   const card = page.getByRole('region', { name: '施設一覧' }).getByRole('article').first();
-  const select = card.getByRole('heading', { level: 2 }).getByRole('button');
-  await select.focus();
-  await page.keyboard.press('Enter');
-  await expect(card).toHaveAttribute('aria-current', 'true');
+  const id = await card.getAttribute('data-facility-id');
+  const link = card.getByRole('heading', { level: 2 }).getByRole('link');
+  await link.press('Enter');
+  await expect(page).toHaveURL(`/facility/${encodeURIComponent(id!)}/`);
+});
+
+test('スマホで詳細を展開してから施設名と同じ施設ページを開ける', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const card = page.getByRole('region', { name: '施設一覧' }).getByRole('article').first();
+  const link = card.getByRole('heading').getByRole('link');
+  const name = await link.innerText();
+  const href = await link.getAttribute('href');
+  await card.getByRole('button', { name: '詳細を見る' }).click();
+  await expect(page).toHaveURL('/');
+  const detail = card.getByRole('link', { name: '施設ページを見る' });
+  await expect(detail).toHaveAttribute('href', href!);
+  await detail.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${name}の空き状況`);
 });
 
 test('クラス年齢を選ぶと、その年齢を受け入れる施設と空きのある施設の件数に絞られる', async ({ page }) => {
@@ -690,7 +704,7 @@ const accessibilityStates: {
           .getByRole('cell')
           .filter({ hasText: `${group.ages.join('・')}歳` }),
       ).toHaveAttribute('title', `${group.ages.join('・')}歳: 空き${group.count}人（共有）`);
-      await facilityCard(page, facilities[0]).getByRole('heading').click();
+      await facilityCard(page, facilities[0]).getByRole('list', { name: '分類' }).click();
       await expect(facilityCard(page, facilities[0])).toHaveAttribute('aria-current', 'true');
     },
     scope: representativeCardScope,

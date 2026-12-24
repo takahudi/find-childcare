@@ -1,5 +1,6 @@
 import { memo, useId, useState } from 'react';
 import type { Facility, FacilityType } from '../../schema';
+import { facilityPath } from '../../lib/facility-path';
 import { formatDistance, walkMinutes } from '../../lib/geo';
 import { AGE_LABELS, vacancyCount } from '../../lib/vacancy';
 import { formatMonthFull, formatMonthShort, vacancyChange, vacancyTrend } from '../../lib/vacancy-history';
@@ -55,6 +56,7 @@ export const FacilityCard = memo(function FacilityCard({
   const nameId = useId();
   const detailsId = useId();
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const href = facilityPath(f);
   const total = vacancyCount(f, []);
   const shared = f.sharedVacancy;
   const { primaryLabel, detailLabel } = facilityTypeBadges(f.facilityType, f.detailType);
@@ -62,7 +64,7 @@ export const FacilityCard = memo(function FacilityCard({
   const trendAges = ages.length > 0 ? `（${ages.map((a) => AGE_LABELS[a]).join('・')}）` : '';
 
   return (
-    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- カード背景のクリックは補助操作とし、キーボードでは施設名のボタンから同じ選択を行う。
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- カード背景のクリックは補助操作とし、キーボードでは「地図で見る」から施設を選択できる。
     <article
       className={`${styles.card}${selected ? ` ${styles.cardSelected}` : ''}`}
       aria-labelledby={nameId}
@@ -86,16 +88,9 @@ export const FacilityCard = memo(function FacilityCard({
         </div>
         <h2 id={nameId} className={styles.cardTitle}>
           {rank !== null && <span className={styles.cardRank}>{rank}</span>}
-          <button
-            type="button"
-            className={styles.cardSelectBtn}
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect(f.id);
-            }}
-          >
+          <a href={href} className={styles.cardNameLink} onClick={(e) => e.stopPropagation()}>
             {f.name}
-          </button>
+          </a>
         </h2>
         {f.kana && <p className={styles.cardKana}>{f.kana}</p>}
         {f.licensing === 'unlicensed' && (
@@ -228,7 +223,7 @@ export const FacilityCard = memo(function FacilityCard({
           )}
           {f.note && <p className={styles.cardNote}>{f.note}</p>}
 
-          <div className={styles.cardExternalLinks}>
+          <div className={styles.cardDetailLinks}>
             {f.website && (
               <a
                 href={f.website}
@@ -252,6 +247,9 @@ export const FacilityCard = memo(function FacilityCard({
               onClick={(e) => e.stopPropagation()}
             >
               Googleマップ ↗
+            </a>
+            <a href={href} onClick={(e) => e.stopPropagation()}>
+              施設ページを見る →
             </a>
           </div>
         </div>

@@ -30,7 +30,7 @@ for (const [device, viewport] of [
     await expect(cards(page)).toHaveCount(count);
     const card = cards(page).nth(1);
     const id = await card.getAttribute('data-facility-id');
-    await card.getByRole('heading').click();
+    await card.getByRole('list', { name: '分類' }).click();
     await expect.poll(() => new URL(page.url()).searchParams.get('facility')).toBe(id);
     const url = new URL(page.url());
     expect(Object.fromEntries(url.searchParams)).toEqual({
@@ -250,10 +250,10 @@ test('mobile: カードの選択で一覧と画面をスクロールしない', 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const card = cards(page).nth(4);
-  const heading = card.getByRole('heading');
+  const badges = card.getByRole('list', { name: '分類' });
   await card.evaluate((node) => window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY - window.innerHeight + 160));
-  await expect(heading).toBeInViewport();
-  expect((await heading.boundingBox())!.y + (await heading.boundingBox())!.height).toBeLessThanOrEqual(
+  await expect(badges).toBeInViewport();
+  expect((await badges.boundingBox())!.y + (await badges.boundingBox())!.height).toBeLessThanOrEqual(
     (await viewToggle(page).boundingBox())!.y,
   );
   expect((await card.boundingBox())!.y + (await card.boundingBox())!.height).toBeGreaterThan(844);
@@ -262,7 +262,7 @@ test('mobile: カードの選択で一覧と画面をスクロールしない', 
   const before = await position();
   expect(before.window).toBeGreaterThan(0);
   const id = await card.getAttribute('data-facility-id');
-  await heading.click();
+  await badges.click();
   await expect(selected(page)).toHaveAttribute('data-facility-id', id!);
   await expect.poll(() => new URL(page.url()).searchParams.get('facility')).toBe(id);
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
@@ -300,7 +300,7 @@ for (const onlyOpen of [false, true]) {
     await page.goto('/');
     if (onlyOpen) await page.getByRole('checkbox', { name: '空きありのみ' }).check();
     const card = page.locator('article[data-facility-id="' + facility.id + '"]');
-    await card.getByRole('heading').click();
+    await card.getByRole('list', { name: '分類' }).click();
     await expect(selected(page)).toHaveAttribute('data-facility-id', facility.id);
     await expect.poll(() => new URL(page.url()).searchParams.get('facility')).toBe(facility.id);
     await page.getByRole('region', { name: '絞り込み' }).getByRole('button', { name: '0歳', exact: true }).click();
