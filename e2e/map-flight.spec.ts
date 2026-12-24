@@ -69,7 +69,7 @@ for (const delay of [100, 250, 400]) {
     expect(initial).not.toBeNull();
     await page
       .locator(`article[data-facility-id="${facilityId}"]`)
-      .getByRole('heading')
+      .getByRole('list', { name: '分類' })
       .evaluate((el) => {
         if (el instanceof HTMLElement) el.click();
       });
@@ -185,7 +185,7 @@ for (const last of ['facility', 'home']) {
     const select = () =>
       page
         .locator(`article[data-facility-id="${farthest.id}"]`)
-        .getByRole('heading')
+        .getByRole('list', { name: '分類' })
         .evaluate((el) => {
           if (el instanceof HTMLElement) el.click();
         });
@@ -275,7 +275,7 @@ test('保留中の施設選択は自宅を解除しても地図の表示時に�
   await openMap(page, true);
   await viewToggle(page).getByRole('button', { name: 'リスト', exact: true }).click();
   await locateWhileHidden(page);
-  await page.locator(`article[data-facility-id="${hiddenFacility.id}"]`).getByRole('heading').click();
+  await page.locator(`article[data-facility-id="${hiddenFacility.id}"]`).getByRole('list', { name: '分類' }).click();
   await page.getByRole('banner').getByRole('button', { name: '解除', exact: true }).click();
   await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
@@ -344,7 +344,7 @@ test('保留中の施設を絞り込みで隠すとその施設への移動は�
   await expect.poll(position).not.toBeNull();
   const before = (await position())!;
   await viewToggle(page).getByRole('button', { name: 'リスト', exact: true }).click();
-  await page.locator(`article[data-facility-id="${hiddenFacility.id}"]`).getByRole('heading').click();
+  await page.locator(`article[data-facility-id="${hiddenFacility.id}"]`).getByRole('list', { name: '分類' }).click();
   await page.getByRole('region', { name: '絞り込み' }).getByRole('button', { name: '0歳', exact: true }).click();
   await expectSelectedPinCount(page, 0);
   await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();

@@ -642,6 +642,7 @@ body {
 }
 
 .links a,
+.age-alternatives a,
 .detail-links a,
 .nearby-more a,
 .wards a,
@@ -735,6 +736,17 @@ body {
   margin: 0 0 8px;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.age-alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
 }
 
 .capacity-table {

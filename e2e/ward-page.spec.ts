@@ -95,6 +95,11 @@ test('トップページとアプリのフッターから全区のページへ�
 
   const footerLinks = page.getByRole('navigation', { name: '区別の空き状況' }).getByRole('link');
   await expect(footerLinks).toHaveCount(data.wards.length);
+  const kitaFacilities = data.facilities.filter((f) => f.ward === 'kita');
+  const open = kitaFacilities.filter((f) => f.vacancies.some((v) => (v ?? 0) > 0)).length;
+  await expect(page.getByRole('navigation', { name: '区別の空き状況' })).toContainText(
+    `北区 ${kitaFacilities.length}施設（空きあり ${open}施設）`,
+  );
   for (const href of await footerLinks.evaluateAll((links) => links.map((a) => a.getAttribute('href')))) {
     expect((await request.get(href!)).status(), href!).toBe(200);
   }

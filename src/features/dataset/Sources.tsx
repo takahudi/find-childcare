@@ -1,8 +1,10 @@
 import type { Dataset } from '../../schema';
-import type { DatasetSummary } from '../../lib/dataset-summary';
+import { useMemo } from 'react';
+import { wardVacancies, type DatasetSummary } from '../../lib/dataset-summary';
 import styles from './Sources.module.css';
 
 export function Sources({ data, summary: { wardNames, asOfLabels } }: { data: Dataset; summary: DatasetSummary }) {
+  const wards = useMemo(() => wardVacancies(data), [data]);
   return (
     <footer className={styles.sources}>
       <p>
@@ -16,9 +18,9 @@ export function Sources({ data, summary: { wardNames, asOfLabels } }: { data: Da
       <nav aria-labelledby="ward-pages-heading" className={styles.wardPages}>
         <h2 id="ward-pages-heading">区別の空き状況</h2>
         <ul>
-          {data.wards.map((w) => (
+          {wards.map(({ ward: w, total, open }) => (
             <li key={w.id}>
-              <a href={`/${w.id}/`}>{w.name}</a>
+              <a href={`/${w.id}/`}>{w.name}</a> {total}施設（空きあり {open}施設）
             </li>
           ))}
         </ul>

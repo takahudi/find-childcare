@@ -9,6 +9,17 @@ import { ErrorBoundary } from './app/ErrorBoundary.tsx';
 import { initTheme } from './app/theme';
 import './index.css';
 
+// 静的ページの地図リンクはフラグメントで受け取り、既存の共有URL形式で nuqs に渡す。
+if (location.hash.startsWith('#map?ward=')) {
+  const params = new URLSearchParams(location.hash.slice(5));
+  const filters = new URLSearchParams();
+  for (const key of ['ward', 'facility', 'age', 'open']) {
+    const value = params.get(key);
+    if (value) filters.set(key, value);
+  }
+  history.replaceState(history.state, '', `?${filters}`);
+}
+
 initTheme();
 
 const root = createRoot(document.getElementById('root')!);

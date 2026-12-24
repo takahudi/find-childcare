@@ -5,7 +5,7 @@ import { vacancyExpiryMessage } from '../../src/lib/vacancy-expiry.ts';
 import {
   LEGEND,
   admissionLabel,
-  appUrl,
+  mapLink,
   facilityPath,
   formatHours,
   hiddenText,
@@ -115,7 +115,7 @@ function renderFacility(ward: Ward, f: Facility): string {
   facts.push(['住所', `${f.postalCode ? `〒${f.postalCode} ` : ''}${f.address}`]);
   if (f.operator) facts.push(['運営', f.operator]);
   const links = [
-    `<a class="map-link" href="${escapeHtml(appUrl(ward, f))}"><span aria-hidden="true">📍</span>地図で見る</a>`,
+    `<a class="map-link" href="${escapeHtml(mapLink(ward, f))}"><span aria-hidden="true">📍</span>地図で見る</a>`,
     `<a href="${detailHref}">詳細を見る</a>`,
     f.website && `<a href="${escapeHtml(f.website)}" rel="noreferrer">公式サイト<span aria-hidden="true"> ↗</span></a>`,
     f.infoPdfUrl &&
@@ -205,7 +205,7 @@ export function renderWardPageBody(data: Dataset, ward: Ward): string {
           </ul>
           ${expiry ? `<p class="expiry" role="note" data-admission-date="${ward.admissionDate}" hidden>${escapeHtml(expiry)}</p>` : ''}
           <div class="hero-cta">
-            <a class="cta" href="${escapeHtml(appUrl(ward))}"><span aria-hidden="true">📍</span>地図で${name}の施設を探す</a>
+            <a class="cta" href="${escapeHtml(mapLink(ward))}"><span aria-hidden="true">📍</span>地図で${name}の施設を探す</a>
             <span class="cta-sub">自宅から近い順・年齢で絞り込み</span>
           </div>
           <p class="hero-note">空き人数は月1回の公表値です。申込み前に${name}役所または各施設へご確認ください。</p>

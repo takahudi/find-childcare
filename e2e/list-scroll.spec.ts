@@ -242,7 +242,7 @@ test('mobile: ピン留めされたカードの下までスクロールして別
   expect(pinnedBox!.y + pinnedBox!.height).toBeLessThanOrEqual(0);
   const beforeTop = (await other.boundingBox())!.y;
 
-  await other.getByRole('heading').click();
+  await other.getByRole('list', { name: '分類' }).click();
   await expect(pinned).toHaveCount(0);
   const selected = page.locator('article[aria-current="true"]');
   await expect(selected).toHaveAttribute('data-facility-id', otherId);
