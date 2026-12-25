@@ -70,7 +70,7 @@ test('区ページの「地図で見る」は施設を選んだ状態でアプ�
 
 test('モバイルのダークモードでも区ページを横スクロールなく表示し、アクセシビリティ違反がない', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.addInitScript(() => localStorage.setItem('find-daycare:theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/kita/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

@@ -39,7 +39,7 @@ const flightGeometry = (page: Page) =>
     const map = document.querySelector('.maplibregl-map')!.getBoundingClientRect();
     const popup = document.querySelector('.maplibregl-popup')!.getBoundingClientRect();
     const tip = document.querySelector('.maplibregl-popup-tip')!.getBoundingClientRect();
-    const pin = window.__findDaycarePins!.rendered().find((candidate) => candidate.layer === 'facility-pin-selected');
+    const pin = window.__findChildcarePins!.rendered().find((candidate) => candidate.layer === 'facility-pin-selected');
     const marker = pin ? { x: pin.clientX, y: pin.clientY, top: pin.clientY, width: 0, height: 0 } : null;
     const popupAnchor = { x: tip.x + tip.width / 2, y: tip.bottom + offset };
     return { map: map.toJSON(), popup: popup.toJSON(), marker, popupAnchor, viewportHeight: window.innerHeight };

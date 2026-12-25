@@ -115,7 +115,7 @@ test('空きありのピンは重なる空きなしのピンより上の色で�
   await expectFacilityPinCount(page, data.facilities.length);
   await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
   const overlap = await page.evaluate(() => {
-    const probe = window.__findDaycarePins!;
+    const probe = window.__findChildcarePins!;
     const pins = probe.rendered();
     for (const open of pins.filter((pin) => pin.layer === 'facility-pins-open')) {
       for (const full of pins.filter((pin) => pin.layer === 'facility-pins-full')) {
@@ -259,7 +259,7 @@ test('空いた地図をドラッグするとき、開始点へピンが来て�
   const pin = (await renderedPins(page)).find((candidate) => candidate.layer === 'facility-pin-selected')!;
   const start = { x: pin.clientX - 120, y: pin.clientY };
   const end = { x: start.x - 120, y: start.y };
-  const pickAt = (point: { x: number; y: number }) => page.evaluate((p) => window.__findDaycarePins!.pick(p.x, p.y), point);
+  const pickAt = (point: { x: number; y: number }) => page.evaluate((p) => window.__findChildcarePins!.pick(p.x, p.y), point);
   expect(await pickAt(start)).toBeNull();
   expect(await pickAt(end)).toBeNull();
   const canvas = page.locator('canvas.maplibregl-canvas');

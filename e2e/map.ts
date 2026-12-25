@@ -28,11 +28,11 @@ export function viewToggle(page: Page) {
   return page.getByRole('navigation', { name: '表示切替' });
 }
 export async function expectPinProbe(page: Page) {
-  await page.waitForFunction(() => window.__findDaycarePins !== undefined);
+  await page.waitForFunction(() => window.__findChildcarePins !== undefined);
 }
 export async function renderedPins(page: Page): Promise<RenderedPin[]> {
   await expectPinProbe(page);
-  return page.evaluate(() => window.__findDaycarePins!.rendered());
+  return page.evaluate(() => window.__findChildcarePins!.rendered());
 }
 export async function expectFacilityPinCount(page: Page, count: number) {
   await expect
@@ -63,7 +63,7 @@ export async function pinClickPoint(page: Page, id: string) {
   if (!centre) return null;
   return page.evaluate(
     ({ facilityId, centre: pointCentre }) => {
-      const probe = window.__findDaycarePins!;
+      const probe = window.__findChildcarePins!;
       const canvas = document.querySelector('canvas.maplibregl-canvas');
       // MouseEvent の clientX/clientY は整数に丸められるため、境界付近のずれを防ぐよう整数座標で判定する。
       for (const radius of [0, 4, 8, 12, 16]) {

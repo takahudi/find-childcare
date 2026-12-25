@@ -51,7 +51,7 @@ describe('施設ピンの重なり順', () => {
     expect(new Set(facilities.map((f) => Math.floor(((f.lng + 180) / 360) * 2 ** FACILITY_PINS_MAXZOOM))).size).toBe(1);
   });
   it('地図は経路・空きなし・空きあり・選択中・自宅の順に重ね、文字は画像に含める', () => {
-    const style = createMapStyle('https://daycare.test');
+    const style = createMapStyle('https://childcare.test');
     expect(style.layers.slice(-5).map((layer) => layer.id)).toEqual([
       'home-route',
       'facility-pins-full',

@@ -7,7 +7,7 @@ describe('同一オリジンのベースマップ', () => {
   it.each(['light', 'dark'] as const)(
     '%s: 記録されたbuildとズーム範囲のMVTを使い、18まで拡大できる元タイルを定義する',
     (theme) => {
-      const style = createMapStyle('https://daycare.test', theme);
+      const style = createMapStyle('https://childcare.test', theme);
       expect(style.sources.basemap).toMatchObject({
         type: 'vector',
         tiles: [`/map/tiles/${tiles.source.build}/{z}/{x}/{y}.mvt`],
@@ -16,13 +16,13 @@ describe('同一オリジンのベースマップ', () => {
       });
       expect(tiles.source.tilesVersion).toMatch(/^4\./);
       expect(style.glyphs).toBe(assets.glyphs);
-      expect(style.sprite).toBe(new URL(assets.sprites[theme], 'https://daycare.test').href);
+      expect(style.sprite).toBe(new URL(assets.sprites[theme], 'https://childcare.test').href);
       expect(
         [
           style.glyphs,
           style.sprite,
           ...Object.values(style.sources).flatMap((source) => ('tiles' in source ? source.tiles : [])),
-        ].every((url) => typeof url === 'string' && new URL(url, 'https://daycare.test').origin === 'https://daycare.test'),
+        ].every((url) => typeof url === 'string' && new URL(url, 'https://childcare.test').origin === 'https://childcare.test'),
       ).toBe(true);
     },
   );
@@ -34,7 +34,7 @@ describe('同一オリジンのベースマップ', () => {
       else if (Array.isArray(value)) value.forEach(collect);
       else if (value && typeof value === 'object') Object.values(value).forEach(collect);
     };
-    const style = createMapStyle('https://daycare.test', theme);
+    const style = createMapStyle('https://childcare.test', theme);
     collect(style.layers);
     expect([...fonts].sort()).toEqual([...assets.fontstacks].sort());
     expect(JSON.stringify(style.layers)).toContain('name:ja');

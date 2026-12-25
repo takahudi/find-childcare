@@ -22,7 +22,7 @@ for (const id of ['higashiyodogawa-133106', 'kita-13311', 'nishi-kigyo-01']) {
       });
       await expectSelectedPinCount(page, 0);
       const samples = await page.evaluate((facilityId) => {
-        const probe = window.__findDaycarePins!;
+        const probe = window.__findChildcarePins!;
         const pins = probe.rendered();
         const base = pins.filter((p) => p.layer.startsWith('facility-pins-'));
         const isolated = base.filter((p) => p.key === facilityId);

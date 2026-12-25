@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { readStorageItem, removeStorageItem } from '../lib/storage.ts';
 import { THEME_STORAGE_KEY, parseTheme, syncThemeColor, type Theme, type ThemePreference } from './theme-preference.ts';
 
 export { THEME_STORAGE_KEY, parseTheme, type Theme, type ThemePreference };
@@ -9,7 +10,7 @@ let fallbackStoredTheme: Theme | null = null;
 
 export function readStoredTheme(): Theme | null {
   try {
-    return parseTheme(localStorage.getItem(THEME_STORAGE_KEY)) ?? fallbackStoredTheme;
+    return parseTheme(readStorageItem(THEME_STORAGE_KEY)) ?? fallbackStoredTheme;
   } catch {
     return fallbackStoredTheme;
   }
@@ -18,7 +19,7 @@ export function readStoredTheme(): Theme | null {
 export function writeStoredTheme(theme: Theme | null): void {
   try {
     if (theme === null) {
-      localStorage.removeItem(THEME_STORAGE_KEY);
+      removeStorageItem(THEME_STORAGE_KEY);
     } else {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     }

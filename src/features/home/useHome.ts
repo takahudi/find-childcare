@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import * as v from 'valibot';
 import { HomeSchema, type Home } from '../../schema';
 import { geocode } from '../../lib/geo';
+import { readStorageItem, removeStorageItem } from '../../lib/storage';
 import { findExactStation, stationToHome, type StationPreset } from './stations';
 
-const HOME_KEY = 'find-daycare:home';
+const HOME_KEY = 'find-childcare:home';
 
 function loadHome(): Home | null {
   try {
-    const raw = localStorage.getItem(HOME_KEY);
+    const raw = readStorageItem(HOME_KEY);
     const result = raw ? v.safeParse(HomeSchema, JSON.parse(raw)) : null;
     return result?.success ? result.output : null;
   } catch {
@@ -21,8 +22,12 @@ export type HomeChoice = 'search' | 'location' | 'preset';
 export function useHome() {
   const [home, setHome] = useState<Home | null>(loadHome);
   useEffect(() => {
-    if (home) localStorage.setItem(HOME_KEY, JSON.stringify(home));
-    else localStorage.removeItem(HOME_KEY);
+    try {
+      if (home) localStorage.setItem(HOME_KEY, JSON.stringify(home));
+      else removeStorageItem(HOME_KEY);
+    } catch {
+      // 保存できない環境ではこのタブの間だけ自宅を保持する
+    }
   }, [home]);
 
   return { home, setHome, clearHome: () => setHome(null) };

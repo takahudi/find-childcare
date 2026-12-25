@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { expectFacilityPinCount } from './map.ts';
 import data from '../src/data/facilities.json' with { type: 'json' };
 
-const STORAGE_KEY = 'find-daycare:shortlist';
+const STORAGE_KEY = 'find-childcare:shortlist';
 const cards = (page: Page) => page.getByRole('article');
 const cardIds = (page: Page) =>
   cards(page).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-facility-id') ?? ''));

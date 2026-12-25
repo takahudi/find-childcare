@@ -70,7 +70,7 @@ test('区ページから施設ページへ移動し、詳細確認・地図ア�
 
 test('モバイルのダークモードでも施設ページを横スクロールなく表示し、アクセシビリティ違反がない', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.addInitScript(() => localStorage.setItem('find-daycare:theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/facility/${sample.id}/`);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

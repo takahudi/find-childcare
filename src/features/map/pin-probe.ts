@@ -16,7 +16,7 @@ interface PinProbe {
 }
 declare global {
   interface Window {
-    __findDaycarePins?: PinProbe;
+    __findChildcarePins?: PinProbe;
   }
 }
 
@@ -41,8 +41,8 @@ export function installPinProbe(map: MapLibreMap, pick: (point: ScreenPoint) => 
       return pick({ x: clientX - rect.left, y: clientY - rect.top });
     },
   });
-  window.__findDaycarePins = probe;
+  window.__findChildcarePins = probe;
   return () => {
-    if (window.__findDaycarePins === probe) delete window.__findDaycarePins;
+    if (window.__findChildcarePins === probe) delete window.__findChildcarePins;
   };
 }
