@@ -179,7 +179,7 @@ test('住所入力と自宅は URL に含めず、localStorage にだけ残す',
   await expect(page.getByRole('status')).toHaveText([/北区中之島1-3-20/]);
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('distance');
   await expect(page).toHaveURL('/');
-  const home = await page.evaluate(() => JSON.parse(localStorage.getItem('find-daycare:home')!));
+  const home = await page.evaluate(() => JSON.parse(localStorage.getItem('find-childcare:home')!));
   expect(home).toEqual({ lat: 34.6937, lng: 135.5023, label: address });
   await page.getByRole('region', { name: '絞り込み' }).getByRole('button', { name: '0歳', exact: true }).click();
   await expect.poll(() => new URL(page.url()).searchParams.get('age')).toBe('0');
@@ -223,7 +223,7 @@ test('自宅の解除で既定の距離順が空きが多い順へ戻る', async
   await expect(cards(page)).toHaveCount(data.facilities.length);
   const vacancyOrder = await ids(page);
   await page.evaluate(() =>
-    localStorage.setItem('find-daycare:home', JSON.stringify({ lat: 34.6937, lng: 135.5023, label: '自宅' })),
+    localStorage.setItem('find-childcare:home', JSON.stringify({ lat: 34.6937, lng: 135.5023, label: '自宅' })),
   );
   await page.reload();
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('distance');
@@ -237,7 +237,7 @@ test('自宅の解除で既定の距離順が空きが多い順へ戻る', async
 
 test('自宅を解除したあとも明示した空きが多い順の URL は保持する', async ({ page }) => {
   await page.addInitScript(() =>
-    localStorage.setItem('find-daycare:home', JSON.stringify({ lat: 34.6937, lng: 135.5023, label: '自宅' })),
+    localStorage.setItem('find-childcare:home', JSON.stringify({ lat: 34.6937, lng: 135.5023, label: '自宅' })),
   );
   await page.goto('/?sort=vacancy');
   await expect(page.getByRole('banner').getByRole('button', { name: '解除', exact: true })).toBeVisible();

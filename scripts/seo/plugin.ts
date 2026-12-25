@@ -89,7 +89,7 @@ export function seoPages(): Plugin {
   let devOgImage: { fileName: string; png: Uint8Array } | undefined;
 
   return {
-    name: 'find-daycare:seo-pages',
+    name: 'find-childcare:seo-pages',
     config(config) {
       const base = resolve(config.root ?? process.cwd());
       // Worker の環境に HTML の入口を渡さないよう、ブラウザ向けの client 環境にだけ設定する

@@ -94,7 +94,7 @@ describe('入力JSONの厳密なキー検証', () => {
 
 describe('JSONの書き込み境界', () => {
   it('有効な値を既存のインデントと末尾改行で保存し、不正な値では既存ファイルを保つ', async () => {
-    const directory = await mkdtemp(path.join(tmpdir(), 'find-daycare-json-test-'));
+    const directory = await mkdtemp(path.join(tmpdir(), 'find-childcare-json-test-'));
     const file = path.join(directory, 'geocode-cache.json');
     const data = { 施設: { lat: 34.69, lng: 135.5, label: '大阪市北区中之島' } };
     try {

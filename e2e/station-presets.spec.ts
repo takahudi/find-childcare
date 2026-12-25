@@ -51,7 +51,7 @@ test('主要駅をワンタップで起点にし、距離順に並べる', async
 
   await expect(stationPanel(page)).toHaveCount(0);
   await expectHomeAt(page, '梅田駅');
-  const home = await page.evaluate(() => JSON.parse(localStorage.getItem('find-daycare:home')!));
+  const home = await page.evaluate(() => JSON.parse(localStorage.getItem('find-childcare:home')!));
   expect(home).toMatchObject({ label: '梅田駅' });
 });
 

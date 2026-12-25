@@ -44,7 +44,7 @@ async function showPopup(page: Page, mobile: boolean) {
     .poll(async () => {
       await page.clock.runFor(16);
       return page.evaluate(
-        () => window.__findDaycarePins!.rendered().filter((pin) => pin.layer === 'facility-pin-selected').length,
+        () => window.__findChildcarePins!.rendered().filter((pin) => pin.layer === 'facility-pin-selected').length,
       );
     })
     .toBe(1);

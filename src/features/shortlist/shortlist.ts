@@ -1,7 +1,7 @@
 import * as v from 'valibot';
 
 export const MAX_SHORTLIST = 10;
-export const SHORTLIST_STORAGE_KEY = 'find-daycare:shortlist';
+export const SHORTLIST_STORAGE_KEY = 'find-childcare:shortlist';
 export const SHORTLIST_QUERY_KEY = 'list';
 
 export type ToggleStatus = 'added' | 'removed' | 'full';

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createParser, useQueryState } from 'nuqs';
+import { readStorageItem, removeStorageItem } from '../../lib/storage';
 import {
   SHORTLIST_QUERY_KEY,
   SHORTLIST_STORAGE_KEY,
@@ -26,7 +27,7 @@ function parseAsShortlist(validIds: ReadonlySet<string>) {
 
 function loadLocalIds(validIds: ReadonlySet<string>): string[] {
   try {
-    return parseShortlistStorage(localStorage.getItem(SHORTLIST_STORAGE_KEY), validIds);
+    return parseShortlistStorage(readStorageItem(SHORTLIST_STORAGE_KEY), validIds);
   } catch {
     return [];
   }
@@ -42,7 +43,7 @@ export function useShortlist(facilityIds: readonly string[]) {
   useEffect(() => {
     try {
       if (localIds.length > 0) localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify(localIds));
-      else localStorage.removeItem(SHORTLIST_STORAGE_KEY);
+      else removeStorageItem(SHORTLIST_STORAGE_KEY);
     } catch {
       // 保存できない環境ではこのタブの間だけ候補を保持する
     }

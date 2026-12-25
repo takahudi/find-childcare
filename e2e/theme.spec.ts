@@ -169,7 +169,7 @@ for (const [device, viewport] of [
     await expect(root).toHaveCSS('background-color', DARK_BG);
     await expect(banner).toHaveCSS('background-color', DARK_SURFACE);
     await expectThemeColors(page, DARK_THEME_COLOR, DARK_THEME_COLOR);
-    expect(await page.evaluate(() => localStorage.getItem('find-daycare:theme'))).toBe('dark');
+    expect(await page.evaluate(() => localStorage.getItem('find-childcare:theme'))).toBe('dark');
 
     await page.reload();
     await expect(root).toHaveAttribute('data-theme', 'dark');
@@ -185,7 +185,7 @@ for (const [device, viewport] of [
     await expect(root).toHaveAttribute('data-theme', 'light');
     await expect(root).toHaveCSS('background-color', LIGHT_BG);
     await expectThemeColors(page, LIGHT_THEME_COLOR, LIGHT_THEME_COLOR);
-    expect(await page.evaluate(() => localStorage.getItem('find-daycare:theme'))).toBe('light');
+    expect(await page.evaluate(() => localStorage.getItem('find-childcare:theme'))).toBe('light');
 
     await page.reload();
     await expect(root).toHaveAttribute('data-theme', 'light');
@@ -199,7 +199,7 @@ for (const [device, viewport] of [
     await chooseTheme(page, 'システム');
     await expect(root).not.toHaveAttribute('data-theme', /.+/);
     await expectThemeColors(page, LIGHT_THEME_COLOR, DARK_THEME_COLOR);
-    expect(await page.evaluate(() => localStorage.getItem('find-daycare:theme'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('find-childcare:theme'))).toBeNull();
     await expect(root).toHaveCSS('background-color', DARK_BG);
     await page.emulateMedia({ colorScheme: 'light' });
     await expect(root).toHaveCSS('background-color', LIGHT_BG);
@@ -208,7 +208,7 @@ for (const [device, viewport] of [
 
 test('区ページは保存済みのテーマを theme-color にも反映する', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.addInitScript(() => localStorage.setItem('find-daycare:theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.goto('/kita/');
   await expect(page.locator(':root')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator(':root')).toHaveCSS('background-color', DARK_BG);

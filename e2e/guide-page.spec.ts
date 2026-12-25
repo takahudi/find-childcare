@@ -69,7 +69,7 @@ test('ガイドを PC のライトモードで表示し、アクセシビリテ�
 test('モバイルのダークモードでもガイドを横スクロールなく表示し、アクセシビリティ違反がない', async ({ page }) => {
   const cspViolations = collectCspViolations(page);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.addInitScript(() => localStorage.setItem('find-daycare:theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/guide/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

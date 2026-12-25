@@ -3,7 +3,7 @@ export type Theme = 'light' | 'dark';
 
 export type ThemePreference = Theme | 'system';
 
-export const THEME_STORAGE_KEY = 'find-daycare:theme';
+export const THEME_STORAGE_KEY = 'find-childcare:theme';
 
 export function parseTheme(value: unknown): Theme | null {
   return value === 'light' || value === 'dark' ? value : null;

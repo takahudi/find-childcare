@@ -68,7 +68,7 @@ test('404 ページを PC のライトモードで表示し、トップ・ガイ
 test('モバイルのダークモードでも 404 ページを横スクロールなく表示し、アクセシビリティ違反がない', async ({ page }) => {
   const cspViolations = collectCspViolations(page);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.addInitScript(() => localStorage.setItem('find-daycare:theme', 'dark'));
+  await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
   const response = await page.goto('/facility/nonexistent/');
   expect(response?.status()).toBe(404);
