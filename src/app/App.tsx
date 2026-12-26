@@ -21,6 +21,7 @@ import { scheduleTask } from '../lib/schedule-task';
 import { ShortlistBar } from '../features/shortlist/ShortlistBar';
 import { useShortlist } from '../features/shortlist/useShortlist';
 import { ErrorBoundary } from './ErrorBoundary';
+import { isMapLinkHash, type MobileView } from './map-link';
 import { ScrollToTopButton } from './ScrollToTopButton';
 import { ThemeToggle } from './ThemeToggle';
 import styles from './App.module.css';
@@ -36,7 +37,7 @@ type MapLoadState =
 
 const mapViewLoader = createMapLoader(() => import('../features/map/MapView').then((module) => module.MapView));
 
-if (!window.matchMedia('(max-width: 860px)').matches) {
+if (!window.matchMedia('(max-width: 860px)').matches || isMapLinkHash(window.location.hash)) {
   mapViewLoader.preload();
 }
 
@@ -46,11 +47,12 @@ function renderMapRenderError({ reset }: { reset: () => void }) {
   return <MapFallback reason="render-error" onRetry={reset} />;
 }
 
-function initialMapState(): MapLoadState {
-  return window.matchMedia('(max-width: 860px)').matches ? { status: 'idle' } : { status: 'deferred' };
+function initialMapState(initialMobileView: MobileView): MapLoadState {
+  if (!window.matchMedia('(max-width: 860px)').matches) return { status: 'deferred' };
+  return initialMobileView === 'map' ? { status: 'loading' } : { status: 'idle' };
 }
 
-export default function App({ data }: { data: Dataset }) {
+export default function App({ data, initialMobileView }: { data: Dataset; initialMobileView: MobileView }) {
   const expiredWards = useExpiredWards(data.wards);
   const expiredWardIds = new Set(expiredWards.map((ward) => ward.id));
   const vacancyExpiredOf = (facility: Facility) => isFacilityVacancyExpired(facility, expiredWardIds);
@@ -65,13 +67,12 @@ export default function App({ data }: { data: Dataset }) {
   const facilityIds = data.facilities.map((facility) => facility.id);
   const shortlist = useShortlist(facilityIds);
   const { displayIds } = shortlist;
-  const [mobileTab, setMobileTab] = useState<'list' | 'map'>('list');
-  const [mobileView, setMobileView] = useState<'list' | 'map'>('list');
+  const [mobileTab, setMobileTab] = useState<MobileView>(initialMobileView);
+  const [mobileView, setMobileView] = useState<MobileView>(initialMobileView);
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 860px)').matches);
-  const [mapState, setMapState] = useState(initialMapState);
+  const [mapState, setMapState] = useState(() => initialMapState(initialMobileView));
   const retryMapLoad = () => setMapState({ status: 'loading' });
-  const [pinnedId, setPinnedId] = useState<string | null>(null);
-  const switchMobileView = (next: 'list' | 'map') => {
+  const switchMobileView = (next: MobileView) => {
     setMobileTab(next);
     if (next === 'list') {
       startTransition(() => setMobileView('list'));
@@ -144,7 +145,10 @@ export default function App({ data }: { data: Dataset }) {
   );
 
   const { selectedId, setSelectedId } = useSelectedFacility(facilityIds, visible);
-  const [scrollRequest, setScrollRequest] = useState<{ id: string } | null>(() => (selectedId ? { id: selectedId } : null));
+  const [pinnedId, setPinnedId] = useState<string | null>(() => (initialMobileView === 'map' ? selectedId : null));
+  const [scrollRequest, setScrollRequest] = useState<{ id: string } | null>(() =>
+    selectedId && !(isMobile && initialMobileView === 'map') ? { id: selectedId } : null,
+  );
   const activePinnedId = isMobile && pinnedId !== null && pinnedId === selectedId ? pinnedId : null;
   const activePinnedIdRef = useRef(activePinnedId);
   const isMobileRef = useRef(isMobile);

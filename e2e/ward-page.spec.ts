@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mapAxe, mapContrastSummary } from './map.ts';
+import { expectFacilityPinCount, expectPinProbe, expectSelectedPinCount, mapAxe, mapContrastSummary, viewToggle } from './map.ts';
 import { expectOgImage } from './og-image.ts';
 import data from '../src/data/facilities.json' with { type: 'json' };
 
@@ -66,6 +66,29 @@ test('区ページの「地図で見る」は施設を選んだ状態でアプ�
   await article.getByRole('link', { name: '地図で見る' }).click();
   await expect(page).toHaveURL(/\/\?ward=kita&facility=kita-/);
   await expect(page.locator('article[aria-current="true"]').getByRole('heading', { level: 2 })).toHaveText(name!);
+});
+
+test('モバイルで区ページの地図リンクを押すと地図タブで開く', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kita/');
+  const article = page.locator('article.facility').first();
+  const name = (await article.getByRole('heading', { level: 3 }).textContent())!;
+  await article.getByRole('link', { name: '地図で見る' }).click();
+
+  await expect(page).toHaveURL(/\/\?ward=kita&facility=kita-/);
+  await expect(viewToggle(page).getByRole('button', { name: '地図', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expectPinProbe(page);
+  await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
+  await expectSelectedPinCount(page, 1);
+  await expect(page.getByRole('group', { name: '施設の詳細' })).toContainText(name);
+
+  await page.goto('/kita/');
+  await page.getByRole('link', { name: /^地図で北区の施設を探す/ }).click();
+  await expect(page).toHaveURL(/\/\?ward=kita$/);
+  await expect(viewToggle(page).getByRole('button', { name: '地図', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expectPinProbe(page);
+  await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
+  await expectFacilityPinCount(page, kitaCount);
 });
 
 test('モバイルのダークモードでも区ページを横スクロールなく表示し、アクセシビリティ違反がない', async ({ page }) => {
