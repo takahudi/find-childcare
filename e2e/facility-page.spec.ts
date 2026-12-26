@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mapAxe, mapContrastSummary } from './map.ts';
+import { expectPinProbe, expectSelectedPinCount, mapAxe, mapContrastSummary, viewToggle } from './map.ts';
 import { expectOgImage } from './og-image.ts';
 import data from '../src/data/facilities.json' with { type: 'json' };
 
@@ -88,6 +88,23 @@ test('末尾のスラッシュがない施設URLと非ASCIIの施設IDも正し�
   const encoded = encodeURIComponent(nonAscii.id);
   await page.goto(`/facility/${encoded}/`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${nonAscii.name}の空き状況`);
+});
+
+test('モバイルで施設ページの「地図でこの施設を見る」を押すと地図タブでその施設の詳細を開く', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/facility/${sample.id}/`);
+  await page.getByRole('link', { name: /地図でこの施設を見る/ }).click();
+
+  await expect(page).toHaveURL(new RegExp(`/\\?ward=kita&facility=${sample.id}$`));
+  await expect(viewToggle(page).getByRole('button', { name: '地図', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(viewToggle(page).getByRole('button', { name: 'リスト', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await expectPinProbe(page);
+  await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
+  await expectSelectedPinCount(page, 1);
+  await expect(page.getByRole('group', { name: '施設の詳細' })).toContainText(sample.name);
+
+  await viewToggle(page).getByRole('button', { name: 'リスト', exact: true }).click();
+  await expect(page.getByRole('region', { name: '地図で選択中の施設', exact: true })).toContainText(sample.name);
 });
 
 test('企業主導型保育事業所の施設ページは入所日後でも期限切れ警告を出さない', async ({ page }) => {
