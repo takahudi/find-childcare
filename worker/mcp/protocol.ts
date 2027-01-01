@@ -9,7 +9,7 @@ export type McpOptions = WalkingOptions;
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26'];
 const LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0];
 
-const SERVER_INFO = { name: 'osaka-hoiku-map', version: '1.0.0' };
+const SERVER_INFO = { name: 'find-childcare', version: '1.0.0' };
 
 const INSTRUCTIONS =
   '大阪市24区の保育施設の空き状況（各区の公表データ）を調べるサーバーです。区の id は list_wards、施設探しは search_facilities、詳細は get_facility で調べます。駅・住所・座標を origin に渡すと、実際の道路網での徒歩時間と道のりで並べ替えます。利用調整の点数は calculate_osaka_score、申込みの流れや日程は get_application_guide で確認できます。空き人数は公表時点の予定人数なので、回答では時点（vacancyAsOf）と施設ページの URL を添えてください。';

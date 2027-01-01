@@ -61,16 +61,16 @@ describe('commonVacancyFor', () => {
 
 describe('renderSocialMeta', () => {
   it('OGP 画像の URL・大きさ・代替テキストと大きな画像のカードを出力する', () => {
-    const ogImage = { ...ogImageMeta(data), url: 'https://osaka.hoiku-map.com/assets/og-0123abcd.png', alt: 'A&B' };
-    const meta = renderSocialMeta({ title: 'T<', description: 'D"', url: 'https://osaka.hoiku-map.com/kita/', ogImage });
+    const ogImage = { ...ogImageMeta(data), url: 'https://find-childcare.app/assets/og-0123abcd.png', alt: 'A&B' };
+    const meta = renderSocialMeta({ title: 'T<', description: 'D"', url: 'https://find-childcare.app/kita/', ogImage });
     expect(meta).toEqual([
       '<meta property="og:type" content="website" />',
       '<meta property="og:site_name" content="大阪市の保育園 空き状況マップ" />',
       '<meta property="og:title" content="T&lt;" />',
       '<meta property="og:description" content="D&quot;" />',
-      '<meta property="og:url" content="https://osaka.hoiku-map.com/kita/" />',
+      '<meta property="og:url" content="https://find-childcare.app/kita/" />',
       '<meta property="og:locale" content="ja_JP" />',
-      '<meta property="og:image" content="https://osaka.hoiku-map.com/assets/og-0123abcd.png" />',
+      '<meta property="og:image" content="https://find-childcare.app/assets/og-0123abcd.png" />',
       '<meta property="og:image:width" content="1200" />',
       '<meta property="og:image:height" content="630" />',
       '<meta property="og:image:alt" content="A&amp;B" />',
@@ -91,9 +91,9 @@ describe('トップページ', () => {
 
   it('head に canonical と WebSite の構造化データを入れる', () => {
     const head = renderTopPageHead(data);
-    expect(head).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/" />');
-    expect(head).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/" />');
-    expect(head).toMatch(/<meta property="og:image" content="https:\/\/osaka\.hoiku-map\.com\/assets\/og-[0-9a-f]{8}\.png" \/>/);
+    expect(head).toContain('<link rel="canonical" href="https://find-childcare.app/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/" />');
+    expect(head).toMatch(/<meta property="og:image" content="https:\/\/find-childcare\.app\/assets\/og-[0-9a-f]{8}\.png" \/>/);
     expect(head).toContain('<meta property="og:image:width" content="1200" />');
     expect(head).toContain('<meta property="og:image:height" content="630" />');
     expect(head).toContain(
@@ -186,7 +186,7 @@ describe('sitemap.xml', () => {
     expect(renderSitemap([{ path: '/', lastmod: '2026-11-22' }])).toBe(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://osaka.hoiku-map.com/</loc>
+    <loc>https://find-childcare.app/</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
 </urlset>

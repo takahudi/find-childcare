@@ -36,17 +36,17 @@ describe('区ページ', () => {
     expect(meta.title).toBe(`大阪市北区の保育園 空き状況（${admissionLabel(ward)}）｜${count}施設`);
     expect(meta.description).toContain(`${ward.vacancyAsOf}・${ward.vacancyFor}`);
     expect(meta.description.length).toBeLessThanOrEqual(160);
-    expect(renderWardPageHead(data, ward)).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/kita/" />');
+    expect(renderWardPageHead(data, ward)).toContain('<link rel="canonical" href="https://find-childcare.app/kita/" />');
   });
 
   it('SNS のカードにトップページと同じ OGP 画像を大きく出す', () => {
     const head = renderWardPageHead(data, ward);
     const image = head.match(
-      /<meta property="og:image" content="(https:\/\/osaka\.hoiku-map\.com\/assets\/og-[0-9a-f]{8}\.png)" \/>/,
+      /<meta property="og:image" content="(https:\/\/find-childcare\.app\/assets\/og-[0-9a-f]{8}\.png)" \/>/,
     );
     expect(image).not.toBeNull();
     expect(renderTopPageHead(data)).toContain(image![0]);
-    expect(head).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/kita/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/kita/" />');
     expect(head).toContain('<meta property="og:image:width" content="1200" />');
     expect(head).toContain('<meta property="og:image:height" content="630" />');
     expect(head).toContain('<meta property="og:image:alt" content="大阪市の保育園 空き状況マップ（全24区・');
@@ -148,7 +148,7 @@ describe('区ページ', () => {
     expect(json[1].itemListElement[0].item).toMatchObject({
       '@type': 'ChildCare',
       name: base.name,
-      url: `https://osaka.hoiku-map.com/facility/${base.id}/`,
+      url: `https://find-childcare.app/facility/${base.id}/`,
       telephone: base.phone,
       geo: { latitude: base.lat, longitude: base.lng },
     });

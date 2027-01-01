@@ -33,20 +33,20 @@ describe('申込みガイド', () => {
     const { title, description, url } = guidePageMeta();
     expect(title).toContain('大阪市の保育園');
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(url).toBe('https://osaka.hoiku-map.com/guide/');
+    expect(url).toBe('https://find-childcare.app/guide/');
     expect(head.match(/<title>/g)).toHaveLength(1);
     expect(head).toContain(`<title>${escapeHtml(title)}</title>`);
     expect(head).toContain(`<meta name="description" content="${escapeHtml(description)}" />`);
-    expect(head).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/guide/" />');
-    expect(head).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/guide/" />');
+    expect(head).toContain('<link rel="canonical" href="https://find-childcare.app/guide/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/guide/" />');
     expect(head).toContain(`<meta property="og:image" content="${ogImage.url}" />`);
     expect(head).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
   it('パンくず・記事・FAQ の構造化データを出す', () => {
     expect(jsonLd('BreadcrumbList').itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://osaka.hoiku-map.com/' },
-      { '@type': 'ListItem', position: 2, name: '申込み・保活ガイド', item: 'https://osaka.hoiku-map.com/guide/' },
+      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://find-childcare.app/' },
+      { '@type': 'ListItem', position: 2, name: '申込み・保活ガイド', item: 'https://find-childcare.app/guide/' },
     ]);
     const article = jsonLd('Article');
     expect(article.headline).toBe(guidePageMeta().title);

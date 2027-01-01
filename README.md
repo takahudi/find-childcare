@@ -2,7 +2,7 @@
 
 大阪市全24区の保育施設（保育所・認定こども園・地域型保育事業・企業主導型保育事業所）のクラス年齢別空き人数を、一覧と地図で確認できる Web アプリです。
 
-https://osaka.hoiku-map.com/
+https://find-childcare.app/
 
 ## 開発
 
@@ -17,7 +17,7 @@ pnpm test:e2e
 
 ## AI エージェント向け MCP サーバー
 
-`https://osaka.hoiku-map.com/mcp` で、認証不要・読み取り専用の Remote MCP サーバー（Streamable HTTP、ステートレス）を公開しています。サイトの概要とツールの一覧は [`/llms.txt`](https://osaka.hoiku-map.com/llms.txt) にもあります。Meta Muse・Claude・ChatGPT などからの接続手順と質問例は [AI エージェント連携ガイド](https://osaka.hoiku-map.com/ai/) にまとめています。
+`https://find-childcare.app/mcp` で、認証不要・読み取り専用の Remote MCP サーバー（Streamable HTTP、ステートレス）を公開しています。サイトの概要とツールの一覧は [`/llms.txt`](https://find-childcare.app/llms.txt) にもあります。Meta Muse・Claude・ChatGPT などからの接続手順と質問例は [AI エージェント連携ガイド](https://find-childcare.app/ai/) にまとめています。
 
 | ツール | 内容 |
 | --- | --- |

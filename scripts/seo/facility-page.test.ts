@@ -34,7 +34,7 @@ describe('施設ページ', () => {
     expect(meta.title).toBe(`${base.name}（大阪市北区）の空き状況（${admissionLabel(kita)}）｜大阪市の保育園 空き状況マップ`);
     expect(meta.description).toContain(`${kita.vacancyAsOf}・${kita.vacancyFor}`);
     expect(renderFacilityPageHead(base, kita, ogImage)).toContain(
-      `<link rel="canonical" href="https://osaka.hoiku-map.com/facility/${base.id}/" />`,
+      `<link rel="canonical" href="https://find-childcare.app/facility/${base.id}/" />`,
     );
   });
 
@@ -61,7 +61,7 @@ describe('施設ページ', () => {
 
   it('SNS のカードに受け取った OGP 画像を大きく出す', () => {
     const head = renderFacilityPageHead(base, kita, ogImage);
-    expect(head).toContain(`<meta property="og:url" content="https://osaka.hoiku-map.com/facility/${base.id}/" />`);
+    expect(head).toContain(`<meta property="og:url" content="https://find-childcare.app/facility/${base.id}/" />`);
     expect(head).toContain(`<meta property="og:image" content="${ogImage.url}" />`);
     expect(head).toContain('<meta property="og:image:width" content="1200" />');
     expect(head).toContain('<meta property="og:image:height" content="630" />');
@@ -82,7 +82,7 @@ describe('施設ページ', () => {
     const encoded = encodeURIComponent(nonAscii!.id);
     expect(facilityPath(nonAscii!)).toBe(`/facility/${encoded}/`);
     const head = renderFacilityPageHead(nonAscii!, wardById.get(nonAscii!.ward)!, ogImage);
-    expect(head).toContain(`<link rel="canonical" href="https://osaka.hoiku-map.com/facility/${encoded}/" />`);
+    expect(head).toContain(`<link rel="canonical" href="https://find-childcare.app/facility/${encoded}/" />`);
   });
 
   it('BreadcrumbList（3階層）と ChildCare の構造化データを出力する', () => {
@@ -90,14 +90,14 @@ describe('施設ページ', () => {
     const json = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     expect(json.map((j) => j['@type'])).toEqual(['BreadcrumbList', 'ChildCare']);
     expect(json[0].itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://osaka.hoiku-map.com/' },
-      { '@type': 'ListItem', position: 2, name: '北区', item: 'https://osaka.hoiku-map.com/kita/' },
-      { '@type': 'ListItem', position: 3, name: base.name, item: `https://osaka.hoiku-map.com/facility/${base.id}/` },
+      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://find-childcare.app/' },
+      { '@type': 'ListItem', position: 2, name: '北区', item: 'https://find-childcare.app/kita/' },
+      { '@type': 'ListItem', position: 3, name: base.name, item: `https://find-childcare.app/facility/${base.id}/` },
     ]);
     expect(json[1]).toMatchObject({
       '@type': 'ChildCare',
       name: base.name,
-      url: `https://osaka.hoiku-map.com/facility/${base.id}/`,
+      url: `https://find-childcare.app/facility/${base.id}/`,
       telephone: base.phone,
       geo: { latitude: base.lat, longitude: base.lng },
     });

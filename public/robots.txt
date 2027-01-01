@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /*?*
 
-Sitemap: https://osaka.hoiku-map.com/sitemap.xml
+Sitemap: https://find-childcare.app/sitemap.xml

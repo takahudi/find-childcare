@@ -55,13 +55,13 @@ const QUESTION_PROMPTS: readonly Prompt[] = [
 const DEV_CONFIG: Prompt = {
   id: 'prompt-dev-config',
   title: 'MCP 設定 JSON の例（Cursor の mcp.json など）',
-  text: JSON.stringify({ mcpServers: { 'osaka-hoiku-map': { type: 'http', url: MCP_URL } } }, null, 2),
+  text: JSON.stringify({ mcpServers: { 'find-childcare': { type: 'http', url: MCP_URL } } }, null, 2),
 };
 
 const DEV_CLAUDE_CODE: Prompt = {
   id: 'prompt-dev-claude-code',
   title: 'Claude Code で追加するコマンド',
-  text: `claude mcp add --transport http osaka-hoiku-map ${MCP_URL}`,
+  text: `claude mcp add --transport http find-childcare ${MCP_URL}`,
 };
 
 /** worker/mcp/tools.ts の TOOLS と同じ名前・順序（ai-page.test.ts で照合する） */

@@ -10,7 +10,7 @@ const text = renderLlmsTxt(data);
 describe('llms.txt', () => {
   it('サイト名の見出しと Remote MCP のエンドポイントを案内する', () => {
     expect(text.split('\n')[0]).toMatch(/^# .+/);
-    expect(text).toContain('https://osaka.hoiku-map.com/mcp');
+    expect(text).toContain('https://find-childcare.app/mcp');
     expect(text).toContain('Streamable HTTP');
   });
 
@@ -22,8 +22,8 @@ describe('llms.txt', () => {
   });
 
   it('トップ・申込みガイド・全区のページへリンクする', () => {
-    expect(text).toContain('(https://osaka.hoiku-map.com/)');
-    expect(text).toContain('(https://osaka.hoiku-map.com/guide/)');
-    for (const ward of data.wards) expect(text).toContain(`[${ward.name}](https://osaka.hoiku-map.com/${ward.id}/)`);
+    expect(text).toContain('(https://find-childcare.app/)');
+    expect(text).toContain('(https://find-childcare.app/guide/)');
+    for (const ward of data.wards) expect(text).toContain(`[${ward.name}](https://find-childcare.app/${ward.id}/)`);
   });
 });

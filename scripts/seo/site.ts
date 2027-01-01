@@ -2,7 +2,7 @@ import type { Dataset, Facility, Ward } from '../../src/schema.ts';
 import { vacancyCount } from '../../src/lib/vacancy.ts';
 import type { OgImageMeta } from './og-image.ts';
 
-export const SITE_ORIGIN = 'https://osaka.hoiku-map.com';
+export const SITE_ORIGIN = 'https://find-childcare.app';
 export const SITE_NAME = '大阪市の保育園 空き状況マップ';
 
 export type FacilityIndexPolicy = 'noindex' | 'open-only' | 'all';

@@ -262,5 +262,5 @@ it('ソース設定はタイルだけを先にWorkerへ渡し地図のR2だけ�
   expect(config.r2_buckets).toEqual([{ binding: 'MAP_TILES', bucket_name: 'find-daycare-map' }]);
   expect(config.workers_dev).toBe(false);
   expect(config.preview_urls).toBe(true);
-  expect(config.routes).toEqual([{ pattern: 'osaka.hoiku-map.com', custom_domain: true }]);
+  expect(config.routes).toEqual([{ pattern: 'find-childcare.app', custom_domain: true }]);
 });

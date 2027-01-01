@@ -43,20 +43,20 @@ describe('AI エージェント連携ガイド', () => {
     const { title, description, url } = aiPageMeta();
     expect(title).toContain('Meta Muse');
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(url).toBe('https://osaka.hoiku-map.com/ai/');
+    expect(url).toBe('https://find-childcare.app/ai/');
     expect(head.match(/<title>/g)).toHaveLength(1);
     expect(head).toContain(`<title>${escapeHtml(title)}</title>`);
     expect(head).toContain(`<meta name="description" content="${escapeHtml(description)}" />`);
-    expect(head).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/ai/" />');
-    expect(head).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/ai/" />');
+    expect(head).toContain('<link rel="canonical" href="https://find-childcare.app/ai/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/ai/" />');
     expect(head).toContain(`<meta property="og:image" content="${ogImage.url}" />`);
     expect(head).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
   it('パンくずと記事の構造化データを出す', () => {
     expect(jsonLd('BreadcrumbList').itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://osaka.hoiku-map.com/' },
-      { '@type': 'ListItem', position: 2, name: 'AI エージェント連携ガイド', item: 'https://osaka.hoiku-map.com/ai/' },
+      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://find-childcare.app/' },
+      { '@type': 'ListItem', position: 2, name: 'AI エージェント連携ガイド', item: 'https://find-childcare.app/ai/' },
     ]);
     const article = jsonLd('Article');
     expect(article.headline).toBe(aiPageMeta().title);
@@ -72,15 +72,15 @@ describe('AI エージェント連携ガイド', () => {
 
   it('Meta Muse に貼る接続の文章に MCP サーバーの URL を入れる', () => {
     const connect = textOf('prompt-muse-connect');
-    expect(connect).toContain('URL: https://osaka.hoiku-map.com/mcp');
+    expect(connect).toContain('URL: https://find-childcare.app/mcp');
     expect(connect).toContain('Remote Streamable HTTP');
     expect(sectionHtml('muse')).toContain('id="prompt-muse-connect"');
-    expect(textOf('mcp-endpoint')).toBe('https://osaka.hoiku-map.com/mcp');
+    expect(textOf('mcp-endpoint')).toBe('https://find-childcare.app/mcp');
   });
 
   it('開発者向けの設定例は JSON として読め、同じ URL を指す', () => {
     expect(JSON.parse(textOf('prompt-dev-config'))).toEqual({
-      mcpServers: { 'osaka-hoiku-map': { type: 'http', url: 'https://osaka.hoiku-map.com/mcp' } },
+      mcpServers: { 'find-childcare': { type: 'http', url: 'https://find-childcare.app/mcp' } },
     });
     expect(sectionHtml('other-agents')).toContain('href="/llms.txt"');
   });

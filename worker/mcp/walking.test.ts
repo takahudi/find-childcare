@@ -92,7 +92,7 @@ describe('OSRM の徒歩ルート', () => {
     expect(url).toBe(
       'https://routing.openstreetmap.de/routed-foot/table/v1/foot/135.4984,34.6823;135.4962,34.6851;135.5032,34.6791;135.4911,34.6872?sources=0&destinations=1;2;3&annotations=duration,distance',
     );
-    expect(new Headers(init?.headers).get('User-Agent')).toBe('osaka-hoiku-map-mcp/1.0 (+https://osaka.hoiku-map.com)');
+    expect(new Headers(init?.headers).get('User-Agent')).toBe('find-childcare-mcp/1.0 (+https://find-childcare.app)');
     expect(result.source).toBe('osrm-foot');
     expect(result.estimates[0]).toMatchObject({ walkingMinutes: 10, walkingMeters: 750, source: 'osrm-foot' });
     expect(result.estimates[1]).toMatchObject({ walkingMeters: null, source: 'straight-line-estimate' });
