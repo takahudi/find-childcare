@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mapAxe, mapContrastSummary } from './map.ts';
 
-const MISSING_PATHS = ['/unknown/', '/facility/nonexistent/'];
+const MISSING_PATHS = ['/unknown/', '/osaka/facility/nonexistent/', '/kita/', '/guide/', '/facility/nonexistent/'];
 
 test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
@@ -50,17 +50,17 @@ test('404 ページを PC のライトモードで表示し、トップ・ガイ
   await expectAccessible(page);
 
   await page.getByRole('link', { name: '北区' }).click();
-  await expect(page).toHaveURL(/\/kita\/$/);
+  await expect(page).toHaveURL(/\/osaka\/kita\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市北区の保育園 空き状況');
 
   await page.goto('/unknown/');
   await page.getByRole('link', { name: '申込み・保活ガイド' }).click();
-  await expect(page).toHaveURL(/\/guide\/$/);
+  await expect(page).toHaveURL(/\/osaka\/guide\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市の保育園 申込み・保活ガイド');
 
   await page.goto('/unknown/');
   await page.getByRole('link', { name: /地図で空きのある施設を探す/ }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/osaka\/$/);
   await expect(page.getByRole('region', { name: '施設一覧' }).getByRole('article').first()).toBeVisible();
   expect(cspViolations).toEqual([]);
 });
@@ -70,7 +70,7 @@ test('モバイルのダークモードでも 404 ページを横スクロール
   await page.emulateMedia({ colorScheme: 'light' });
   await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
-  const response = await page.goto('/facility/nonexistent/');
+  const response = await page.goto('/osaka/facility/nonexistent/');
   expect(response?.status()).toBe(404);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

@@ -29,7 +29,7 @@ async function freeze(page: Page) {
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
 }
 async function openMap(page: Page, mobile = false) {
-  await page.goto('/');
+  await page.goto('/osaka/');
   if (mobile) await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
   await expectPinProbe(page);
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
@@ -135,7 +135,7 @@ for (const viewport of [
   test(`動きを減らす設定でも初期選択の詳細が地図内に収まる ${viewport.width}×${viewport.height}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(viewport);
-    await page.goto('/?facility=' + facilityId);
+    await page.goto('/osaka/?facility=' + facilityId);
     if (viewport.width === 390) await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
     await expectPinProbe(page);
     await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
@@ -145,7 +145,7 @@ for (const viewport of [
 
 test('同じ施設の詳細を開き直すと画面外にずらしたポップアップが地図内に収まる', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 500 });
-  await page.goto('/?facility=' + facilityId);
+  await page.goto('/osaka/?facility=' + facilityId);
   await expectPinProbe(page);
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
   await expectInside(page);
@@ -233,7 +233,7 @@ for (const last of ['facility', 'home']) {
 
 test('地図より高い詳細は上端の余白を優先する', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 130 });
-  await page.goto('/?facility=' + facilityId);
+  await page.goto('/osaka/?facility=' + facilityId);
   await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
   await expectPinProbe(page);
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');

@@ -25,7 +25,7 @@ for (const { viewport, id } of [
 ]) {
   test(`${viewport.width}px: ピンで選んだ遠い施設 ${id} のカード全体が描画後も表示される`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/osaka/');
     await page.route('**/__scroll-test.css', (route) =>
       route.fulfill({
         contentType: 'text/css',
@@ -61,7 +61,7 @@ for (const viewport of [
 ]) {
   test(`${viewport.width}px: 初期 URL の鶴見区の施設のカード全体へ移動する`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/?facility=tsurumi-184308');
+    await page.goto('/osaka/?facility=tsurumi-184308');
     const selected = page.locator('article[aria-current="true"]');
     await expect(selected).toHaveCount(1);
     await expect(selected).toHaveAttribute('data-facility-id', 'tsurumi-184308');
@@ -79,7 +79,7 @@ for (const viewport of [
 ]) {
   test(viewport.width + 'px: カード上のホイールによる一覧のスクロールを巻き戻さない', async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/osaka/');
     await expect(page.locator('article[data-facility-id]')).toHaveCount(data.facilities.length);
     await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
     const facility = data.facilities.find((candidate) => candidate.id === 'tsurumi-184308');
@@ -120,7 +120,7 @@ test('mobile: 地図で選んだ施設をスクロール位置を保ったまま
 }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 412, height: 915 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const cards = page.locator('article[data-facility-id]');
   await expect(cards).toHaveCount(data.facilities.length);
   const initialOrder = await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-facility-id')));
@@ -177,7 +177,7 @@ test('mobile: 地図で選んだ施設をスクロール位置を保ったまま
 
 test('mobile: 地図でヘッダーを隠した状態でもスクロール位置を維持してピン留めし、閉じるで解除できる', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const cards = page.locator('article[data-facility-id]');
   await expect(cards).toHaveCount(data.facilities.length);
   const initialOrder = await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-facility-id')));
@@ -217,7 +217,7 @@ test('mobile: 地図でヘッダーを隠した状態でもスクロール位置
 
 test('mobile: ピン留めされたカードの下までスクロールして別のカードを選んでも表示位置が跳ねない', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const cards = page.locator('article[data-facility-id]');
   await expect(cards).toHaveCount(data.facilities.length);
   const id = 'tsurumi-184308';
@@ -253,7 +253,7 @@ test('mobile: ピン留めされたカードの下までスクロールして別
 
 test('desktop: 一覧をスクロールすると先頭に戻るボタンが表示され、クリックで一覧の先頭に戻る', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const list = page.getByRole('region', { name: '施設一覧', exact: true });
   await expect(list.getByRole('article')).toHaveCount(data.facilities.length);
   const scrollToTop = page.getByRole('button', { name: '先頭に戻る', exact: true });

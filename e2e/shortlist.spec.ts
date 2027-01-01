@@ -15,7 +15,7 @@ const storedIds = (page: Page) =>
     return Array.isArray(stored) ? stored.filter((id: unknown): id is string => typeof id === 'string') : [];
   }, STORAGE_KEY);
 const seedShortlist = async (page: Page, ids: string[]) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, JSON.stringify(ids)] as const);
 };
 const shortlistChip = (page: Page) => page.getByRole('region', { name: '絞り込み' }).getByRole('checkbox', { name: /候補/ });
@@ -27,7 +27,7 @@ test.beforeEach(async ({ context, page }) => {
 });
 
 test('候補に追加・解除でき、再読み込み後も残る', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(shortlistChip(page)).toBeDisabled();
   const [first = '', second = ''] = await cardIds(page);
 
@@ -51,7 +51,7 @@ test('候補に追加・解除でき、再読み込み後も残る', async ({ pa
 test('候補のみの表示で一覧と地図が候補だけになる', async ({ page }) => {
   const ids = [data.facilities[0].id, data.facilities[500].id, data.facilities[1000].id];
   await seedShortlist(page, ids);
-  await page.goto('/?ward=kita');
+  await page.goto('/osaka/?ward=kita');
   await expectFacilityPinCount(page, data.facilities.filter((f) => f.ward === 'kita').length);
 
   await shortlistChip(page).check();
@@ -93,7 +93,7 @@ test('共有 URL を開いても手元の候補を上書きせず、保存する
   const own = data.facilities[3].id;
   const shared = [data.facilities[10].id, data.facilities[20].id];
   await seedShortlist(page, [own]);
-  await page.goto(`/?list=${shared.join(',')},unknown-id&age=0`);
+  await page.goto(`/osaka/?list=${shared.join(',')},unknown-id&age=0`);
 
   const bar = page.getByRole('region', { name: '候補リスト' });
   await expect(bar).toContainText('共有された候補リスト（2件）を表示中');
@@ -115,18 +115,19 @@ test('共有 URL をコピーすると候補と年齢だけの URL になる', a
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const ids = [data.facilities[0].id, data.facilities[1].id];
   await seedShortlist(page, ids);
-  await page.goto('/?age=1&ward=kita');
+  await page.goto('/osaka/?age=1&ward=kita');
   await shortlistChip(page).check();
   await page.getByRole('button', { name: '共有URLをコピー' }).click();
   await expect(page.getByRole('button', { name: 'コピーしました' })).toBeVisible();
   const copied = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(copied.pathname).toBe('/osaka/');
   expect(Object.fromEntries(copied.searchParams)).toEqual({ list: ids.join(','), age: '1' });
 });
 
 test('候補は10件までで、超えるとお知らせを出す', async ({ page }) => {
   const ids = data.facilities.slice(0, 10).map((f) => f.id);
   await seedShortlist(page, ids);
-  await page.goto('/?sort=name');
+  await page.goto('/osaka/?sort=name');
   const extra = (await cardIds(page)).find((id) => id && !ids.includes(id))!;
 
   await star(page, extra).click();
