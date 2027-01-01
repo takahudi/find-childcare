@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "find-daycare",
+  "name": "find-childcare",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-12",
   "workers_dev": false,
@@ -14,5 +14,5 @@
     "run_worker_first": ["/map/tiles/*", "/mcp"],
     "not_found_handling": "404-page",
   },
-  "r2_buckets": [{ "binding": "MAP_TILES", "bucket_name": "find-daycare-map" }],
+  "r2_buckets": [{ "binding": "MAP_TILES", "bucket_name": "find-childcare-map" }],
 }

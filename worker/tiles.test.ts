@@ -259,7 +259,7 @@ it('ソース設定はタイルだけを先にWorkerへ渡し地図のR2だけ�
     run_worker_first: ['/map/tiles/*', '/mcp'],
     not_found_handling: '404-page',
   });
-  expect(config.r2_buckets).toEqual([{ binding: 'MAP_TILES', bucket_name: 'find-daycare-map' }]);
+  expect(config.r2_buckets).toEqual([{ binding: 'MAP_TILES', bucket_name: 'find-childcare-map' }]);
   expect(config.workers_dev).toBe(false);
   expect(config.preview_urls).toBe(true);
   expect(config.routes).toEqual([{ pattern: 'find-childcare.app', custom_domain: true }]);

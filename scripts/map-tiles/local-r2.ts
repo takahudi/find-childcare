@@ -10,7 +10,7 @@ export function putLocalTiles(file: string, persistTo: string) {
       'r2',
       'object',
       'put',
-      `find-daycare-map/${manifest.object.key}`,
+      `find-childcare-map/${manifest.object.key}`,
       '--file',
       file,
       '--config',
