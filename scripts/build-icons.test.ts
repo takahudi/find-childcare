@@ -39,7 +39,7 @@ describe('manifest.webmanifest', () => {
     short_name: v.pipe(v.string(), v.nonEmpty(), v.maxLength(12)),
     description: v.pipe(v.string(), v.nonEmpty()),
     lang: v.literal('ja'),
-    start_url: v.literal('/'),
+    start_url: v.literal('/osaka/'),
     scope: v.literal('/'),
     display: v.literal('standalone'),
     background_color: color,

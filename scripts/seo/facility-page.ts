@@ -1,23 +1,23 @@
 import type { Dataset, Facility, VacancyHistoryEntry, Ward } from '../../src/schema.ts';
 import { FACILITY_TYPE_LABELS, facilityTypeBadges, LICENSING_LABELS } from '../../src/lib/facility-labels.ts';
 import { distanceMeters, formatDistance, walkMinutes } from '../../src/lib/geo.ts';
+import { OSAKA_PATH, SITE_ROOT_PATH, facilityPath, mapLink, wardPath } from '../../src/lib/paths.ts';
 import { AGES, vacancyCount } from '../../src/lib/vacancy.ts';
 import { vacancyExpiryMessage } from '../../src/lib/vacancy-expiry.ts';
 import { formatMonthFull, formatVacancyChangeBadge, vacancyChange } from '../../src/lib/vacancy-history.ts';
-import {
-  LEGEND,
-  admissionLabel,
-  mapLink,
-  facilityPath,
-  formatHours,
-  hiddenText,
-  renderBadges,
-  renderSourcesFooter,
-  vacancyCells,
-  wardPath,
-} from './shared.ts';
+import { LEGEND, admissionLabel, formatHours, hiddenText, renderBadges, renderSourcesFooter, vacancyCells } from './shared.ts';
 import type { OgImageMeta } from './og-image.ts';
-import { SITE_NAME, SITE_ORIGIN, escapeHtml, hasVacancy, jsonLdScript, renderSocialMeta } from './site.ts';
+import {
+  FACILITY_INDEX_POLICY,
+  SITE_NAME,
+  SITE_ORIGIN,
+  escapeHtml,
+  hasVacancy,
+  isFacilityIndexable,
+  jsonLdScript,
+  renderSocialMeta,
+  type FacilityIndexPolicy,
+} from './site.ts';
 
 const NEARBY_LIMIT = 6;
 const jaCollator = new Intl.Collator('ja');
@@ -69,16 +69,22 @@ export function facilityPageMeta(facility: Facility, ward: Ward) {
   return { total, title, description, url: SITE_ORIGIN + facilityPath(facility) };
 }
 
-export function renderFacilityPageHead(facility: Facility, ward: Ward, ogImage: OgImageMeta): string {
+export function renderFacilityPageHead(
+  facility: Facility,
+  ward: Ward,
+  ogImage: OgImageMeta,
+  policy: FacilityIndexPolicy = FACILITY_INDEX_POLICY,
+): string {
   const { title, description, url } = facilityPageMeta(facility, ward);
   const wardUrl = SITE_ORIGIN + wardPath(ward);
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: `${SITE_ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: ward.name, item: wardUrl },
-      { '@type': 'ListItem', position: 3, name: facility.name, item: url },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: `${SITE_ORIGIN}${SITE_ROOT_PATH}` },
+      { '@type': 'ListItem', position: 2, name: '大阪市', item: `${SITE_ORIGIN}${OSAKA_PATH}` },
+      { '@type': 'ListItem', position: 3, name: ward.name, item: wardUrl },
+      { '@type': 'ListItem', position: 4, name: facility.name, item: url },
     ],
   };
   const childCare = {
@@ -101,6 +107,7 @@ export function renderFacilityPageHead(facility: Facility, ward: Ward, ogImage: 
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
+    ...(!isFacilityIndexable(facility, policy) ? ['<meta name="robots" content="noindex, follow" />'] : []),
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     ...renderSocialMeta({ title, description, url, ogImage }),
     jsonLdScript(breadcrumb),
@@ -256,10 +263,11 @@ export function renderFacilityPageBody(
 
   return `<div class="ward-page">
       <header class="ward-topbar">
-        <p class="ward-site"><a href="/">大阪市の保育園 <span>空き状況マップ</span></a></p>
+        <p class="ward-site"><a href="${OSAKA_PATH}">大阪市の保育園 <span>空き状況マップ</span></a></p>
         <nav aria-label="パンくずリスト">
           <ol class="breadcrumb">
-            <li><a href="/">大阪市</a></li>
+            <li><a href="${SITE_ROOT_PATH}">トップ</a></li>
+            <li><a href="${OSAKA_PATH}">大阪市</a></li>
             <li><a href="${escapeHtml(wardPath(ward))}">${wardName}</a></li>
             <li><a href="${escapeHtml(facilityPath(facility))}" aria-current="page">${name}</a></li>
           </ol>
@@ -336,5 +344,3 @@ export function renderFacilityPageBody(
       </main>
     </div>`;
 }
-
-export { facilityPath };

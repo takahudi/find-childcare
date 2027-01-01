@@ -72,7 +72,7 @@ function badgeExtent(png: Uint8Array) {
 describe('buildTopOgCard', () => {
   it('対象エリア・掲載施設数・空きのある施設数と代替テキストを入れる', () => {
     const card = buildTopOgCard(small);
-    expect(card.siteHost).toBe('osaka.hoiku-map.com');
+    expect(card.siteHost).toBe('find-childcare.app');
     expect(card.headingLines).toEqual(['大阪市の保育園', '空き状況マップ']);
     expect(card.metrics).toEqual([
       { label: '対象エリア', value: '2区', tone: 'default' },
@@ -125,7 +125,7 @@ describe('ogImageMeta', () => {
     const meta = ogImageMeta(small);
     expect(meta.path).toMatch(/^\/assets\/og-[0-9a-f]{8}\.png$/);
     expect(meta.fileName).toBe(meta.path.slice(1));
-    expect(meta.url).toBe(`https://osaka.hoiku-map.com${meta.path}`);
+    expect(meta.url).toBe(`https://find-childcare.app${meta.path}`);
     expect([meta.width, meta.height]).toEqual([1200, 630]);
     expect(meta.alt).toBe('大阪市の保育園 空き状況マップ（2区・4施設・空きあり3施設）');
   });

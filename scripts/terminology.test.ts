@@ -23,6 +23,7 @@ const HOIKUEN_ALLOWLIST = new Set([
   'scripts/seo/facility-page.ts',
   'scripts/seo/guide-page.ts',
   'scripts/seo/og-image.ts',
+  'scripts/seo/portal-page.ts',
   'scripts/seo/site.ts',
   'scripts/seo/top-page.ts',
   'scripts/seo/ward-page.ts',

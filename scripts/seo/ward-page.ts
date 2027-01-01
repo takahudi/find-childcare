@@ -1,23 +1,13 @@
 import type { Dataset, Facility, FacilityType, Ward } from '../../src/schema.ts';
 import { FACILITY_TYPES } from '../../src/lib/facility-labels.ts';
+import { OSAKA_PATH, SITE_ROOT_PATH, facilityPath, mapLink, wardPath } from '../../src/lib/paths.ts';
 import { AGES, vacancyCount } from '../../src/lib/vacancy.ts';
 import { vacancyExpiryMessage } from '../../src/lib/vacancy-expiry.ts';
-import {
-  LEGEND,
-  admissionLabel,
-  mapLink,
-  facilityPath,
-  formatHours,
-  hiddenText,
-  renderBadges,
-  renderSourcesFooter,
-  vacancyCells,
-  wardPath,
-} from './shared.ts';
+import { LEGEND, admissionLabel, formatHours, hiddenText, renderBadges, renderSourcesFooter, vacancyCells } from './shared.ts';
 import { ogImageMeta, type OgImageMeta } from './og-image.ts';
 import { SITE_ORIGIN, escapeHtml, formatCount, hasVacancy, jsonLdScript, renderSocialMeta } from './site.ts';
 
-export { admissionLabel, wardPath };
+export { admissionLabel };
 
 const jaCollator = new Intl.Collator('ja');
 
@@ -52,8 +42,9 @@ export function renderWardPageHead(data: Dataset, ward: Ward, ogImage: OgImageMe
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: `${SITE_ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: ward.name, item: url },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: `${SITE_ORIGIN}${SITE_ROOT_PATH}` },
+      { '@type': 'ListItem', position: 2, name: '大阪市', item: `${SITE_ORIGIN}${OSAKA_PATH}` },
+      { '@type': 'ListItem', position: 3, name: ward.name, item: url },
     ],
   };
   const itemList = {
@@ -178,10 +169,11 @@ export function renderWardPageBody(data: Dataset, ward: Ward): string {
       : '';
   return `<div class="ward-page">
       <header class="ward-topbar">
-        <p class="ward-site"><a href="/">大阪市の保育園 <span>空き状況マップ</span></a></p>
+        <p class="ward-site"><a href="${OSAKA_PATH}">大阪市の保育園 <span>空き状況マップ</span></a></p>
         <nav aria-label="パンくずリスト">
           <ol class="breadcrumb">
-            <li><a href="/">大阪市</a></li>
+            <li><a href="${SITE_ROOT_PATH}">トップ</a></li>
+            <li><a href="${OSAKA_PATH}">大阪市</a></li>
             <li><a href="${wardPath(ward)}" aria-current="page">${name}</a></li>
           </ol>
         </nav>

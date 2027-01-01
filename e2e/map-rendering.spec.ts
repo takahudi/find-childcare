@@ -45,7 +45,7 @@ for (const pixelRatio of [1, 2]) {
         if (path.startsWith('/map/tiles/')) tiles.push(response.status());
         if (path.startsWith('/map/assets/')) assets.push({ path, status: response.status() });
       });
-      await page.goto('/');
+      await page.goto('/osaka/');
       await expectFacilityPinCount(page, data.facilities.length);
       const canvas = page.locator('canvas.maplibregl-canvas');
       await expect(canvas).toBeVisible();
@@ -91,7 +91,7 @@ test('選択・並べ替え・自宅の変更では全施設のデータを再�
       }
     };
   });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectFacilityPinCount(page, data.facilities.length);
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: 34.6937, longitude: 135.5023 });
@@ -111,7 +111,7 @@ test('選択・並べ替え・自宅の変更では全施設のデータを再�
 
 test('空きありのピンは重なる空きなしのピンより上の色で描かれる', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectFacilityPinCount(page, data.facilities.length);
   await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
   const overlap = await page.evaluate(() => {
@@ -146,7 +146,7 @@ test('空きありのピンは重なる空きなしのピンより上の色で�
 
 test('選択したピンはアクセントの輪で強調し、閉じた詳細をクリックで開き直せる', async ({ page }, testInfo) => {
   const id = 'kita-13311';
-  await page.goto('/?facility=' + id);
+  await page.goto('/osaka/?facility=' + id);
   await expectSelectedPinCount(page, 1);
   await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
   await page.locator('section[aria-label="地図"]').getByRole('button', { name: 'Close popup' }).click();
@@ -165,7 +165,7 @@ for (const [id, shape] of [
   ['nishi-kigyo-01', 'square'],
 ] as const) {
   test(`${shape} の選択ピンの角を画素で区別する`, async ({ page }, testInfo) => {
-    await page.goto('/?facility=' + id);
+    await page.goto('/osaka/?facility=' + id);
     await expectSelectedPinCount(page, 1);
     await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
     await page.locator('section[aria-label="地図"]').getByRole('button', { name: 'Close popup' }).click();
@@ -190,7 +190,7 @@ test('ピンの中心に空きありは白い数字、空きなしはfull色の�
   for (const facility of [open!, full!]) {
     const id = facility.id;
     const vacancy = vacancyTotal(facility);
-    await page.goto('/?facility=' + id);
+    await page.goto('/osaka/?facility=' + id);
     await expectSelectedPinCount(page, 1);
     await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
     await page.getByRole('region', { name: '地図', exact: true }).getByRole('button', { name: 'Close popup' }).click();
@@ -209,7 +209,7 @@ test('ピンの中心に空きありは白い数字、空きなしはfull色の�
 });
 
 test('ポインターを動かさず絞り込みや地図移動をしてもカーソルを更新する', async ({ page }) => {
-  await page.goto('/?facility=higashiyodogawa-133106');
+  await page.goto('/osaka/?facility=higashiyodogawa-133106');
   await expectSelectedPinCount(page, 1);
   const region = page.getByRole('region', { name: '地図', exact: true });
   const ready = page.locator('[aria-busy]:has(> .maplibregl-map)');
@@ -245,7 +245,7 @@ test('ポインターを動かさず絞り込みや地図移動をしてもカ�
 
 test('空いた地図をドラッグするとき、開始点へピンが来てもカーソルはpointerにならない', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/?facility=higashiyodogawa-133106');
+  await page.goto('/osaka/?facility=higashiyodogawa-133106');
   await expectSelectedPinCount(page, 1);
   const region = page.getByRole('region', { name: '地図', exact: true });
   const ready = page.locator('[aria-busy]:has(> .maplibregl-map)');

@@ -49,8 +49,8 @@ import {
   type OfficialLinkKey,
 } from './guide-content.ts';
 import type { OgImageMeta } from './og-image.ts';
-import { GUIDE_PATH, wardPath } from './shared.ts';
-import { SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
+import { ABOUT_PATH, GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
+import { PORTAL_SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
 
 const BREADCRUMB_NAME = '申込み・保活ガイド';
 
@@ -69,11 +69,12 @@ export function renderGuidePageHead(ogImage: OgImageMeta): string {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: `${SITE_ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: BREADCRUMB_NAME, item: url },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: `${SITE_ORIGIN}${SITE_ROOT_PATH}` },
+      { '@type': 'ListItem', position: 2, name: '大阪市', item: `${SITE_ORIGIN}${OSAKA_PATH}` },
+      { '@type': 'ListItem', position: 3, name: BREADCRUMB_NAME, item: url },
     ],
   };
-  const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` };
+  const publisher = { '@type': 'Organization', name: PORTAL_SITE_NAME, url: `${SITE_ORIGIN}${SITE_ROOT_PATH}` };
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -404,10 +405,11 @@ export function renderGuidePageBody(data: Dataset): string {
   const toc = GUIDE_SECTIONS.map((s) => `<li><a href="#${s.id}">${escapeHtml(s.title)}</a></li>`);
   return `<div class="ward-page">
       <header class="ward-topbar">
-        <p class="ward-site"><a href="/">大阪市の保育園 <span>空き状況マップ</span></a></p>
+        <p class="ward-site"><a href="${OSAKA_PATH}">大阪市の保育園 <span>空き状況マップ</span></a></p>
         <nav aria-label="パンくずリスト">
           <ol class="breadcrumb">
-            <li><a href="/">大阪市</a></li>
+            <li><a href="${SITE_ROOT_PATH}">トップ</a></li>
+            <li><a href="${OSAKA_PATH}">大阪市</a></li>
             <li><a href="${GUIDE_PATH}" aria-current="page">${BREADCRUMB_NAME}</a></li>
           </ol>
         </nav>
@@ -418,7 +420,7 @@ export function renderGuidePageBody(data: Dataset): string {
           <p class="guide-lead">大阪市の保育施設の申込みの流れ・日程・利用調整の点数・保育料を、大阪市の公式資料にもとづいてまとめました。</p>
           <p class="guide-note">${escapeHtml(GUIDE_SOURCE_NOTE)}</p>
           <div class="hero-cta">
-            <a class="cta" href="/"><span aria-hidden="true">📍</span>地図で空きのある施設を探す</a>
+            <a class="cta" href="${OSAKA_PATH}"><span aria-hidden="true">📍</span>地図で空きのある施設を探す</a>
             <span class="cta-sub">0〜5歳のクラス年齢別の空き人数・自宅から近い順</span>
           </div>
           <nav class="guide-toc" aria-labelledby="guide-toc-heading">
@@ -441,7 +443,7 @@ export function renderGuidePageBody(data: Dataset): string {
           <ul class="wards">
             ${data.wards.map((w) => `<li><a href="${wardPath(w)}">${escapeHtml(w.name)}</a></li>`).join('\n            ')}
           </ul>
-          <p class="guide-map-link"><a href="/">地図アプリで全区の空き状況を見る</a></p>
+          <p class="guide-map-link"><a href="${OSAKA_PATH}">地図アプリで全区の空き状況を見る</a></p>
         </nav>
 
         <section class="guide-section guide-sources" id="${SOURCES_SECTION.id}" aria-labelledby="sources-heading">
@@ -452,6 +454,7 @@ export function renderGuidePageBody(data: Dataset): string {
               .join('\n            ')}
           </ul>
           <p>${escapeHtml(SOURCES_REMINDER)}</p>
+          <p class="guide-link"><a href="${ABOUT_PATH}">このサイトについて</a> ／ <a href="${SITE_ROOT_PATH}">対応自治体一覧</a></p>
         </section>
       </main>
     </div>`;

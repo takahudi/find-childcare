@@ -28,7 +28,7 @@ test('旧キーのテーマ・自宅・候補を引き継ぎ、解除後は復�
     'find-daycare:home': home,
     'find-daycare:shortlist': JSON.stringify([facilityId]),
   });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const root = page.locator(':root');
   const clearHome = page.getByRole('banner').getByRole('button', { name: '解除', exact: true });
   const star = page
@@ -56,7 +56,7 @@ test('旧キーのテーマ・自宅・候補を引き継ぎ、解除後は復�
 test('区ページだけを開いても旧キーのテーマを引き継ぐ', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await seed(page, { 'find-daycare:theme': 'dark' });
-  await page.goto('/kita/');
+  await page.goto('/osaka/kita/');
   await expect(page.locator(':root')).toHaveAttribute('data-theme', 'dark');
   expect(await stored(page)).toEqual({ 'find-childcare:theme': 'dark' });
 });

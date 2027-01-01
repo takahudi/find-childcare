@@ -96,7 +96,7 @@ for (const [device, viewport, mobile] of [
     await page.setViewportSize(viewport);
     await installClock(page, '2026-10-31T23:59:00+09:00');
     await page.clock.pauseAt(new Date('2026-10-31T23:59:00+09:00'));
-    await page.goto('/?facility=' + licensed.id);
+    await page.goto('/osaka/?facility=' + licensed.id);
     await expectLoaded(page);
     expect(await page.evaluate(() => Date.now())).toBe(Date.parse('2026-10-31T23:59:00+09:00'));
     await expect(warning(page)).toHaveCount(0);
@@ -109,7 +109,7 @@ for (const [device, viewport, mobile] of [
   test(device + ': 日本時間11月1日0時から全区の警告と認可施設の印を表示する', async ({ page }) => {
     await page.setViewportSize(viewport);
     await installClock(page, '2026-11-01T00:00:00+09:00');
-    await page.goto('/?facility=' + licensed.id);
+    await page.goto('/osaka/?facility=' + licensed.id);
     await expectLoaded(page);
     await expect(warning(page)).toHaveText(
       '空き情報（企業主導型を除く）は11月1日入所用のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。',
@@ -125,7 +125,7 @@ for (const [device, viewport, mobile] of [
     await expect(popup).toContainText(licensed.name);
     await expect(popup.getByText(badge, { exact: true })).toBeVisible();
     await expectAccessible(page, ['.maplibregl-popup']);
-    await page.goto('/?facility=' + corporate.id);
+    await page.goto('/osaka/?facility=' + corporate.id);
     const corporatePopup = await showPopup(page, mobile);
     await expect(corporatePopup).toContainText(corporate.name);
     await expect(corporatePopup.getByText(badge, { exact: true })).toHaveCount(0);
@@ -137,7 +137,7 @@ for (const [device, viewport, mobile] of [
     const expiredIds = new Set(['kita', 'abeno']);
     const mixed = vacancyFixture({ kita: '2026-11-01', abeno: '2026-11-01' }, '2026-12-01');
     await page.route('**/assets/facilities-*.json', (route) => route.fulfill({ json: mixed }));
-    await page.goto('/?facility=' + licensed.id);
+    await page.goto('/osaka/?facility=' + licensed.id);
     await expectLoaded(page);
     const names = mixed.wards
       .filter((ward) => expiredIds.has(ward.id))
@@ -157,7 +157,7 @@ for (const [device, viewport, mobile] of [
     const popup = await showPopup(page, mobile);
     await expect(popup.getByText(badge, { exact: true })).toBeVisible();
     await expectAccessible(page, ['.maplibregl-popup']);
-    await page.goto('/?facility=' + fresh.id);
+    await page.goto('/osaka/?facility=' + fresh.id);
     const freshPopup = await showPopup(page, mobile);
     await expect(freshPopup).toContainText(fresh.name);
     await expect(freshPopup.getByText(badge, { exact: true })).toHaveCount(0);
@@ -167,7 +167,7 @@ for (const [device, viewport, mobile] of [
     await installClock(page, '2026-12-01T00:00:00+09:00');
     const mixed = vacancyFixture({ kita: '2026-11-01', abeno: '2026-12-01' }, '2027-01-01', '2026-11-27');
     await page.route('**/assets/facilities-*.json', (route) => route.fulfill({ json: mixed }));
-    await page.goto('/?facility=' + licensed.id);
+    await page.goto('/osaka/?facility=' + licensed.id);
     await expectLoaded(page);
     const grouped = mixed.wards
       .filter((ward) => ['kita', 'abeno'].includes(ward.id))
@@ -187,7 +187,7 @@ for (const [device, viewport, mobile] of [
 test('開いたまま日本時間の入所月を迎えると警告と印が切り替わる', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-31T23:59:00+09:00') });
   await page.clock.pauseAt(new Date('2026-10-31T23:59:00+09:00'));
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectLoaded(page);
   await expect(warning(page)).toHaveCount(0);
   await page.clock.runFor(59_999);
@@ -204,7 +204,7 @@ test('開いたまま日本時間の入所月を迎えると警告と印が切�
 test('入所日まで25日以上ある画面でも月初まで警告を出さない', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-01T00:00:00+09:00') });
   await page.clock.pauseAt(new Date('2026-10-01T00:00:00+09:00'));
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectLoaded(page);
   await page.clock.fastForward(20 * 24 * 60 * 60 * 1000);
   await page.clock.fastForward(10 * 24 * 60 * 60 * 1000);
@@ -220,7 +220,7 @@ for (const event of ['visibilitychange', 'pageshow', 'focus'] as const) {
     const before = new Date('2026-10-31T23:59:00+09:00');
     await page.clock.install({ time: before });
     await page.clock.pauseAt(before);
-    await page.goto('/');
+    await page.goto('/osaka/');
     await expectLoaded(page);
     const elements = await page.evaluateHandle(() => ({
       cards: [...document.querySelectorAll('article, article *')],
@@ -262,7 +262,7 @@ for (const event of ['visibilitychange', 'pageshow', 'focus'] as const) {
     const before = new Date('2026-10-31T23:59:00+09:00');
     await page.clock.install({ time: before });
     await page.clock.pauseAt(before);
-    await page.goto('/');
+    await page.goto('/osaka/');
     await expectLoaded(page);
     await expect(warning(page)).toHaveCount(0);
     await page.clock.setSystemTime(new Date('2026-11-01T00:00:00+09:00'));

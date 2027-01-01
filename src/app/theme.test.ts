@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import indexCss from '../index.css?raw';
-import indexHtml from '../../index.html?raw';
+import indexHtml from '../../osaka/index.html?raw';
 import wardPageHtml from '../../ward-page.html?raw';
 import { THEME_COLORS, syncThemeColor } from './theme-preference.ts';
 import {

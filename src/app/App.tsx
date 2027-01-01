@@ -18,6 +18,7 @@ import { MapLegend } from '../features/map/MapLegend';
 import { MapFallback } from '../features/map/MapFallback';
 import { createMapLoader } from '../features/map/map-loader';
 import { scheduleTask } from '../lib/schedule-task';
+import { AI_GUIDE_PATH, GUIDE_PATH } from '../lib/paths';
 import { ShortlistBar } from '../features/shortlist/ShortlistBar';
 import { useShortlist } from '../features/shortlist/useShortlist';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -235,7 +236,7 @@ export default function App({ data, initialMobileView }: { data: Dataset; initia
 
         <div className={styles.topbarActions}>
           <div className={styles.topbarLinks}>
-            <a href="/ai/" className={styles.headerLink} aria-label="AI連携ガイド">
+            <a href={AI_GUIDE_PATH} className={styles.headerLink} aria-label="AI連携ガイド">
               <svg
                 className={styles.headerLinkIcon}
                 viewBox="0 0 24 24"
@@ -256,7 +257,7 @@ export default function App({ data, initialMobileView }: { data: Dataset; initia
                 AI<span className={styles.headerLinkLong}>連携</span>
               </span>
             </a>
-            <a href="/guide/" className={styles.headerLink} aria-label="申込みガイド">
+            <a href={GUIDE_PATH} className={styles.headerLink} aria-label="申込みガイド">
               <svg
                 className={styles.headerLinkIcon}
                 viewBox="0 0 24 24"

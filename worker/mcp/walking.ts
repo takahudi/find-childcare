@@ -40,7 +40,7 @@ export interface WalkingOptions {
 export const MAX_ROUTING_DESTINATIONS = 20;
 
 const DEFAULT_OSRM_BASE_URL = 'https://routing.openstreetmap.de/routed-foot';
-const USER_AGENT = 'osaka-hoiku-map-mcp/1.0 (+https://osaka.hoiku-map.com)';
+const USER_AGENT = 'find-childcare-mcp/1.0 (+https://find-childcare.app)';
 const CACHE_ORIGIN = 'https://walking-cache.internal/v1';
 const CACHE_CONTROL = 'public, max-age=604800';
 const DEFAULT_TIMEOUT_MS = 8000;

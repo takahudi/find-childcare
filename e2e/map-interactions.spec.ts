@@ -19,7 +19,7 @@ import { distanceMeters } from '../src/lib/geo.ts';
 
 const ready = (page: Page) => page.locator('[aria-busy]:has(> .maplibregl-map)');
 async function openFacility(page: Page, id: string) {
-  await page.goto('/?facility=' + id);
+  await page.goto('/osaka/?facility=' + id);
   await expectPinProbe(page);
   await expect(page.locator('.maplibregl-popup')).toBeVisible();
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
@@ -127,7 +127,7 @@ test('同じ段でラベルが違うピンは南を手前に描き、画素で�
   await openFacility(page, south.id);
   await page.getByRole('region', { name: '地図', exact: true }).getByRole('button', { name: 'Close popup' }).click();
   await page.evaluate(() => {
-    history.pushState({}, '', '/');
+    history.pushState({}, '', '/osaka/');
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
   await expectSelectedPinCount(page, 0);
@@ -191,7 +191,7 @@ test('同じ段でラベルが違うピンは南を手前に描き、画素で�
 
 test('閉じた詳細は別のカードを選んでから選び直すと再び開く', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectPinProbe(page);
   const [first, second] = data.facilities;
   const card = (id: string) => page.locator('article[data-facility-id="' + id + '"]');
@@ -210,7 +210,7 @@ for (const viewport of [
 ]) {
   test('初期URL選択の詳細が地図内に収まる ' + viewport.width + '×' + viewport.height, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/?facility=taisho-82305');
+    await page.goto('/osaka/?facility=taisho-82305');
     if (viewport.width === 390) await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
     await expectPinProbe(page);
     await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
@@ -252,7 +252,7 @@ test('モバイルの地図モードでは表示切替を画面下部中央に�
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: home.lat, longitude: home.lng });
   await page.setViewportSize(viewport);
-  await page.goto('/');
+  await page.goto('/osaka/');
   await page.getByRole('banner').getByRole('button', { name: '現在地', exact: true }).click();
   await waitForLocation(page);
   const toggleBefore = await expectViewToggleFloating(page, viewport);
@@ -422,7 +422,7 @@ test('低い画面のモバイルでも地図が上端に届くまで手動ス�
   // 絞り込みが2段に折り返す幅で、表示切替より上に地図の最小表示高さ（120px）が残る低い画面
   const viewportHeight = 590;
   await page.setViewportSize({ width: 375, height: viewportHeight });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await page.getByRole('banner').getByRole('button', { name: '現在地', exact: true }).click();
   await waitForLocation(page);
   await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
@@ -468,7 +468,7 @@ test('モバイルのリスト初期表示では地図を先読みせず、深�
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(page.getByRole('region', { name: '施設一覧' }).getByRole('article').first()).toBeVisible();
   await expect(page.locator('.maplibregl-map')).toHaveCount(0);
   await expect(viewToggle(page).getByRole('button')).toHaveText(['リスト', '地図']);
@@ -493,7 +493,7 @@ test('地図を動かしても自宅に戻るボタンで自宅と近い5施設�
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: home.lat, longitude: home.lng });
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectPinProbe(page);
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
 
@@ -561,7 +561,7 @@ test('施設を選択した状態で地図上の自宅ピンをクリックす�
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: home.lat, longitude: home.lng });
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectPinProbe(page);
   await expect(ready(page)).toHaveAttribute('aria-busy', 'false');
 
@@ -630,7 +630,7 @@ test('mobile: 地図で施設を選択した状態で自宅ピンをタップす
   });
   const page = await context.newPage();
   try {
-    await page.goto('/');
+    await page.goto('/osaka/');
     await page.getByRole('banner').getByRole('button', { name: '現在地', exact: true }).tap();
     await waitForLocation(page);
     await viewToggle(page).getByRole('button', { name: '地図', exact: true }).tap();

@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
     if (/^https?:\/\/(?!localhost[:/])/.test(request.url())) requests.push(request.url());
   });
   await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/osaka/');
 });
 
 test.afterEach(async ({ page }) => {

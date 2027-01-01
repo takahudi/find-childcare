@@ -29,13 +29,13 @@ async function expectAccessible(page: Page, selectors: string[] = []) {
 }
 
 test('申込みガイドは JavaScript なしで本文と構造化データを返す', async ({ request }) => {
-  const response = await request.get('/guide/');
+  const response = await request.get('/osaka/guide/');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-security-policy']).toContain("default-src 'self'");
   const html = await response.text();
   expect(html).toContain('<h1 id="guide-heading">大阪市の保育園 申込み・保活ガイド</h1>');
-  expect(html).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/guide/" />');
-  expect(html).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/guide/" />');
+  expect(html).toContain('<link rel="canonical" href="https://find-childcare.app/osaka/guide/" />');
+  expect(html).toContain('<meta property="og:url" content="https://find-childcare.app/osaka/guide/" />');
   for (const type of ['BreadcrumbList', 'Article', 'FAQPage']) expect(html).toContain(`"@type":"${type}"`);
   for (const id of SECTION_IDS) expect(html).toContain(`id="${id}"`);
   expect(html).not.toContain('<!-- seo:');
@@ -43,15 +43,15 @@ test('申込みガイドは JavaScript なしで本文と構造化データを�
 });
 
 test('末尾のスラッシュがないガイドの URL はガイドへ転送する', async ({ page }) => {
-  await page.goto('/guide');
-  await expect(page).toHaveURL(/\/guide\/$/);
+  await page.goto('/osaka/guide');
+  await expect(page).toHaveURL(/\/osaka\/guide\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市の保育園 申込み・保活ガイド');
 });
 
 test('ガイドを PC のライトモードで表示し、アクセシビリティ違反がなく地図アプリへ移れる', async ({ page }) => {
   const cspViolations = collectCspViolations(page);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/guide/');
+  await page.goto('/osaka/guide/');
   await expect(page).toHaveTitle(/^大阪市の保育園 申込み・保活ガイド｜/);
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -61,7 +61,7 @@ test('ガイドを PC のライトモードで表示し、アクセシビリテ�
   await expectAccessible(page);
 
   await page.getByRole('link', { name: /地図で空きのある施設を探す/ }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/osaka\/$/);
   await expect(page.getByRole('region', { name: '施設一覧' }).getByRole('article').first()).toBeVisible();
   expect(cspViolations).toEqual([]);
 });
@@ -71,32 +71,32 @@ test('モバイルのダークモードでもガイドを横スクロールな�
   await page.emulateMedia({ colorScheme: 'light' });
   await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/guide/');
+  await page.goto('/osaka/guide/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await expectAccessible(page);
   expect(cspViolations).toEqual([]);
 });
 
-test('ガイドから区ページへ、トップのアプリのフッターからガイドへたどれる', async ({ page }) => {
-  await page.goto('/guide/');
+test('ガイドから区ページへ、大阪市アプリのフッターからガイドへたどれる', async ({ page }) => {
+  await page.goto('/osaka/guide/');
   const wards = page.getByRole('navigation', { name: '区別の空き状況' }).getByRole('link');
   await expect(wards).toHaveCount(data.wards.length + 1);
   await wards.getByText('北区', { exact: true }).click();
-  await expect(page).toHaveURL(/\/kita\/$/);
+  await expect(page).toHaveURL(/\/osaka\/kita\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市北区の保育園 空き状況');
 
-  const response = await page.goto('/');
-  expect(await response!.text()).toContain('<a href="/guide/">');
+  const response = await page.goto('/osaka/');
+  expect(await response!.text()).toContain('<a href="/osaka/guide/">');
   await page.getByRole('link', { name: '申込みの流れ・日程・利用調整の点数を確認する（申込みガイド）' }).click();
-  await expect(page).toHaveURL(/\/guide\/$/);
+  await expect(page).toHaveURL(/\/osaka\/guide\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市の保育園 申込み・保活ガイド');
 });
 
 test('点数シミュレーターで条件を選ぶと合計点数と内訳が変わり、リセットで既定に戻る', async ({ page }) => {
   const cspViolations = collectCspViolations(page);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/guide/');
+  await page.goto('/osaka/guide/');
   const calc = page.getByRole('form', { name: '点数シミュレーター' });
   const total = calc.locator('[data-score="total"]');
   const baseDetail = calc.locator('[data-score="base-detail"]');
@@ -154,7 +154,7 @@ for (const [device, viewport] of [
   test(`${device}で地図アプリのヘッダーからガイドへ移れる`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/');
+    await page.goto('/osaka/');
     const banner = page.getByRole('banner');
     const link = banner.getByRole('link', { name: '申込みガイド' });
     const [linkBox, toggleBox, infoBox] = await Promise.all([
@@ -175,13 +175,13 @@ for (const [device, viewport] of [
     await expectAccessible(page, ['header:has(h1)']);
 
     await link.click();
-    await expect(page).toHaveURL(/\/guide\/$/);
+    await expect(page).toHaveURL(/\/osaka\/guide\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('大阪市の保育園 申込み・保活ガイド');
   });
 
   test(`${device}で地図アプリのヘッダーから AI 連携ガイドへ移れる`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/osaka/');
     const banner = page.getByRole('banner');
     const link = banner.getByRole('link', { name: 'AI連携ガイド' });
     const [aiBox, guideBox, infoBox] = await Promise.all([
@@ -207,7 +207,7 @@ for (const [device, viewport] of [
 
 test('360px 幅でもヘッダーのリンクと時点ピルが1行に収まり横スクロールしない', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const banner = page.getByRole('banner');
   const [aiBox, guideBox, infoBox] = await Promise.all([
     banner.getByRole('link', { name: 'AI連携ガイド' }).boundingBox(),

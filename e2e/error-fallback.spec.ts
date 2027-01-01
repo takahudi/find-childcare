@@ -53,7 +53,7 @@ async function expectAccessibleInBothThemes(page: Page) {
 test('地図の部品を読み込めなくても一覧・絞り込み・候補が使え、再読み込みで地図が出る', async ({ page }) => {
   const chunk = '**/assets/MapView-*.js';
   await page.route(chunk, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectFallback(page, 'chunk-load');
   await expectListAndFiltersUsable(page);
   await expectShortlistUsable(page);
@@ -72,7 +72,7 @@ test('WebGL が使えない環境では地図の代わりに案内を出し、�
       return args[0] === 'webgl' || args[0] === 'webgl2' ? null : Reflect.apply(getContext, this, args);
     });
   });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectFallback(page, 'webgl-unsupported');
   await expect(page.locator('.maplibregl-map')).toHaveCount(0);
   await expect(mapRegion(page).locator('[aria-busy]')).toHaveAttribute('aria-busy', 'false');
@@ -82,7 +82,7 @@ test('WebGL が使えない環境では地図の代わりに案内を出し、�
 });
 
 test('WebGL の描画が失われたら案内を重ね、再表示で地図が戻る', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expectPinProbe(page);
   await expectFacilityPinCount(page, data.facilities.length);
   await page.evaluate(() => {
@@ -100,7 +100,7 @@ test('WebGL の描画が失われたら案内を重ね、再表示で地図が�
 test('地図データの取得が続けて失敗したら案内を出し、再読み込みで地図が戻る', async ({ page }) => {
   const tiles = '**/map/tiles/**';
   await page.route(tiles, (route) => route.fulfill({ status: 500, body: '' }));
-  await page.goto('/');
+  await page.goto('/osaka/');
   // 地図の部品と施設一覧の描画を待ってからタイルを取りに行くため、失敗が3回そろうまで既定の待ち時間を超えることがある。
   await expectFallback(page, 'map-error', 20_000);
   await expectListAndFiltersUsable(page);

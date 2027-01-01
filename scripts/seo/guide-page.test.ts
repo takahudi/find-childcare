@@ -33,24 +33,28 @@ describe('申込みガイド', () => {
     const { title, description, url } = guidePageMeta();
     expect(title).toContain('大阪市の保育園');
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(url).toBe('https://osaka.hoiku-map.com/guide/');
+    expect(url).toBe('https://find-childcare.app/osaka/guide/');
     expect(head.match(/<title>/g)).toHaveLength(1);
     expect(head).toContain(`<title>${escapeHtml(title)}</title>`);
     expect(head).toContain(`<meta name="description" content="${escapeHtml(description)}" />`);
-    expect(head).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/guide/" />');
-    expect(head).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/guide/" />');
+    expect(head).toContain('<link rel="canonical" href="https://find-childcare.app/osaka/guide/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/osaka/guide/" />');
     expect(head).toContain(`<meta property="og:image" content="${ogImage.url}" />`);
     expect(head).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
   it('パンくず・記事・FAQ の構造化データを出す', () => {
     expect(jsonLd('BreadcrumbList').itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://osaka.hoiku-map.com/' },
-      { '@type': 'ListItem', position: 2, name: '申込み・保活ガイド', item: 'https://osaka.hoiku-map.com/guide/' },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://find-childcare.app/' },
+      { '@type': 'ListItem', position: 2, name: '大阪市', item: 'https://find-childcare.app/osaka/' },
+      { '@type': 'ListItem', position: 3, name: '申込み・保活ガイド', item: 'https://find-childcare.app/osaka/guide/' },
     ]);
     const article = jsonLd('Article');
     expect(article.headline).toBe(guidePageMeta().title);
     expect(article.dateModified).toBe(GUIDE_LASTMOD);
+    const publisher = { '@type': 'Organization', name: '保育園 空き状況マップ', url: 'https://find-childcare.app/' };
+    expect(article.author).toEqual(publisher);
+    expect(article.publisher).toEqual(publisher);
     expect(article.citation.map((c: { url: string }) => c.url)).toEqual(Object.values(OFFICIAL_LINKS).map((l) => l.url));
   });
 
@@ -115,14 +119,14 @@ describe('申込みガイド', () => {
 
   it('全区のページと地図アプリへリンクする', () => {
     expect(data.wards).toHaveLength(24);
-    for (const ward of data.wards) expect(body).toContain(`<a href="/${ward.id}/">${ward.name}</a>`);
-    expect(body).toContain('<a class="cta" href="/">');
+    for (const ward of data.wards) expect(body).toContain(`<a href="/osaka/${ward.id}/">${ward.name}</a>`);
+    expect(body).toContain('<a class="cta" href="/osaka/">');
   });
 
   it('本文では「保育園」を h1 とサイト名にしか使わない', () => {
     const rest = body
       .replace(/<h1[^>]*>.*?<\/h1>/, '')
-      .replace('<p class="ward-site"><a href="/">大阪市の保育園 <span>空き状況マップ</span></a></p>', '');
+      .replace('<p class="ward-site"><a href="/osaka/">大阪市の保育園 <span>空き状況マップ</span></a></p>', '');
     expect(body.match(/保育園/g)!.length).toBeGreaterThan(rest.match(/保育園/g)?.length ?? 0);
     expect(rest).not.toContain('保育園');
   });

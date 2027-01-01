@@ -80,7 +80,7 @@ async function expectChecked(page: Page, checked: 'ダーク' | 'ライト' | '�
 
 test('デフォルトはシステムの配色設定に従い、未切替ならOSの変更にも追従する', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await page.goto('/osaka/');
 
   const banner = page.getByRole('banner');
   await expect(themeTrigger(page)).toBeVisible();
@@ -105,7 +105,7 @@ for (const [device, viewport] of [
     await page.setViewportSize(viewport);
     await page.emulateMedia({ colorScheme: 'light' });
     await page.clock.setFixedTime(beforeAdmission);
-    await page.goto('/');
+    await page.goto('/osaka/');
 
     const banner = page.getByRole('banner');
     const root = page.locator(':root');
@@ -209,7 +209,7 @@ for (const [device, viewport] of [
 test('区ページは保存済みのテーマを theme-color にも反映する', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.addInitScript(() => localStorage.setItem('find-childcare:theme', 'dark'));
-  await page.goto('/kita/');
+  await page.goto('/osaka/kita/');
   await expect(page.locator(':root')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator(':root')).toHaveCSS('background-color', DARK_BG);
   await expectThemeColors(page, DARK_THEME_COLOR, DARK_THEME_COLOR);
@@ -227,7 +227,7 @@ test('ダークモードでは地図・凡例・ポップアップ・ピンも�
   });
 
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/?facility=kita-13311');
+  await page.goto('/osaka/?facility=kita-13311');
   const mapRegion = page.locator('section[aria-label="地図"]');
   const ready = page.locator('[aria-busy]:has(> .maplibregl-map)');
   await expectSelectedPinCount(page, 1);
@@ -301,7 +301,7 @@ test('モバイルのダークモードでリスト表示と地図ポップア�
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await page.goto('/osaka/');
 
   const firstCardId = await page
     .getByRole('region', { name: '施設一覧' })

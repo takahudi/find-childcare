@@ -52,7 +52,7 @@ import {
   TIE_BREAKERS,
   type GuideContentSectionId,
 } from '../../scripts/seo/guide-content.ts';
-import { GUIDE_PATH, appUrl, facilityPath, wardPath } from '../../scripts/seo/shared.ts';
+import { GUIDE_PATH, OSAKA_PATH, appUrl, facilityPath, wardPath } from '../../src/lib/paths.ts';
 import { SITE_ORIGIN, hasVacancy } from '../../scripts/seo/site.ts';
 import { ORIGIN_JSON_SCHEMA, OriginInputSchema, resolveOrigin, type ResolvedOrigin } from './origin.ts';
 import { ToolError } from './tool-error.ts';
@@ -315,7 +315,8 @@ const searchFacilities = defineTool({
     }
 
     const ids = rows.map((r) => r.facility.id);
-    const mapUrl = ids.length > 0 ? buildShareUrl(siteUrl('/'), ids.slice(0, MAX_SHORTLIST), options.ages) : siteUrl('/');
+    const mapUrl =
+      ids.length > 0 ? buildShareUrl(siteUrl(OSAKA_PATH), ids.slice(0, MAX_SHORTLIST), options.ages) : siteUrl(OSAKA_PATH);
     const facilities = rows.map(({ facility, walking }) => facilityItem(facility, options.ages, origin, walking));
     const lines = [
       `条件に合う施設: ${listing.visible.length}件（表示 ${rows.length}件）`,

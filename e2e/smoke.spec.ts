@@ -47,7 +47,7 @@ test.beforeEach(async ({ page }) => {
   });
   // 住所検索以外に外部への通信が紛れ込まないように遮断する
   await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/osaka/');
 });
 
 test('トップページを開き、空き情報と出典の詳細を開閉できる', async ({ page }) => {
@@ -79,7 +79,7 @@ test('施設名からキーボードで施設ページを開ける', async ({ pa
   const id = await card.getAttribute('data-facility-id');
   const link = card.getByRole('heading', { level: 2 }).getByRole('link');
   await link.press('Enter');
-  await expect(page).toHaveURL(`/facility/${encodeURIComponent(id!)}/`);
+  await expect(page).toHaveURL(`/osaka/facility/${encodeURIComponent(id!)}/`);
 });
 
 test('スマホで詳細を展開してから施設名と同じ施設ページを開ける', async ({ page }) => {
@@ -89,7 +89,7 @@ test('スマホで詳細を展開してから施設名と同じ施設ページ�
   const name = await link.innerText();
   const href = await link.getAttribute('href');
   await card.getByRole('button', { name: '詳細を見る' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/osaka/');
   const detail = card.getByRole('link', { name: '施設ページを見る' });
   await expect(detail).toHaveAttribute('href', href!);
   await detail.click();
@@ -161,7 +161,7 @@ test('区の選択は折りたたまれ、展開して選択クリアと全区�
   await selectAll.click();
   await expect(trigger).toHaveText('区 すべて');
   await expect(cards).toHaveCount(data.facilities.length);
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/osaka/');
 
   await page.keyboard.press('Escape');
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
@@ -240,7 +240,7 @@ test.afterEach(async ({ page }) => {
   expect(violationsByPage.get(page), '読み込みと操作の間に CSP 違反がない').toEqual([]);
 });
 
-for (const path of ['/', '/?a=b']) {
+for (const path of ['/osaka/', '/osaka/?a=b']) {
   test(`${path} はセキュリティヘッダー付きでアプリを表示する`, async ({ page }) => {
     const response = await page.goto(path);
 

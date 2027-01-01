@@ -20,7 +20,7 @@ for (const [device, viewport] of [
 ] as const) {
   test(`${device}: 絞り込み・並び順・施設選択を新しいページと再読み込みで復元する`, async ({ page, context }, testInfo) => {
     await page.setViewportSize(viewport);
-    await page.goto('/?ward=kita,abeno&type=nursery,kigyo');
+    await page.goto('/osaka/?ward=kita,abeno&type=nursery,kigyo');
     await page.getByRole('region', { name: '絞り込み' }).getByRole('button', { name: '0歳', exact: true }).click();
     await page.getByRole('checkbox', { name: '空きありのみ' }).check();
     await page.getByRole('combobox', { name: '並び順' }).selectOption('name');
@@ -87,14 +87,14 @@ for (const [device, viewport] of [
 
   test(`${device}: URL の画面外の施設へ移動する`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/osaka/');
     await expect(cards(page)).toHaveCount(data.facilities.length);
     const target = cards(page).last();
     await expect(target).not.toBeInViewport();
     const id = await target.getAttribute('data-facility-id');
     const facility = data.facilities.find((f) => f.id === id)!;
     expect(facility).toBeDefined();
-    await page.goto(`/?facility=${facility.id}`);
+    await page.goto(`/osaka/?facility=${facility.id}`);
     await expect(selected(page)).toHaveAttribute('data-facility-id', facility.id);
     await expect(selected(page)).toBeInViewport({ ratio: 0.99 });
     if (device === 'mobile') await viewToggle(page).getByRole('button', { name: '地図', exact: true }).click();
@@ -105,7 +105,7 @@ for (const [device, viewport] of [
 }
 
 test('既定に戻すと URL が / になり、操作で履歴が増えない', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   const history = await page.evaluate(() => window.history.length);
   for (const name of ['1歳', '0歳'])
@@ -129,15 +129,15 @@ test('既定に戻すと URL が / になり、操作で履歴が増えない', 
     await page.getByRole('region', { name: '絞り込み' }).getByRole('button', { name, exact: true }).click();
   await page.getByRole('checkbox', { name: '空きありのみ' }).uncheck();
   await page.getByRole('combobox', { name: '並び順' }).selectOption('vacancy');
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/osaka/');
   expect(await page.evaluate(() => window.history.length)).toBe(history);
 });
 
 test('不正な値を無視し、自宅なしの距離順を空きが多い順にする', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   const defaults = await ids(page);
-  await page.goto('/?ward=unknown&age=-1,6,01&type=unknown&open=true&sort=unknown&facility=unknown');
+  await page.goto('/osaka/?ward=unknown&age=-1,6,01&type=unknown&open=true&sort=unknown&facility=unknown');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   expect(await ids(page)).toEqual(defaults);
   await expect(selected(page)).toHaveCount(0);
@@ -147,17 +147,17 @@ test('不正な値を無視し、自宅なしの距離順を空きが多い順�
   );
   await expect(page.getByRole('checkbox', { name: '空きありのみ' })).not.toBeChecked();
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('vacancy');
-  await page.goto('/?sort=distance');
+  await page.goto('/osaka/?sort=distance');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   expect(await ids(page)).toEqual(defaults);
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('vacancy');
 });
 
 test('空の区・施設種別と混在する不正値を復元できる', async ({ page }) => {
-  await page.goto('/?ward=&type=');
+  await page.goto('/osaka/?ward=&type=');
   await expect(cards(page)).toHaveCount(0);
   await expect(page.getByText('条件に合う施設がありません。絞り込みを変更してください。')).toBeVisible();
-  await page.goto('/?ward=unknown,kita&age=6,0,0&type=other,nursery');
+  await page.goto('/osaka/?ward=unknown,kita&age=6,0,0&type=other,nursery');
   await expect(cards(page)).toHaveCount(
     data.facilities.filter((f) => f.ward === 'kita' && f.facilityType === 'nursery' && f.vacancies[0] !== null).length,
   );
@@ -172,13 +172,13 @@ test('住所入力と自宅は URL に含めず、localStorage にだけ残す',
   await context.route('https://msearch.gsi.go.jp/**', (route) =>
     route.fulfill({ json: [{ geometry: { coordinates: [135.5023, 34.6937] }, properties: { title: address } }] }),
   );
-  await page.goto('/');
+  await page.goto('/osaka/');
   await page.getByRole('searchbox', { name: '自宅の住所' }).fill(address);
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/osaka/');
   await page.getByRole('banner').getByRole('button', { name: '近い順に並べる' }).click();
   await expect(page.getByRole('status')).toHaveText([/北区中之島1-3-20/]);
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('distance');
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/osaka/');
   const home = await page.evaluate(() => JSON.parse(localStorage.getItem('find-childcare:home')!));
   expect(home).toEqual({ lat: 34.6937, lng: 135.5023, label: address });
   await page.getByRole('region', { name: '絞り込み' }).getByRole('button', { name: '0歳', exact: true }).click();
@@ -195,7 +195,7 @@ test('住所入力と自宅は URL に含めず、localStorage にだけ残す',
 
 for (const ward of ['', ',']) {
   test('空トークンだけの区は選択0件: ' + JSON.stringify(ward), async ({ page }) => {
-    await page.goto('/?ward=' + ward);
+    await page.goto('/osaka/?ward=' + ward);
     await expect(cards(page)).toHaveCount(0);
     await expect(wardTrigger(page)).toHaveText('区 未選択');
     await wardTrigger(page).click();
@@ -206,7 +206,7 @@ for (const ward of ['', ',']) {
 
 test('初期絞り込みで隠れた施設は URL から消え、条件を広げても選択されない', async ({ page }) => {
   const facility = data.facilities.find((f) => f.ward === 'kita')!;
-  await page.goto('/?ward=abeno&facility=' + facility.id);
+  await page.goto('/osaka/?ward=abeno&facility=' + facility.id);
   await expect(cards(page)).toHaveCount(data.facilities.filter((f) => f.ward === 'abeno').length);
   await expect.poll(() => new URL(page.url()).searchParams.has('facility')).toBe(false);
   await expect(selected(page)).toHaveCount(0);
@@ -219,7 +219,7 @@ test('初期絞り込みで隠れた施設は URL から消え、条件を広げ
 });
 
 test('自宅の解除で既定の距離順が空きが多い順へ戻る', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   const vacancyOrder = await ids(page);
   await page.evaluate(() =>
@@ -232,23 +232,23 @@ test('自宅の解除で既定の距離順が空きが多い順へ戻る', async
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('vacancy');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   expect(await ids(page)).toEqual(vacancyOrder);
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/osaka/');
 });
 
 test('自宅を解除したあとも明示した空きが多い順の URL は保持する', async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem('find-childcare:home', JSON.stringify({ lat: 34.6937, lng: 135.5023, label: '自宅' })),
   );
-  await page.goto('/?sort=vacancy');
+  await page.goto('/osaka/?sort=vacancy');
   await expect(page.getByRole('banner').getByRole('button', { name: '解除', exact: true })).toBeVisible();
   await page.getByRole('banner').getByRole('button', { name: '解除', exact: true }).click();
   await expect(page.getByRole('combobox', { name: '並び順' })).toHaveValue('vacancy');
-  await expect(page).toHaveURL('/?sort=vacancy');
+  await expect(page).toHaveURL('/osaka/?sort=vacancy');
 });
 
 test('mobile: カードの選択で一覧と画面をスクロールしない', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/osaka/');
   const card = cards(page).nth(4);
   const badges = card.getByRole('list', { name: '分類' });
   await card.evaluate((node) => window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY - window.innerHeight + 160));
@@ -270,7 +270,7 @@ test('mobile: カードの選択で一覧と画面をスクロールしない', 
 });
 
 test('初期地図は URL の絞り込みや0件にかかわらず全施設の範囲を保つ', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(cards(page)).toHaveCount(data.facilities.length);
   const abeno = data.facilities.find((f) => f.ward === 'abeno')!;
   const kita = data.facilities.find((f) => f.ward === 'kita')!;
@@ -279,7 +279,7 @@ test('初期地図は URL の絞り込みや0件にかかわらず全施設の�
   const expectedKita = await pinCentre(page, kita.id);
   expect(expectedAbeno).not.toBeNull();
   for (const query of ['?ward=abeno', '?ward=']) {
-    await page.goto('/' + query);
+    await page.goto('/osaka/' + query);
     await expect(wardTrigger(page)).toBeVisible();
     await wardTrigger(page).click();
     await expect(page.getByRole('group', { name: '区', exact: true })).toBeVisible();
@@ -297,7 +297,7 @@ for (const onlyOpen of [false, true]) {
       onlyOpen ? f.vacancies[0] === 0 && f.vacancies.some((count) => (count ?? 0) > 0) : f.vacancies[0] === null,
     )!;
     expect(facility).toBeDefined();
-    await page.goto('/');
+    await page.goto('/osaka/');
     if (onlyOpen) await page.getByRole('checkbox', { name: '空きありのみ' }).check();
     const card = page.locator('article[data-facility-id="' + facility.id + '"]');
     await card.getByRole('list', { name: '分類' }).click();

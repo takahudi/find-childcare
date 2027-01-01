@@ -28,7 +28,7 @@ for (const [name, viewport, headingAccent] of [
       await route.continue();
     });
     try {
-      const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
+      const response = await page.goto('/osaka/', { waitUntil: 'domcontentloaded' });
       expect(await response!.text()).toContain('<p class="visually-hidden" role="status">施設データを読み込んでいます…</p>');
       await expect(page.getByRole('article')).toHaveCount(0);
       await expect(page.getByRole('heading', { level: 1, name: '大阪市の保育園 空き状況マップ' })).toBeVisible();
@@ -49,7 +49,7 @@ for (const [name, viewport, headingAccent] of [
   test(`${name}で施設データの取得失敗と再読み込みを表示する`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.route(datasetRoute, (route) => route.fulfill({ status: 500, json: {} }));
-    await page.goto('/');
+    await page.goto('/osaka/');
     await expect(page.getByRole('alert')).toContainText('施設データを読み込めませんでした。');
     await expect(page.getByRole('heading', { level: 1 }).locator('span')).toHaveCSS('color', headingAccent);
     await expect(page.getByRole('alert')).toContainText('施設データの取得に失敗しました（HTTP 500）。');
@@ -67,7 +67,7 @@ for (const [name, viewport, headingAccent] of [
 
 test('施設データのハッシュ付きJSONは長期キャッシュと共通セキュリティヘッダーを返す', async ({ page }) => {
   const datasetResponse = page.waitForResponse((response) => /\/assets\/facilities-[^/]+\.json$/.test(response.url()));
-  const documentResponse = await page.goto('/');
+  const documentResponse = await page.goto('/osaka/');
   const response = await datasetResponse;
   expect(response.status()).toBe(200);
   expect(response.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
@@ -83,7 +83,7 @@ test('施設データはビルドHTMLのpreloadと同じURLを一度だけ取得
   page.on('request', (request) => {
     if (/\/assets\/facilities-[^/]+\.json$/.test(request.url())) requests.push(request.url());
   });
-  const documentResponse = await page.goto('/');
+  const documentResponse = await page.goto('/osaka/');
   await expect(page.getByRole('region', { name: '施設一覧' }).getByRole('article').first()).toHaveCount(1);
   await expect(page.getByRole('region', { name: '施設一覧' }).getByRole('article').first()).toBeVisible();
   const preload = page.locator('link#facilities-data[rel="preload"][as="fetch"]');
@@ -111,7 +111,7 @@ for (const [name, response, message] of [
     await page.route(datasetRoute, (route) =>
       response === 'abort' ? route.abort() : route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }),
     );
-    await page.goto('/');
+    await page.goto('/osaka/');
     await expect(page.getByRole('alert')).toContainText(message);
     await expect(page.getByRole('status')).toHaveCount(0);
     await expectAccessible(page);
@@ -129,7 +129,7 @@ test('施設データの応答が止まっても30秒で日本語の期限切れ
   });
   try {
     await page.clock.install();
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/osaka/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('status')).toHaveText('施設データを読み込んでいます…');
     await page.clock.fastForward(30_000);
     await expect(page.getByRole('alert')).toContainText('施設データの取得に時間がかかりすぎました。');
@@ -141,11 +141,11 @@ test('施設データの応答が止まっても30秒で日本語の期限切れ
 });
 
 test('preloadのリンクがなければ日本語で読み込み先の不備を表示する', async ({ page }) => {
-  await page.route('/', async (route) => {
+  await page.route('/osaka/', async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, body: (await response.text()).replace(/<link id="facilities-data"[^>]*>/, '') });
   });
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(page.getByRole('alert')).toContainText('施設データの読み込み先が見つかりません。');
 });
 
@@ -153,13 +153,13 @@ test('JavaScriptが無効でも表示に必要な設定を案内する', async (
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
-    await page.goto(baseURL!);
+    await page.goto(`${baseURL!}/osaka/`);
     await expect(page.locator('noscript')).toBeVisible();
     await expect(page.locator('noscript > p')).toHaveText('地図と絞り込みを使うには JavaScript を有効にしてください。');
     await expect(page.locator('.loading-overview li a')).toHaveCount(24);
     await expect(page.locator('.loading-overview').getByRole('link', { name: /申込みガイド/ })).toHaveAttribute(
       'href',
-      '/guide/',
+      '/osaka/guide/',
     );
   } finally {
     await context.close();

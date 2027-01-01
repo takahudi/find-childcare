@@ -5,7 +5,7 @@ for (const id of ['higashiyodogawa-133106', 'kita-13311', 'nishi-kigyo-01']) {
   for (const zoom of [15, 17]) {
     test(`z${zoom} ${id}の描画中心と当たりの中心が0.5px以内で、見えるピンをマウスで選べる`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.goto('/?facility=' + id);
+      await page.goto('/osaka/?facility=' + id);
       await expectSelectedPinCount(page, 1);
       const region = page.getByRole('region', { name: '地図', exact: true });
       await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
@@ -17,7 +17,7 @@ for (const id of ['higashiyodogawa-133106', 'kita-13311', 'nishi-kigyo-01']) {
       if (zoom === 17) await expect(region.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
       await expect(page.locator('[aria-busy]:has(> .maplibregl-map)')).toHaveAttribute('aria-busy', 'false');
       await page.evaluate(() => {
-        history.pushState({}, '', '/');
+        history.pushState({}, '', '/osaka/');
         window.dispatchEvent(new PopStateEvent('popstate'));
       });
       await expectSelectedPinCount(page, 0);

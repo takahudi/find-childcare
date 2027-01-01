@@ -10,7 +10,7 @@ const text = renderLlmsTxt(data);
 describe('llms.txt', () => {
   it('サイト名の見出しと Remote MCP のエンドポイントを案内する', () => {
     expect(text.split('\n')[0]).toMatch(/^# .+/);
-    expect(text).toContain('https://osaka.hoiku-map.com/mcp');
+    expect(text).toContain('https://find-childcare.app/mcp');
     expect(text).toContain('Streamable HTTP');
   });
 
@@ -21,9 +21,12 @@ describe('llms.txt', () => {
     expect(text).toContain('maxWalkingMinutes');
   });
 
-  it('トップ・申込みガイド・全区のページへリンクする', () => {
-    expect(text).toContain('(https://osaka.hoiku-map.com/)');
-    expect(text).toContain('(https://osaka.hoiku-map.com/guide/)');
-    for (const ward of data.wards) expect(text).toContain(`[${ward.name}](https://osaka.hoiku-map.com/${ward.id}/)`);
+  it('トップ・このサイトについて・AI 連携・大阪市・申込みガイド・全区のページへリンクする', () => {
+    expect(text).toContain('(https://find-childcare.app/)');
+    expect(text).toContain('(https://find-childcare.app/about/)');
+    expect(text).toContain('(https://find-childcare.app/ai/)');
+    expect(text).toContain('(https://find-childcare.app/osaka/)');
+    expect(text).toContain('(https://find-childcare.app/osaka/guide/)');
+    for (const ward of data.wards) expect(text).toContain(`[${ward.name}](https://find-childcare.app/osaka/${ward.id}/)`);
   });
 });

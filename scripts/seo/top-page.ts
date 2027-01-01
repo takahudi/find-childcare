@@ -1,7 +1,9 @@
 import { wardVacancies } from '../../src/lib/dataset-summary.ts';
+import { GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
 import type { Dataset } from '../../src/schema.ts';
 import { ogImageMeta, type OgImageMeta } from './og-image.ts';
 import {
+  PORTAL_SITE_NAME,
   SITE_NAME,
   SITE_ORIGIN,
   areaLabel,
@@ -12,8 +14,6 @@ import {
   jsonLdScript,
   renderSocialMeta,
 } from './site.ts';
-import { GUIDE_PATH } from './shared.ts';
-import { wardPath } from './ward-page.ts';
 
 export function topPageMeta(data: Dataset) {
   const count = formatCount(data.facilities.length);
@@ -26,16 +26,24 @@ export function topPageMeta(data: Dataset) {
   return { title, description };
 }
 
-/** index.html の head に差し込むタイトル・説明・OGP・構造化データ */
+/** osaka/index.html の head に差し込むタイトル・説明・OGP・構造化データ */
 export function renderTopPageHead(data: Dataset, ogImage: OgImageMeta = ogImageMeta(data)): string {
   const { title, description } = topPageMeta(data);
-  const url = `${SITE_ORIGIN}/`;
+  const url = `${SITE_ORIGIN}${OSAKA_PATH}`;
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...renderSocialMeta({ title, description, url, ogImage }),
-    jsonLdScript({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url, inLanguage: 'ja' }),
+    jsonLdScript({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url,
+      inLanguage: 'ja',
+      isPartOf: { '@type': 'WebSite', name: PORTAL_SITE_NAME, url: `${SITE_ORIGIN}${SITE_ROOT_PATH}` },
+    }),
   ].join('\n    ');
 }
 

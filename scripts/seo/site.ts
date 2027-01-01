@@ -2,8 +2,24 @@ import type { Dataset, Facility, Ward } from '../../src/schema.ts';
 import { vacancyCount } from '../../src/lib/vacancy.ts';
 import type { OgImageMeta } from './og-image.ts';
 
-export const SITE_ORIGIN = 'https://osaka.hoiku-map.com';
+export const SITE_ORIGIN = 'https://find-childcare.app';
+export const PORTAL_SITE_NAME = '保育園 空き状況マップ';
 export const SITE_NAME = '大阪市の保育園 空き状況マップ';
+
+export type FacilityIndexPolicy = 'noindex' | 'open-only' | 'all';
+
+/**
+ * 施設個別ページの検索エンジン向け公開方針。
+ * 新ドメイン移行直後は大量の薄い個別ページによる評価分散を避けるため noindex とし、
+ * 検索エンジンの評価が安定してから段階的に open-only → all へ広げる。
+ */
+export const FACILITY_INDEX_POLICY: FacilityIndexPolicy = 'noindex';
+
+export function isFacilityIndexable(facility: Facility, policy: FacilityIndexPolicy = FACILITY_INDEX_POLICY): boolean {
+  if (policy === 'all') return true;
+  if (policy === 'open-only') return hasVacancy(facility);
+  return false;
+}
 
 const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -43,15 +59,17 @@ export function renderSocialMeta({
   description,
   url,
   ogImage,
+  siteName = SITE_NAME,
 }: {
   title: string;
   description: string;
   url: string;
   ogImage: OgImageMeta;
+  siteName?: string;
 }): string[] {
   return [
     '<meta property="og:type" content="website" />',
-    `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:url" content="${escapeHtml(url)}" />`,

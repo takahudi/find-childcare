@@ -17,7 +17,7 @@ test.beforeEach(async ({ context }) => {
 
 test('施設カードに前月比と月ごとの推移を出す', async ({ page }) => {
   for (const f of [increased, decreased]) expect(f).toBeDefined();
-  await page.goto('/');
+  await page.goto('/osaka/');
   await expect(cards(page)).toHaveCount(data.facilities.length);
 
   const up = vacancyChange(increased, []);
@@ -32,7 +32,7 @@ test('施設カードに前月比と月ごとの推移を出す', async ({ page 
 });
 
 test('施設ページに空き人数の推移の表を古い月から出す', async ({ page }) => {
-  await page.goto(`/facility/${encodeURIComponent(increased.id)}/`);
+  await page.goto(`/osaka/facility/${encodeURIComponent(increased.id)}/`);
   const table = page.getByRole('table', { name: '空き人数の推移' });
   await expect(table).toBeVisible();
   const months = vacancyTrend(increased, [], monthOf(increased)).map((p) => p.month);

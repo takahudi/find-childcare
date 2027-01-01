@@ -1,6 +1,6 @@
 import { memo, useId, useState } from 'react';
 import type { Facility, FacilityType } from '../../schema';
-import { facilityPath } from '../../lib/facility-path';
+import { facilityPath } from '../../lib/paths';
 import { formatDistance, walkMinutes } from '../../lib/geo';
 import { AGE_LABELS, vacancyCount } from '../../lib/vacancy';
 import { formatMonthFull, formatMonthShort, vacancyChange, vacancyTrend } from '../../lib/vacancy-history';

@@ -4,10 +4,20 @@ import { fileURLToPath } from 'node:url';
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 import { DatasetSchema, type Dataset, type Facility, type Ward } from '../../src/schema.ts';
+import { ABOUT_LASTMOD } from './about-page.ts';
 import { AI_GUIDE_LASTMOD } from './ai-page.ts';
 import { GUIDE_LASTMOD } from './guide-content.ts';
 import { ogImageMeta } from './og-image.ts';
-import { commonVacancyFor, commonVacancyLabel, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
+import { PORTAL_LASTMOD } from './portal-page.ts';
+import {
+  commonVacancyFor,
+  commonVacancyLabel,
+  escapeHtml,
+  hasVacancy,
+  isFacilityIndexable,
+  jsonLdScript,
+  renderSocialMeta,
+} from './site.ts';
 import { renderSitemap, sitemapEntries } from './sitemap.ts';
 import { renderTopPageHead, renderTopPageRoot, topPageMeta } from './top-page.ts';
 
@@ -53,16 +63,16 @@ describe('commonVacancyFor', () => {
 
 describe('renderSocialMeta', () => {
   it('OGP 画像の URL・大きさ・代替テキストと大きな画像のカードを出力する', () => {
-    const ogImage = { ...ogImageMeta(data), url: 'https://osaka.hoiku-map.com/assets/og-0123abcd.png', alt: 'A&B' };
-    const meta = renderSocialMeta({ title: 'T<', description: 'D"', url: 'https://osaka.hoiku-map.com/kita/', ogImage });
+    const ogImage = { ...ogImageMeta(data), url: 'https://find-childcare.app/assets/og-0123abcd.png', alt: 'A&B' };
+    const meta = renderSocialMeta({ title: 'T<', description: 'D"', url: 'https://find-childcare.app/osaka/kita/', ogImage });
     expect(meta).toEqual([
       '<meta property="og:type" content="website" />',
       '<meta property="og:site_name" content="大阪市の保育園 空き状況マップ" />',
       '<meta property="og:title" content="T&lt;" />',
       '<meta property="og:description" content="D&quot;" />',
-      '<meta property="og:url" content="https://osaka.hoiku-map.com/kita/" />',
+      '<meta property="og:url" content="https://find-childcare.app/osaka/kita/" />',
       '<meta property="og:locale" content="ja_JP" />',
-      '<meta property="og:image" content="https://osaka.hoiku-map.com/assets/og-0123abcd.png" />',
+      '<meta property="og:image" content="https://find-childcare.app/assets/og-0123abcd.png" />',
       '<meta property="og:image:width" content="1200" />',
       '<meta property="og:image:height" content="630" />',
       '<meta property="og:image:alt" content="A&amp;B" />',
@@ -81,18 +91,26 @@ describe('トップページ', () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
 
-  it('head に canonical と WebSite の構造化データを入れる', () => {
+  it('head に canonical とサイト全体の WebSite に属する WebPage の構造化データを入れる', () => {
     const head = renderTopPageHead(data);
-    expect(head).toContain('<link rel="canonical" href="https://osaka.hoiku-map.com/" />');
-    expect(head).toContain('<meta property="og:url" content="https://osaka.hoiku-map.com/" />');
-    expect(head).toMatch(/<meta property="og:image" content="https:\/\/osaka\.hoiku-map\.com\/assets\/og-[0-9a-f]{8}\.png" \/>/);
+    expect(head).toContain('<link rel="canonical" href="https://find-childcare.app/osaka/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/osaka/" />');
+    expect(head).toMatch(/<meta property="og:image" content="https:\/\/find-childcare\.app\/assets\/og-[0-9a-f]{8}\.png" \/>/);
     expect(head).toContain('<meta property="og:image:width" content="1200" />');
     expect(head).toContain('<meta property="og:image:height" content="630" />');
     expect(head).toContain(
       `<meta property="og:image:alt" content="大阪市の保育園 空き状況マップ（全24区・${data.facilities.length.toLocaleString('ja-JP')}施設・空きあり`,
     );
     expect(head).toContain('<meta name="twitter:card" content="summary_large_image" />');
-    expect(head).toContain('"@type":"WebSite"');
+    const jsonLd = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    expect(jsonLd).toEqual([
+      expect.objectContaining({
+        '@type': 'WebPage',
+        name: topPageMeta(data).title,
+        url: 'https://find-childcare.app/osaka/',
+        isPartOf: { '@type': 'WebSite', name: '保育園 空き状況マップ', url: 'https://find-childcare.app/' },
+      }),
+    ]);
     expect(head.match(/<title>/g)).toHaveLength(1);
   });
 
@@ -100,7 +118,7 @@ describe('トップページ', () => {
     const root = renderTopPageRoot(data);
     expect(root).toContain('role="status"');
     expect(root.match(/<li><a /g)).toHaveLength(24);
-    for (const ward of data.wards) expect(root).toContain(`href="/${ward.id}/"`);
+    for (const ward of data.wards) expect(root).toContain(`href="/osaka/${ward.id}/"`);
   });
 
   it('区ごとの施設数と空きのある施設数を出す', () => {
@@ -116,9 +134,9 @@ describe('トップページ', () => {
         ],
       ),
     );
-    expect(root).toContain(`<li><a href="/${ward.id}/">${ward.name}</a> 2施設（空きあり 1施設）</li>`);
+    expect(root).toContain(`<li><a href="/osaka/${ward.id}/">${ward.name}</a> 2施設（空きあり 1施設）</li>`);
     expect(root).toContain('空きがあるのは<strong>1施設</strong>');
-    expect(root).toContain('<a href="/guide/">');
+    expect(root).toContain('<a href="/osaka/guide/">');
   });
 
   it('区名や時点の文字列をエスケープする', () => {
@@ -131,27 +149,64 @@ describe('トップページ', () => {
   });
 });
 
+describe('isFacilityIndexable', () => {
+  it('noindex / open-only / all の各方針で対象施設を判定する', () => {
+    const base = data.facilities[0];
+    const open: Facility = { ...base, vacancies: [1, 0, 0, 0, 0, 0], sharedVacancy: null };
+    const full: Facility = { ...base, vacancies: [0, 0, 0, 0, 0, null], sharedVacancy: null };
+    expect(isFacilityIndexable(open)).toBe(false);
+    expect(isFacilityIndexable(open, 'noindex')).toBe(false);
+    expect(isFacilityIndexable(full, 'noindex')).toBe(false);
+    expect(isFacilityIndexable(open, 'open-only')).toBe(true);
+    expect(isFacilityIndexable(full, 'open-only')).toBe(false);
+    expect(isFacilityIndexable(open, 'all')).toBe(true);
+    expect(isFacilityIndexable(full, 'all')).toBe(true);
+  });
+});
+
 describe('sitemap.xml', () => {
-  it('トップページ・申込みガイド・AI エージェント連携ガイド・全区ページ・全施設ページを取得日つきで載せる', () => {
+  it('既定（noindex）ではコアページと全区だけを載せ、open-only・all で施設ページを含める', () => {
     const latest = data.wards
       .map((w) => w.snapshot)
       .sort()
-      .at(-1);
+      .at(-1)!;
+    const portalLastmod = PORTAL_LASTMOD > latest ? PORTAL_LASTMOD : latest;
     const snapshotByWard = new Map(data.wards.map((w) => [w.id, w.snapshot]));
-    expect(sitemapEntries(data)).toEqual([
-      { path: '/', lastmod: latest },
-      { path: '/guide/', lastmod: GUIDE_LASTMOD },
+    const core = [
+      { path: '/', lastmod: portalLastmod },
+      { path: '/about/', lastmod: ABOUT_LASTMOD },
       { path: '/ai/', lastmod: AI_GUIDE_LASTMOD },
-      ...data.wards.map((w) => ({ path: `/${w.id}/`, lastmod: w.snapshot })),
-      ...data.facilities.map((f) => ({
-        path: `/facility/${encodeURIComponent(f.id)}/`,
+      { path: '/osaka/', lastmod: latest },
+      { path: '/osaka/guide/', lastmod: GUIDE_LASTMOD },
+      ...data.wards.map((w) => ({ path: `/osaka/${w.id}/`, lastmod: w.snapshot })),
+    ];
+    expect(core).toHaveLength(29);
+    expect(sitemapEntries(data)).toEqual(core);
+    expect(sitemapEntries(data, 'noindex')).toEqual(core);
+    expect(sitemapEntries(data, 'open-only')).toEqual([
+      ...core,
+      ...data.facilities.filter(hasVacancy).map((f) => ({
+        path: `/osaka/facility/${encodeURIComponent(f.id)}/`,
         lastmod: snapshotByWard.get(f.ward),
       })),
     ]);
+    expect(sitemapEntries(data, 'all')).toEqual([
+      ...core,
+      ...data.facilities.map((f) => ({
+        path: `/osaka/facility/${encodeURIComponent(f.id)}/`,
+        lastmod: snapshotByWard.get(f.ward),
+      })),
+    ]);
+    const newerSnapshot = '2027-02-01';
+    const newer = withWards(
+      data.wards.map((w) => ({ ...w, snapshot: newerSnapshot })),
+      data.facilities,
+    );
+    expect(sitemapEntries(newer)[0]).toEqual({ path: '/', lastmod: newerSnapshot });
     expect(renderSitemap([{ path: '/', lastmod: '2026-11-22' }])).toBe(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://osaka.hoiku-map.com/</loc>
+    <loc>https://find-childcare.app/</loc>
     <lastmod>2026-11-22</lastmod>
   </url>
 </urlset>
