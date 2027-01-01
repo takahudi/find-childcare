@@ -16,7 +16,7 @@
     "postalCode": "550-0003",
     "address": "大阪市西区京町堀3-5-6",
     "operator": "大阪トヨペット株式会社",
-    "page": 49
+    "page": 50
   },
   {
     "wardTag": "(06西区)",
@@ -35,7 +35,7 @@
     "postalCode": "550-0004",
     "address": "大阪市西区靱本町2-2-12 GLASHAUS 1F",
     "operator": "株式会社シェンゲン",
-    "page": 51
+    "page": 52
   },
   {
     "wardTag": "(06西区)",
@@ -74,7 +74,7 @@
     "postalCode": "550-0004",
     "address": "大阪市西区靭本町1-6-3 6F",
     "operator": "株式会社ユニクエスト",
-    "page": 52
+    "page": 53
   },
   {
     "wardTag": "(06西区)",
@@ -113,7 +113,7 @@
     "postalCode": "550-0004",
     "address": "大阪市西区靭本町1-15-1 リバーライズ靭本町ビル1･2F",
     "operator": "株式会社ロピ",
-    "page": 53
+    "page": 54
   },
   {
     "wardTag": "(06西区)",
@@ -151,7 +151,7 @@
     "postalCode": "550-0004",
     "address": "大阪市西区靭本町2-5-12 靭公園プライマリーワン1F",
     "operator": "一般社団法人メッター",
-    "page": 54
+    "page": 55
   },
   {
     "wardTag": "(06西区)",
@@ -165,12 +165,11 @@
     "freeOfCharge": true,
     "name": "あいのて保育園",
     "startedOn": "平成29年8月21日",
-    "certifiedOn": "令和4年7月29日",
     "type": "企業主導型保育事業",
     "postalCode": "550-0005",
     "address": "大阪市西区西本町1-15-24 マリビル1階",
     "operator": "有限会社LIFE STAGE",
-    "page": 55
+    "page": 56
   },
   {
     "wardTag": "(06西区)",
@@ -249,7 +248,7 @@
     "postalCode": "550-0013",
     "address": "大阪市西区新町1-19-3 サンライズ新町ビル1･2F",
     "operator": "株式会社EXY",
-    "page": 59
+    "page": 60
   },
   {
     "wardTag": "(06西区)",
@@ -289,7 +288,7 @@
     "postalCode": "550-0014",
     "address": "大阪市西区北堀江1-1-7 四ツ橋日生ビル101",
     "operator": "有限会社 casa・mari",
-    "page": 61
+    "page": 62
   },
   {
     "wardTag": "(06西区)",
@@ -346,7 +345,7 @@
     "postalCode": "550-0015",
     "address": "大阪市西区南堀江2-9-27 PEACE南堀江0001",
     "operator": "医療法人 時和会",
-    "page": 63
+    "page": 64
   },
   {
     "wardTag": "(06西区)",
@@ -385,7 +384,7 @@
     "postalCode": "550-0015",
     "address": "大阪市西区南堀江2-12-11",
     "operator": "株式会社クラフト・ワークス",
-    "page": 64
+    "page": 65
   },
   {
     "wardTag": "(06西区)",
@@ -424,7 +423,7 @@
     "postalCode": "550-0015",
     "address": "大阪市西区南堀江1-4-14 銀泉道頓堀ビル2階",
     "operator": "株式会社ニチイ学館",
-    "page": 65
+    "page": 66
   },
   {
     "wardTag": "(06西区)",
@@ -460,7 +459,7 @@
     "postalCode": "550-0015",
     "address": "大阪市西区南堀江1-18-4 OsakaMetro南堀江ビル5F",
     "operator": "株式会社ポピンズエデュケア",
-    "page": 66
+    "page": 67
   },
   {
     "wardTag": "(06西区)",
@@ -500,7 +499,7 @@
     "postalCode": "550-0015",
     "address": "大阪市西区南堀江3-7-12 エムテック南堀江1階",
     "operator": "株式会社EXY",
-    "page": 67
+    "page": 68
   },
   {
     "wardTag": "(06西区)",
@@ -537,7 +536,7 @@
     "postalCode": "550-0021",
     "address": "大阪市西区川口2-4-2 1･2階",
     "operator": "株式会社Bell Kids",
-    "page": 68
+    "page": 69
   },
   {
     "wardTag": "(06西区)",
@@ -557,7 +556,7 @@
     "postalCode": "550-0022",
     "address": "大阪市西区本田2-1-39",
     "operator": "東食品株式会社",
-    "page": 69
+    "page": 70
   },
   {
     "wardTag": "(06西区)",
@@ -595,7 +594,7 @@
     "postalCode": "550-0023",
     "address": "大阪市西区千代崎2-4-11センチュリー千代崎1F",
     "operator": "株式会社ウエスト",
-    "page": 70
+    "page": 71
   },
   {
     "wardTag": "(06西区)",

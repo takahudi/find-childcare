@@ -1,9 +1,9 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/07-isoji.pdf": {
-      "sha256": "5e34a65c5e97f9aaf6f85cdbf1f87610bc9e9cef6e1357d5b822f9205fd99423",
-      "size": 143752
+      "sha256": "367dea57e9c82aca131c95e285d85e1887175cd9e146f7acf7105a02cb01cc2e",
+      "size": 144287
     },
     "facility-pdfs/7-tanaka.pdf": {
       "sha256": "1e1f2e032623bd64c5f8fa285233eb3b44aca3c3f094df2421eedb21ad4ad32c",
@@ -94,8 +94,8 @@
       "size": 962504
     },
     "kigyo_page.html": {
-      "sha256": "e0ba03e24a20347361dee9423ccf03079d7f16baab3d3d618bc78f6078e11d05",
-      "size": 36093
+      "sha256": "a015fc76debd08fcc006985cb7bab5c5e6405438f0d066e568c9f7bc62fc8666",
+      "size": 36150
     },
     "list.pdf": {
       "sha256": "60cbd8fe402ae800dc029b272bc14e26256cab11f033850280b1563a4183b70a",
@@ -106,8 +106,8 @@
       "size": 25251
     },
     "vacancy_page.html": {
-      "sha256": "9d4e7061899705913696538357c8fe05d02432c210700df75008d0f3b02a0abe",
-      "size": 35794
+      "sha256": "32480bd3e15dfd328426bf6fbe49ba8654210136ad55ac3f882bc3e194b4fabb",
+      "size": 35800
     }
   }
 }

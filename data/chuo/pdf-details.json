@@ -26,27 +26,13 @@
     "approvedOn": "1975年5月1日"
   },
   "05-tamatukuri.pdf": {
-    "kana": "おおさかしりつたまつくりようちえん",
-    "capacity": {
-      "total": 160,
-      "byAge": [
-        0,
-        0,
-        0,
-        40,
-        60,
-        60
-      ]
-    },
-    "note": "認可定員は1号100人＋2号60人。",
+    "kana": null,
+    "capacity": null,
     "weekday": null,
     "saturday": null,
-    "services": [
-      "一時預かり",
-      "障がい児保育"
-    ],
-    "url": "https://kindergarten.city-osaka.ed.jp/2780020",
-    "approvedOn": "1940年6月29日"
+    "services": [],
+    "url": null,
+    "approvedOn": null
   },
   "h5-1-ayumi.pdf": {
     "kana": "あゆみほいくえん",
@@ -291,28 +277,6 @@
     ],
     "url": "https://bios-k.com/",
     "approvedOn": "2023年4月1日"
-  },
-  "h5-23-naniwanomiya.pdf": {
-    "kana": "なにわのみやぷれすくーる",
-    "capacity": {
-      "total": 36,
-      "byAge": [
-        3,
-        6,
-        6,
-        7,
-        7,
-        7
-      ]
-    },
-    "weekday": "07:00〜19:00",
-    "saturday": "07:00〜19:00",
-    "services": [
-      "延長保育",
-      "障がい児保育"
-    ],
-    "url": null,
-    "approvedOn": "2024年4月1日"
   },
   "h5-24-ohisamanakaooe.pdf": {
     "kana": "おひさまなかおおえほいくえん",

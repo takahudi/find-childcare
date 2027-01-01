@@ -1,17 +1,17 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/20-hamaguchi.pdf": {
       "sha256": "5b3ad010e7554b03c1530972d8e7168749e6f860df4008b6aa2ccdd27585ec24",
       "size": 988005
     },
     "facility-pdfs/20-kitakagaya.pdf": {
-      "sha256": "f74be9c20570f464a6a12407601ea85564b3d6789c895c00225200f023116a80",
-      "size": 142823
+      "sha256": "d55addbb8a3948baa57f749c7e775eb169fcf7166565feba494d04bec1c3fcf3",
+      "size": 144011
     },
     "facility-pdfs/20-misaki.pdf": {
-      "sha256": "f7c7bed34f354efb63619401a28549d6b5637f9a8b02d33c90e9bc8a08c66599",
-      "size": 143473
+      "sha256": "0d8e2a2cb1d149a5419c88fb20aa69f241896eb2459a5d71daa771c28a73c802",
+      "size": 143253
     },
     "facility-pdfs/20-shinkitajima.pdf": {
       "sha256": "4d5fef0e97f518a0ccb147c8b7a9640546bb65e47d6e501a42b69853f826bb4d",
@@ -138,12 +138,12 @@
       "size": 104047
     },
     "kigyo.pdf": {
-      "sha256": "e8c3b06f9aaf6ae0f039fd071429f2e0c8ae5f5d64e0f8f58b15f05aa24302a6",
-      "size": 99393
+      "sha256": "ecc5dbaa9c84e6e188bc114bc9d3edb9ff70cde4377077f45c03503f260ea74e",
+      "size": 99181
     },
     "kigyo_page.html": {
-      "sha256": "cb3975f649a33e820dd4c14cc870efd99d0d67c1460df294c410902f1ee9e429",
-      "size": 40379
+      "sha256": "e723bd223a765321d3112488a1962e75cc76263d455bdefe227f9a7fdde87876",
+      "size": 40378
     },
     "list.pdf": {
       "sha256": "3f1452444d67303090a19a0660d2d150edf005cfe1257013440fe12dfe3300ef",
@@ -154,8 +154,8 @@
       "size": 12948
     },
     "vacancy_page.html": {
-      "sha256": "cb3975f649a33e820dd4c14cc870efd99d0d67c1460df294c410902f1ee9e429",
-      "size": 40379
+      "sha256": "e723bd223a765321d3112488a1962e75cc76263d455bdefe227f9a7fdde87876",
+      "size": 40378
     }
   }
 }

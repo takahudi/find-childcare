@@ -17,8 +17,7 @@
     "services": [
       "延長保育",
       "障がい児保育",
-      "休日保育",
-      "地域子育て支援事業"
+      "休日保育"
     ],
     "url": null,
     "approvedOn": "1960年4月25日"
@@ -44,29 +43,6 @@
     ],
     "url": "http://www.namihaya.or.jp/himesato/",
     "approvedOn": "1975年5月1日"
-  },
-  "11-kasiwazato.pdf": {
-    "kana": "おおさかしりつかしわざとほいくしょ",
-    "capacity": {
-      "total": 91,
-      "byAge": [
-        5,
-        10,
-        16,
-        18,
-        20,
-        22
-      ]
-    },
-    "weekday": "07:30〜18:30",
-    "saturday": "07:30〜18:30",
-    "services": [
-      "延長保育",
-      "障がい児保育",
-      "地域子育て支援事業"
-    ],
-    "url": null,
-    "approvedOn": "1949年1月19日"
   },
   "11-tsukuda.pdf": {
     "kana": "つくだほいくしょ",

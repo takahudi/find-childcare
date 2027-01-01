@@ -1,17 +1,17 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/22-takaai.pdf": {
-      "sha256": "67411714a495f69bab98ec9386463c482b8b501598884c5387da617901bcaf2f",
-      "size": 143614
+      "sha256": "cc535db44b42e53469962613972d880ba846226d02df49360e345fccb1a7bf93",
+      "size": 144506
     },
     "facility-pdfs/22-yatadai3.pdf": {
       "sha256": "80d62c2a0f2d02baeb4c21af0996b1c1d2bdea227125155de36cb63e7296566f",
       "size": 991070
     },
     "facility-pdfs/22-yatakyouikunomori.pdf": {
-      "sha256": "423cd01d2a3e07d0d667777ed3c56c7044489771dfe3937d77cff6232c176614",
-      "size": 143214
+      "sha256": "7fcc5b60993c3eb3a997b91a134e6cca4e884051dd14ea65e5a5bc1cb54b770b",
+      "size": 143836
     },
     "facility-pdfs/h22-1-ikuwashirasagi.pdf": {
       "sha256": "395a5df9cb50ddc80af8d12776f3e97f2b06e051a14dc1667a644bad6d175a50",
@@ -142,8 +142,8 @@
       "size": 964684
     },
     "kigyo_page.html": {
-      "sha256": "a217010b844c64c22f8d74b34111db99b5b4f1ce86f2419c397d6de655bf0b1c",
-      "size": 37082
+      "sha256": "5b4bf0ba5c1818e3d9b734985b8ea10524b86fdab5b314d65867f4039de524ff",
+      "size": 37125
     },
     "list.pdf": {
       "sha256": "c5483cab07027b49c6fe22116bab09b480856a3ff4f0426866b14401821856fb",
@@ -154,8 +154,8 @@
       "size": 13167
     },
     "vacancy_page.html": {
-      "sha256": "92e399fbfdc8a00632a7d30f60a492f7b341f619bc81c0a68d46e429c36fb5aa",
-      "size": 49260
+      "sha256": "7ed4957c5bd2fcd6c380ce7c6381bc5c4b463ca6f8c961852155ad7d85535e51",
+      "size": 49257
     }
   }
 }

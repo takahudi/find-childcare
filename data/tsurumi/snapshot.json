@@ -1,13 +1,13 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/18-imazu.pdf": {
       "sha256": "de16e98ad4ab01c92c769cb477eb7a2cdcc0f8b731b01fd2327a9c9d8e2ac0a7",
       "size": 986916
     },
     "facility-pdfs/18-mattadai1.pdf": {
-      "sha256": "96ac773c53cb17d8779b3bf0169494db9b7a42fa22a8ac02fc4953bacd401516",
-      "size": 145501
+      "sha256": "eb4ec2a6646c5a27fc73790ccd3711e5e8697f73d7147fcb523e7adabd134a4a",
+      "size": 146143
     },
     "facility-pdfs/18-mattadai2.pdf": {
       "sha256": "cad6b56b6f49a89cefded7f9a57725bd5340120a2b85446082e2decefe636103",
@@ -390,12 +390,12 @@
       "size": 234593
     },
     "kigyo.pdf": {
-      "sha256": "8930ca4daaade2fa38f2d761e8a762f48650084ae6d0b92e0afda2e1fee72a32",
-      "size": 60719
+      "sha256": "dadfbbcc5ae14acc114b8d0075b3dde82189d03da1faf69efc16d0133a16fdf9",
+      "size": 60713
     },
     "kigyo_page.html": {
-      "sha256": "c184c31f261a6160f90bd75d6397dca325205d35661bf6dfc4b082ceea219d95",
-      "size": 31552
+      "sha256": "9fb7c065b4cf98a6e375698132bcb69d10bfc04324fefbebb76b9de1f73ebcdc",
+      "size": 31542
     },
     "list.pdf": {
       "sha256": "6ed2f09229597e1be8b072f5bfc7f010b113f24b35709b69b8bb95da962171aa",
@@ -406,12 +406,12 @@
       "size": 13764
     },
     "vacancy.xls": {
-      "sha256": "6542668444dbc0a37c3ae620b4aa45eeffdf434f9228684d5fb06e5d72d0ada4",
-      "size": 34816
+      "sha256": "861051ff11ea520dba3e8a68544f96f1ce0856680a5a8bd073838771324bf994",
+      "size": 34304
     },
     "vacancy_page.html": {
-      "sha256": "49cdc0c3e9029a1d41926983d05e1a5bcbd7f001c6b07f41302c3514ec01e81f",
-      "size": 32144
+      "sha256": "16138cfdcf1d2e54cc6fcfc27007f4b32fa1a12620fb864a9d15e937d131aa24",
+      "size": 32132
     }
   }
 }

@@ -1,13 +1,13 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/08-oonami.pdf": {
-      "sha256": "150e1ae528ab804034f310a21a37f75afc120649965bc64cd6ca102fca4ab095",
-      "size": 143809
+      "sha256": "6795778b99f37758df0a3b414b9fddcc5f778780d3babe9ccf45760dca93db50",
+      "size": 144443
     },
     "facility-pdfs/08-taisyou.pdf": {
-      "sha256": "d5290f79b672767b81e52fb00c416c5b3b14f6a68153895e74e86c10aea7aef0",
-      "size": 143487
+      "sha256": "eb489ba27de51e82fd23a6540644e4d200bfa178b6600cecf257caf011240283",
+      "size": 143882
     },
     "facility-pdfs/8-chishima.pdf": {
       "sha256": "de212d0c7581c9cee27cfe88e56c6c5daccb635c317132434ff062e3c5d94703",
@@ -70,8 +70,8 @@
       "size": 952922
     },
     "homepage-sources/1.html": {
-      "sha256": "6f8ea52efe44c40b5c5f4d512c8f1ab8f9b9b3c8f878135868fbab0e6356cf09",
-      "size": 48963
+      "sha256": "c696788c64127ce517cd53f853335fbbf2be5b9be49354edc0ad00e00c30df78",
+      "size": 49702
     },
     "homepage-sources/1/P1-R8-Onami.pdf": {
       "sha256": "df2548803e067ff1d8b85f2aa4c62d0c8d12a688806cb138dfac962e700a5cf9",
@@ -161,9 +161,9 @@
       "sha256": "798d099e46c25511df93cd900e37d17c851a933b78f2445afe04385b39f7b117",
       "size": 321631
     },
-    "homepage-sources/1/P31-R8-KosodateSa-kuru.pdf": {
-      "sha256": "bd6f6e42ed707f901b6a417c42a815e6a86349084129dfbb6e780c0f8c4a27ca",
-      "size": 643527
+    "homepage-sources/1/P31-R8.12.16-KosodateS.pdf": {
+      "sha256": "eca1b31ab1ef1ae36745a074aa2537bc6a5aae7b70d0bfcdc252ad9bbd33faa3",
+      "size": 643515
     },
     "homepage-sources/1/P4-R8-Tisima.pdf": {
       "sha256": "99a8de6fa23e00d111cd73eacce1ce0a6a55b3d350f30df1481d29c6f76fc787",
@@ -190,8 +190,8 @@
       "size": 308745
     },
     "kigyo_page.html": {
-      "sha256": "803cae039b21cc77a6a98083048313717ca02ede4666192c21095b80bdd5ff72",
-      "size": 31067
+      "sha256": "b059cf92395aed756261498e5c6f0acd18b4c7ffa505f67d182f51fac158fcef",
+      "size": 31064
     },
     "list.pdf": {
       "sha256": "beb4a88a425a80623783f232441b00cff621282c5842184d185c421429e58ff2",
@@ -202,8 +202,8 @@
       "size": 11744
     },
     "vacancy_page.html": {
-      "sha256": "124d91efb3ad6b71b9e36a9c975539025dc7f30047dc4ceb62b6b817f862dc64",
-      "size": 29562
+      "sha256": "f94b7149ad459d554177e1b137d313497d2bafff99f15ec76156441cd415debd",
+      "size": 29585
     }
   }
 }

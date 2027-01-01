@@ -1,9 +1,9 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/04-takamityo.pdf": {
-      "sha256": "90808d758098c25788cc2d7e855cfbf238b88ea35d04edc3c85c441f061303b3",
-      "size": 144103
+      "sha256": "9dbcf2262541e2da10cf35576ca8b1c5a13526bcc6fcde9b6c76a989e734368e",
+      "size": 144742
     },
     "facility-pdfs/04-torisima.pdf": {
       "sha256": "4ab59de890f33aaa6473b929a1cfb2d6c048258ea77c7dfabbeba65e38943706",
@@ -94,8 +94,8 @@
       "size": 952609
     },
     "kigyo_page.html": {
-      "sha256": "07051da080eac4f6c6a87bd9611fa018f0d237c7c8c718385da97ec69869eb11",
-      "size": 25603
+      "sha256": "c84b638e9d231738fbb481a0eeeb8b1eb4b5f317ba0a1aa2043893abe707664b",
+      "size": 25604
     },
     "list.pdf": {
       "sha256": "21f8787036ae9021c79cc5c26e52d622fd17c3273240fe360e2cf3b6c7672926",
@@ -106,8 +106,8 @@
       "size": 12198
     },
     "vacancy_page.html": {
-      "sha256": "b307fa25c4b7f13f1bcb947cdb1b581e92c9cb641ff22e9ccc1cbcf37bcbbfb2",
-      "size": 45790
+      "sha256": "c65c67cb680aacc343c56bfd2f5a814ab061887fe794d5546bed172160bac658",
+      "size": 46214
     }
   }
 }

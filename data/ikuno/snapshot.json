@@ -1,13 +1,13 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/15-ikuno.pdf": {
-      "sha256": "015ae4c635e4e33d3ac72a544934d9637a7fd0d1965afec6d81a74347440f353",
-      "size": 143346
+      "sha256": "a73296c5f4046dc580dd93674572fa2c0062daf4842f8a6d1c96e6726dbb1a20",
+      "size": 143985
     },
     "facility-pdfs/15-nakagawa.pdf": {
-      "sha256": "0c799e06edbabbca9defb41bcc4a309c646cc789c5ca2b9194236222e6498ffa",
-      "size": 143153
+      "sha256": "98e4e2bcc64ed1cd285c816be7915e9e63c57e4d273ae0172ef45f854fba3171",
+      "size": 143724
     },
     "facility-pdfs/h15-1-aishin.pdf": {
       "sha256": "08a97c2f4ea303cc1efd11d78f5fc3295d800c629bc14456f23e014fd936fbe6",
@@ -158,8 +158,8 @@
       "size": 65727
     },
     "kigyo_page.html": {
-      "sha256": "7fc0571b4ba91f9610c6d747839627a1011a51398dfa0532869ece4b79c99775",
-      "size": 30990
+      "sha256": "313cc6e318ead94a8d6ba7d03bcf4f97d5f32307bf7880bff5382d70a510a398",
+      "size": 30988
     },
     "list.pdf": {
       "sha256": "d8509def9c856d98b7d2f936e032e60a112d6c3512461a7b3a085180d70a389d",
@@ -170,12 +170,12 @@
       "size": 13528
     },
     "vacancy.pdf": {
-      "sha256": "5edf4414a818712ab40855a77471542df8c42f12d785b6463122800d5405e2ed",
-      "size": 90727
+      "sha256": "28bc40d650cdd9281fc28b46de4ee55cea09e936e403f5e7b1ca647a8f973bc7",
+      "size": 90655
     },
     "vacancy_page.html": {
-      "sha256": "007cbb166f1b075db33fa72c5c38921338fdef69a831b92892286dce46896864",
-      "size": 44288
+      "sha256": "8efcc1b8ff75f28869164484c7a76a31222803873834b74324c4468592ce23d8",
+      "size": 44295
     }
   }
 }

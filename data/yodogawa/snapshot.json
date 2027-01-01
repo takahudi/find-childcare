@@ -1,21 +1,21 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/12-kasimadai1.pdf": {
-      "sha256": "5ecc50eab87833d592adc6eedab9eed818e185794494df9259984ba2c0c054ea",
-      "size": 142920
+      "sha256": "419c6aafb8a8b57b420c6112ba700f01b84fe27e85ed4151c652db3aeccedcb9",
+      "size": 143932
     },
     "facility-pdfs/12-kikawadai1.pdf": {
-      "sha256": "df9639a1074d0c0d2086fa2f71d7aceb852c77fb0d945fbf7780513b4b1f1bfb",
-      "size": 143283
+      "sha256": "f9a3413fc0da6c3c0937b86032c532ba6235184823407faa6f77c4b075ae792f",
+      "size": 143922
     },
     "facility-pdfs/12-kikawadai2.pdf": {
       "sha256": "d3e7dae145580495c30f6c86195b9908f3200df627d801a79aa14bedc0c2f24a",
       "size": 973479
     },
     "facility-pdfs/12-mikuni.pdf": {
-      "sha256": "5daedf598d7bfb02be412ddf89a391b5ad27b837a74930c225cb807b80f9511d",
-      "size": 143637
+      "sha256": "a21a9e781184d7bbee838e39fe31d8ffbaece5325aa393d099cf7cff5a0a2e6a",
+      "size": 143834
     },
     "facility-pdfs/12-nisikashima.pdf": {
       "sha256": "6e8f75dd007b2a51c5301dada4bef8f425eefb50ba9aa7df7d29394a5191c04d",
@@ -230,8 +230,8 @@
       "size": 966517
     },
     "kigyo_page.html": {
-      "sha256": "2714de66d826eb341b06129ce7c9c3cc5fe52ba938bdf22a1b70eddccadd5ace",
-      "size": 35066
+      "sha256": "5c44ab0c0fcaa6ce6960a3830c708e0ae969ff9ccea9bfdc7246571221189b52",
+      "size": 35052
     },
     "list.pdf": {
       "sha256": "74b6f1c8ab7e0e54e31313ab25f67cf15e70266a8bc0350ba5ea35c8ed34834a",
@@ -242,8 +242,8 @@
       "size": 15258
     },
     "vacancy_page.html": {
-      "sha256": "ff47bba7fc7c8eaeb4ac1af426e4cb5f66c7385d15786409be04395ac6055f02",
-      "size": 38956
+      "sha256": "6129a75a0f7f7538c0c22a7dfa191241aa8c831948c4204e09a87badfe990325",
+      "size": 38942
     }
   }
 }

@@ -1,17 +1,17 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/16-ikue.pdf": {
-      "sha256": "bad3ebe06352a2473266c7748a1f8996b9262e9c40eb598844d026f5121a396f",
-      "size": 142922
+      "sha256": "cc6d7847207352b17ce2658f6e6766cff1cb302f393d8188a888d2772e749af4",
+      "size": 143468
     },
     "facility-pdfs/16-morisyoji.pdf": {
       "sha256": "872296074675aa91e1cb683b7ff4e0a9696bf6942aeac72005d90a7ad22f64b0",
       "size": 973133
     },
     "facility-pdfs/16-oomiyadai1.pdf": {
-      "sha256": "06679a83435e27d021cdc0a36c777a5e016175d07a36a1474506a0bbd4553055",
-      "size": 143196
+      "sha256": "1986fa838164f0c74c12d6357a87d87f56c96716d95c8a2e98288efe15b9aa23",
+      "size": 143783
     },
     "facility-pdfs/16-ryogoku.pdf": {
       "sha256": "ed51519523d9d8b25273d0b3688206b5480573f28a60283d1e16790fa247d00f",
@@ -106,12 +106,12 @@
       "size": 961587
     },
     "kigyo.pdf": {
-      "sha256": "93713cee1a795f54c9cc4444fd1daa7b91af31a1e11da9c8444f0b6bd187d4ea",
-      "size": 64649
+      "sha256": "0e7e348a723a2d1b8e0b31e812b3cbaa9eec1e453d64428ec53782a8c54bb5dc",
+      "size": 64786
     },
     "kigyo_page.html": {
-      "sha256": "637e6ce97e9c2778d9ae3f38615b954f849e48830709e3970b5714da61f80c86",
-      "size": 31190
+      "sha256": "af082c89025c904102563762893123e41f7cc9a4e5f4cf8583f2c164ebbc19a0",
+      "size": 31174
     },
     "list.pdf": {
       "sha256": "20ac71fa648b52cd414081f4fcc2e1e5ff54fade91df849e0d0319852137d208",
@@ -122,12 +122,12 @@
       "size": 12712
     },
     "vacancy.pdf": {
-      "sha256": "d92a8f17c4cf889520859fc75d296f7c7e21823330a40b42001379d89c93b20a",
-      "size": 88235
+      "sha256": "92b9853f2a2ee8e6d0ca8fac6699a1de188e7b58ae56d93789731eb9b5ac5cd3",
+      "size": 88220
     },
     "vacancy_page.html": {
-      "sha256": "a5cb2b8ed5dc3bc0a91c503d6f0829fd5b81143d46ffb3a226e1f3ca328b4a40",
-      "size": 35400
+      "sha256": "9020bd4ce22b4dd7936c965a42b16ce62e2383d3a74163f9972fe84b9210407a",
+      "size": 35384
     }
   }
 }

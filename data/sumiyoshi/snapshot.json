@@ -1,21 +1,21 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/21-karitaminami.pdf": {
-      "sha256": "a215f66a7c52ab56370c66a98dbe6d58415b979a0136d96218e9ba63d9da96b8",
-      "size": 143186
+      "sha256": "a90e74fb73a0113bddda1000396d8e3c4f8248d7a35ad3f38e41ed94010ee105",
+      "size": 143485
     },
     "facility-pdfs/21-manryo.pdf": {
-      "sha256": "d73dde93f40747425dd43c0ed959e9e91747d62a999d39edc6d6b56ccbe815af",
-      "size": 143084
+      "sha256": "eb8e9e9d42894da59cc782f2c7d760241a3f392a96d611d5dc35c507ae4e47f4",
+      "size": 143707
     },
     "facility-pdfs/21-sumiyosi.pdf": {
-      "sha256": "fc9ed7ec2350b5b9d742616e288a3f7ffa496f5a78e8e14f84451cc147c70d13",
-      "size": 143172
+      "sha256": "cdcc5b35e0a869ac46a96a5660b9e3e90eec9ca3c7835972c1871c764f4fed49",
+      "size": 143758
     },
     "facility-pdfs/21-sumiyosinyuuji.pdf": {
-      "sha256": "7f26aff4bebb46ae5a5325afac50f4aec6348ab2156f57f3789094e60f5ce992",
-      "size": 143974
+      "sha256": "fd1c0ea6ac3d2336d196db236933c5df27ca431f9208dd14fe9ab9b6ac367c12",
+      "size": 145267
     },
     "facility-pdfs/h21-10-nagainyuji.pdf": {
       "sha256": "83f72c980fd0a2cacebef84ae6a24a1aff6ad5599b4ec7f2fb5c0ecce10b64f3",
@@ -198,12 +198,12 @@
       "size": 956604
     },
     "homepage-sources/1.html": {
-      "sha256": "27a4e80e182abc5e8507b9440a82c30a1ae46f56f35b318cb186237606c7e73a",
-      "size": 63279
+      "sha256": "4a4b6171b5cff4ceeb2e5cd070c2ba26cdd812ec1559243380f09556926b471f",
+      "size": 63278
     },
     "kigyo_page.html": {
-      "sha256": "6468b1f71056b396d2bdfc4a745185bb8d83a60c3dac6f207e69b6a093733310",
-      "size": 36742
+      "sha256": "7673fb1ab87466892c01c20d1eef2bfbc622c5b0386aa7ddbb952937e19dff94",
+      "size": 36737
     },
     "list.pdf": {
       "sha256": "10a4f354bb84489e38f1d7ffaf7968828ea1512a1bb57db1f40afa5106118657",
@@ -214,8 +214,8 @@
       "size": 14353
     },
     "vacancy_page.html": {
-      "sha256": "e8b940ee567c575721ca2e3a9af9bb0d9b1717fd57e78cb311efa450a5ef07d7",
-      "size": 50240
+      "sha256": "d886f5fc9cc1d123fb310f9f54a27759ec08800a3566dc2736f4a103849a540c",
+      "size": 50239
     }
   }
 }

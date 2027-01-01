@@ -1,29 +1,29 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/13-hinode.pdf": {
-      "sha256": "3bc7d2f258e659a8188990b48dd02bef7ba6e5884cb7ec7de3f33e3ae03276a6",
-      "size": 142985
+      "sha256": "365f2d6fd9858f7324882d034e53b4faec02bde1fdb5751236b4409cc56e731c",
+      "size": 143613
     },
     "facility-pdfs/13-minamieguchi.pdf": {
       "sha256": "5bb8b50364e033da3b9d8523b180da17b475c7124cf54492f4ebea1a06f59c5d",
       "size": 989227
     },
     "facility-pdfs/13-nisiawajidai2.pdf": {
-      "sha256": "adb18e3a426fcef4a0a802a7c7b735c1885c99127c5a21955b8fe53ac353306e",
-      "size": 144171
+      "sha256": "4ce600164ee925f73f273badcca5c1686974a08825e387eec7ab8ef89480a2f1",
+      "size": 144806
     },
     "facility-pdfs/13-nisidaido.pdf": {
-      "sha256": "997495e74822b6943fe13ec377a52d6199a55e4f430dd2a02f3b12b3b38b6260",
-      "size": 144009
+      "sha256": "3df9e73607335f931e18a13b740a45418b54a2d4f33afced7777ccacaf71447a",
+      "size": 144633
     },
     "facility-pdfs/13-shimoshinjo.pdf": {
       "sha256": "9c7c738755b7fe39843e1eabb186d9d1183bdce771851a877ed7d2ed7beb6bc5",
       "size": 977588
     },
     "facility-pdfs/13-toyosatodai1.pdf": {
-      "sha256": "8779f68c8a5a7054f728c9dea5a4cee4c323aacd92642979a8c9c142ac350d16",
-      "size": 144123
+      "sha256": "3f31bc1b7410dbd77c5764a1f00ec187095a8ae6d77ce8045e40c4c82906b0af",
+      "size": 144748
     },
     "facility-pdfs/13-toyosatodai2.pdf": {
       "sha256": "692b59861dcc6f0f319064aff8eedf9b49d5ca6b81535ec577582b16d70f84af",
@@ -70,8 +70,8 @@
       "size": 997562
     },
     "facility-pdfs/h13-20-asuka.pdf": {
-      "sha256": "f7a5e72b243aa920c30e70a339d54d416c092da03e34525014d8f793f18658b5",
-      "size": 996387
+      "sha256": "9640b4a9ca415f94f9fcae3d13ca7c13bd33146eb91ca86143e7869895b8485c",
+      "size": 622592
     },
     "facility-pdfs/h13-22-mothershipskamishinjo.pdf": {
       "sha256": "29df3498994fa929ebf52ddbe05d8e8b51d042770bc9a17a6e5e8f56b4b80bf0",
@@ -218,8 +218,8 @@
       "size": 970034
     },
     "kigyo_page.html": {
-      "sha256": "f30b817c31a591f1adc1691d4ee9385861b819cdf9c79dfd3b8288f65973d308",
-      "size": 35539
+      "sha256": "1cf8399376b10e9f56b32e89070f18f690f37b97f68b25e15de871ae96878735",
+      "size": 35536
     },
     "list.pdf": {
       "sha256": "a2c95dcd139610f287d03700b016b51b8f1b1860d078d172381886ab4673dd18",
@@ -230,12 +230,12 @@
       "size": 14819
     },
     "vacancy.xls": {
-      "sha256": "c2d62603472497f7314ddb165ae819143b0ff2a775571990ae59cd73dc33df73",
+      "sha256": "230dff262ccfff3db40e75d6876fe6f5fddde4de5455075d56b59478c98e8d56",
       "size": 46080
     },
     "vacancy_page.html": {
-      "sha256": "8fd74ddeb48b7eeb6ea869e41fa32819d7464f82cb867004776bcc7a98cc5ced",
-      "size": 30922
+      "sha256": "7b1c84e08b073fe4f0a91854857654510532de6dc1fc591cb37b36bfd6756ca8",
+      "size": 30919
     }
   }
 }
