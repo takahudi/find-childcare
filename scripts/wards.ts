@@ -48,7 +48,7 @@ export const WARDS: WardConfig[] = [
     ninkagaiTag: '(14東成区)',
     listPage: `${ORIGIN}/kodomo/page/0000012687.html`,
     vacancyPage: `${ORIGIN}/higashinari/page/0000398076.html`,
-    vacancyFile: /\/\d{6}\.xlsx$/,
+    vacancyFile: /\/\d{4,6}\.xlsx$/,
     kigyoPage: `${ORIGIN}/higashinari/page/0000498053.html`,
     homepageSources: [
       {
@@ -84,11 +84,10 @@ export const WARDS: WardConfig[] = [
     vacancyFile: /\/\d{6}ninka\.pdf$/,
     kigyoPage: `${ORIGIN}/naniwa/page/0000515641.html`,
     kigyoInfoPage: `${ORIGIN}/naniwa/page/0000596666.html`,
+    // 認可保育所（民間）(0000627513.html)・認定こども園 (0000627524.html) は削除済み（404）。websites.json は削除前に転記
     homepageSources: [
-      { label: '認可保育所（民間）', url: `${ORIGIN}/naniwa/page/0000627513.html` },
       { label: '認可保育所（公立・公設置民営）', url: `${ORIGIN}/naniwa/page/0000627522.html` },
       { label: '認可保育所（小規模保育施設）', url: `${ORIGIN}/naniwa/page/0000627521.html` },
-      { label: '認定こども園', url: `${ORIGIN}/naniwa/page/0000627524.html` },
       { label: '認可外保育施設', url: `${ORIGIN}/naniwa/page/0000627525.html` },
     ],
   },
@@ -112,7 +111,7 @@ export const WARDS: WardConfig[] = [
     ninkagaiTag: '(15生野区)',
     listPage: `${ORIGIN}/kodomo/page/0000012688.html`,
     vacancyPage: `${ORIGIN}/ikuno/page/0000311689.html`,
-    vacancyFile: /\/hoikusyo[\d.]+\.pdf$/,
+    vacancyFile: /\/hoiku(?:syo)?[\d.]+\.pdf$/,
     kigyoPage: `${ORIGIN}/ikuno/page/0000518124.html`,
     kigyoFile: /\/kigyou[\d.]+\.pdf$/,
     // 区の施設紹介（https://www.city.osaka.lg.jp/ikuno/page/0000512877.html）には公式サイトの記載がない
@@ -251,7 +250,7 @@ export const WARDS: WardConfig[] = [
     vacancyPage: `${ORIGIN}/asahi/page/0000324254.html`,
     vacancyFile: /\/(?:aki\d+|R\d+\.\d+)\.pdf$/,
     kigyoPage: `${ORIGIN}/asahi/page/0000436879.html`,
-    kigyoFile: /\/(?:kisyu|aki)\d+\.pdf$/,
+    kigyoFile: /\/(?:kisyu|aki)?\d+\.pdf$/,
     // 区の資料（幼稚園・保育園(所)情報フェア https://www.city.osaka.lg.jp/asahi/page/0000509466.html の施設PDFは画像のみ、
     // 保育施設等一覧 https://www.city.osaka.lg.jp/asahi/page/0000680318.html ）には公式サイトの記載がない
     homepageSources: [],

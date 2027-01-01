@@ -81,12 +81,13 @@ function capacity(items: PositionedText[]): (NonNullable<PdfDetail['capacity']> 
   }
   if (nums.length < 2) return null;
   if (perAgeOnly(rowY)) {
-    // この様式は5歳児の欄が右端（項目名から約400pt）まであるので範囲を広げて読み直す
-    const byAge = numericRight(rowY, label.x, label.x + 450);
+    // この様式は5歳児の欄が右端（項目名から最大約480pt）まであるので範囲を広げて読み直す
+    const byAge = numericRight(rowY, label.x, label.x + 520);
     if (byAge.length !== 6) return null;
     const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
     // 幼稚園型認定こども園（公立）は「（１号）」「（２号）」の2行に分かれているので合算し、内訳を注記する
-    const secondRow = numericRight(rowY - 19, label.x, label.x + 450);
+    const type2Label = items.find((i) => /^（[２2]号）$/.test(i.s) && i.y < rowY && i.y > rowY - 35);
+    const secondRow = numericRight(type2Label?.y ?? rowY - 19, label.x, label.x + 520);
     const hasTypeRows = items.some((i) => /^（[１1]号）$/.test(i.s)) && items.some((i) => /^（[２2]号）$/.test(i.s));
     if (hasTypeRows && secondRow.length === 6) {
       return {
@@ -191,7 +192,18 @@ for (const { ward, out } of outputs) {
   const pdfDir = path.resolve('sources', ward.id, 'facility-pdfs');
   const files = (await readdir(pdfDir)).filter((f) => f.endsWith('.pdf')).sort();
   for (const f of files) {
-    const pages = await loadPages(path.join(pdfDir, f));
+    let pages: PositionedText[][];
+    try {
+      pages = await loadPages(path.join(pdfDir, f));
+    } catch (error) {
+      // 市のサーバー側で途中切断されるなどしてPDF自体が破損している場合は警告して飛ばす。
+      // 抜けた施設は build-data.ts の PDF_WITHOUT_HOURS / FACILITY_DETAIL_REGRESSION で検知する。
+      if (error instanceof Error && error.name === 'InvalidPDFException') {
+        console.warn(`[${ward.name}] 破損PDFのため抽出を省略: ${f} (${error.message})`);
+        continue;
+      }
+      throw error;
+    }
     const all = pages.flat();
     const hourItems = pages[1] ?? pages[0];
     const c = capacity(pages[0]);

@@ -119,6 +119,18 @@ describe('公開データ', () => {
   });
 
   describe('空き人数の推移', () => {
+    const shiftMonth = (ym: string, delta: number) => {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(Date.UTC(y, m - 1 + delta, 1));
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    };
+    const baseData = dataset();
+    const firstWard = baseData.wards.find((w) => w.id === baseData.facilities[0].ward)!;
+    const admissionMonth = firstWard.admissionDate.slice(0, 7);
+    const prevMonth = shiftMonth(admissionMonth, -1);
+    const prev2Month = shiftMonth(admissionMonth, -2);
+    const nextMonth = shiftMonth(admissionMonth, 1);
+
     const entry = (
       month: string,
       vacancies: (number | null)[] = [0, 0, 0, 0, 0, 0],
@@ -142,25 +154,25 @@ describe('公開データ', () => {
     it('入所月より前の月を古い順に並べた推移を受け付ける', () => {
       const result = v.safeParse(
         DatasetSchema,
-        withHistory([entry('2026-11'), entry('2026-12', [0, 1, 1, null, 0, 0], { ages: [1, 2], count: 1 })]),
+        withHistory([entry(prev2Month), entry(prevMonth, [0, 1, 1, null, 0, 0], { ages: [1, 2], count: 1 })]),
       );
       expect(result.success, result.issues ? v.summarize(result.issues) : undefined).toBe(true);
     });
 
     it.each([
-      ['新しい順', [entry('2026-12'), entry('2026-11')], '古い月から重複なく'],
-      ['同じ月の重複', [entry('2026-12'), entry('2026-12')], '古い月から重複なく'],
-      ['入所月と同じ月', [entry('2027-01')], '入所月以降の月'],
-      ['入所月より後の月', [entry('2027-02')], '入所月以降の月'],
+      ['新しい順', [entry(prevMonth), entry(prev2Month)], '古い月から重複なく'],
+      ['同じ月の重複', [entry(prevMonth), entry(prevMonth)], '古い月から重複なく'],
+      ['入所月と同じ月', [entry(admissionMonth)], '入所月以降の月'],
+      ['入所月より後の月', [entry(nextMonth)], '入所月以降の月'],
     ])('%sの推移を施設ID付きで拒否する', (_, history, message) => {
       const data = withHistory(history);
       expectFacilityIssue(data, data.facilities[0].id, message);
     });
 
     it.each([
-      ['共有枠と人数が違う', entry('2026-12', [0, 1, 2, 0, 0, 0], { ages: [1, 2], count: 1 }), '共有枠の人数'],
-      ['共有枠の年齢が1件', entry('2026-12', [0, 1, 0, 0, 0, 0], { ages: [1], count: 1 }), '共有枠の年齢'],
-      ['年齢が6件でない', entry('2026-12', [0, 0, 0]), '6件'],
+      ['共有枠と人数が違う', entry(prevMonth, [0, 1, 2, 0, 0, 0], { ages: [1, 2], count: 1 }), '共有枠の人数'],
+      ['共有枠の年齢が1件', entry(prevMonth, [0, 1, 0, 0, 0, 0], { ages: [1], count: 1 }), '共有枠の年齢'],
+      ['年齢が6件でない', entry(prevMonth, [0, 0, 0]), '6件'],
       ['月の形式が不正', entry('2026-13'), 'YYYY-MM'],
     ])('%s月の記録を拒否する', (_, history, message) => {
       const result = v.safeParse(DatasetSchema, withHistory([history]));

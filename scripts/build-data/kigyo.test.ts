@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { KigyoDetail } from '../data-schema.ts';
 import { matchKigyo } from './kigyo.ts';
-import { comparableAddressKey } from './text.ts';
+import { comparableAddressKey, parseShared } from './text.ts';
 
 const detail = (name: string, address: string, phone: string | null): KigyoDetail => ({
   wardTag: '(06西区)',
@@ -69,6 +69,7 @@ describe('資料どうしの所在地の比較（comparableAddressKey）', () =>
       ['大阪市都島区東野田2-8-7 1F', '大阪市都島区東野田町2-8-7 1F', '都島区'],
       ['東成区玉津二-11-30 ジョイアルナ1階', '東成区玉津2-11-30', '東成区'],
       ['西区千代崎 1 -15 -8', '西区千代崎1-15-8', '西区'],
+      ['大阪市生野区勝山北1-1-7', '大阪市生野区勝山北1‐1‐7', '生野区'],
     ];
     for (const [a, b, ward] of same) expect(comparableAddressKey(a, ward)).toBe(comparableAddressKey(b, ward));
   });
@@ -81,5 +82,13 @@ describe('資料どうしの所在地の比較（comparableAddressKey）', () =>
     expect(comparableAddressKey('生野西2-75-36', '生野区')).not.toBe(
       comparableAddressKey('大阪市生野区生野西2-7-25 2F', '生野区'),
     );
+  });
+});
+
+describe('複数年齢の共有枠（parseShared）', () => {
+  it('「～」「-」「から」区切りの共有枠を読む', () => {
+    expect(parseShared('1～2歳児で合計4人')).toEqual({ ages: [1, 2], count: 4 });
+    expect(parseShared('３歳～5歳で２名')).toEqual({ ages: [3, 4, 5], count: 2 });
+    expect(parseShared('1から2歳で合計1名')).toEqual({ ages: [1, 2], count: 1 });
   });
 });
