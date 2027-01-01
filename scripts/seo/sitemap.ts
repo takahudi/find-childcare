@@ -1,7 +1,16 @@
 import type { Dataset } from '../../src/schema.ts';
+import {
+  ABOUT_PATH,
+  AI_GUIDE_PATH,
+  GUIDE_PATH,
+  OSAKA_PATH,
+  SITE_ROOT_PATH,
+  facilityPath,
+  wardPath,
+} from '../../src/lib/paths.ts';
+import { ABOUT_LASTMOD } from './about-page.ts';
 import { AI_GUIDE_LASTMOD } from './ai-page.ts';
 import { GUIDE_LASTMOD } from './guide-content.ts';
-import { AI_GUIDE_PATH, GUIDE_PATH, facilityPath, wardPath } from './shared.ts';
 import { FACILITY_INDEX_POLICY, SITE_ORIGIN, escapeHtml, isFacilityIndexable, type FacilityIndexPolicy } from './site.ts';
 
 interface SitemapEntry {
@@ -16,9 +25,11 @@ export function sitemapEntries(data: Dataset, policy: FacilityIndexPolicy = FACI
   const snapshotByWard = new Map(data.wards.map((w) => [w.id, w.snapshot]));
   const latestSnapshot = latest(data.wards.map((w) => w.snapshot));
   return [
-    { path: '/', lastmod: latestSnapshot },
-    { path: GUIDE_PATH, lastmod: GUIDE_LASTMOD },
+    { path: SITE_ROOT_PATH, lastmod: latestSnapshot },
+    { path: ABOUT_PATH, lastmod: ABOUT_LASTMOD },
     { path: AI_GUIDE_PATH, lastmod: AI_GUIDE_LASTMOD },
+    { path: OSAKA_PATH, lastmod: latestSnapshot },
+    { path: GUIDE_PATH, lastmod: GUIDE_LASTMOD },
     ...data.wards.map((w) => ({ path: wardPath(w), lastmod: w.snapshot })),
     ...data.facilities
       .filter((f) => isFacilityIndexable(f, policy))

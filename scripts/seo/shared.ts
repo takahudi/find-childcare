@@ -1,22 +1,8 @@
 import type { Facility, Source, Ward } from '../../src/schema.ts';
 import { facilityTypeBadges, LICENSING_LABELS } from '../../src/lib/facility-labels.ts';
+import { ABOUT_PATH, AI_GUIDE_PATH, GUIDE_PATH, SITE_ROOT_PATH } from '../../src/lib/paths.ts';
 import { AGES } from '../../src/lib/vacancy.ts';
 import { escapeHtml } from './site.ts';
-
-export const wardPath = (ward: Pick<Ward, 'id'>) => `/${ward.id}/`;
-
-export const GUIDE_PATH = '/guide/';
-
-export const AI_GUIDE_PATH = '/ai/';
-
-export { facilityPath } from '../../src/lib/facility-path.ts';
-
-const mapQuery = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) =>
-  `?ward=${encodeURIComponent(ward.id)}${facility ? `&facility=${encodeURIComponent(facility.id)}` : ''}`;
-
-export const appUrl = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) => `/${mapQuery(ward, facility)}`;
-
-export const mapLink = (ward: Pick<Ward, 'id'>, facility?: Pick<Facility, 'id'>) => `/#map${mapQuery(ward, facility)}`;
 
 /** "2026-12-01" → "2026年12月入所" */
 export function admissionLabel(ward: Pick<Ward, 'admissionDate'>): string {
@@ -91,5 +77,6 @@ export function renderSourcesFooter(ward: Ward, commonSources: readonly Source[]
           </ul>
           <p class="guide-link"><a href="${GUIDE_PATH}">申込みの流れ・日程・利用調整の点数を確認する（申込みガイド）</a></p>
           <p class="guide-link"><a href="${AI_GUIDE_PATH}">AI エージェント（Meta Muse 等）から探す</a></p>
+          <p class="guide-link"><a href="${ABOUT_PATH}">このサイトについて</a> ／ <a href="${SITE_ROOT_PATH}">対応自治体一覧</a></p>
         </footer>`;
 }

@@ -13,16 +13,20 @@ it('施設データだけの更新ではJSONのURLだけが変わり、JSのURL�
   try {
     await fs.cp(path.join(root, 'src'), path.join(fixture, 'src'), { recursive: true });
     await fs.cp(path.join(root, 'data/map'), path.join(fixture, 'data/map'), { recursive: true });
-    await fs.copyFile(path.join(root, 'index.html'), path.join(fixture, 'index.html'));
+    await fs.mkdir(path.join(fixture, 'osaka'), { recursive: true });
+    await fs.copyFile(path.join(root, 'osaka/index.html'), path.join(fixture, 'osaka/index.html'));
     const compile = async () => {
       await build({
         root: fixture,
         configFile: false,
         plugins: [react()],
-        build: { outDir: 'dist/client' },
+        build: {
+          outDir: 'dist/client',
+          rolldownOptions: { input: path.join(fixture, 'osaka/index.html') },
+        },
         logLevel: 'silent',
       });
-      const html = await fs.readFile(path.join(fixture, 'dist/client/index.html'), 'utf8');
+      const html = await fs.readFile(path.join(fixture, 'dist/client/osaka/index.html'), 'utf8');
       const js = html.match(/src="([^" ]+\.js)"/)![1];
       const json = html.match(/id="facilities-data"[^>]*href="([^" ]+)"/)![1];
       expect(json).toMatch(/^\/assets\/facilities-.*\.json$/);

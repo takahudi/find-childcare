@@ -36,7 +36,7 @@ describe('区ページ', () => {
     expect(meta.title).toBe(`大阪市北区の保育園 空き状況（${admissionLabel(ward)}）｜${count}施設`);
     expect(meta.description).toContain(`${ward.vacancyAsOf}・${ward.vacancyFor}`);
     expect(meta.description.length).toBeLessThanOrEqual(160);
-    expect(renderWardPageHead(data, ward)).toContain('<link rel="canonical" href="https://find-childcare.app/kita/" />');
+    expect(renderWardPageHead(data, ward)).toContain('<link rel="canonical" href="https://find-childcare.app/osaka/kita/" />');
   });
 
   it('SNS のカードにトップページと同じ OGP 画像を大きく出す', () => {
@@ -46,7 +46,7 @@ describe('区ページ', () => {
     );
     expect(image).not.toBeNull();
     expect(renderTopPageHead(data)).toContain(image![0]);
-    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/kita/" />');
+    expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/osaka/kita/" />');
     expect(head).toContain('<meta property="og:image:width" content="1200" />');
     expect(head).toContain('<meta property="og:image:height" content="630" />');
     expect(head).toContain('<meta property="og:image:alt" content="大阪市の保育園 空き状況マップ（全24区・');
@@ -81,17 +81,17 @@ describe('区ページ', () => {
 
   it('アプリと施設詳細ページへのリンクを出力する', () => {
     const body = renderWardPageBody(single([base]), ward);
-    expect(body).toContain('href="/#map?ward=kita"');
-    expect(body).toContain(`href="/#map?ward=kita&amp;facility=${base.id}"`);
-    expect(body).toContain(`href="/facility/${base.id}/"`);
+    expect(body).toContain('href="/osaka/#map?ward=kita"');
+    expect(body).toContain(`href="/osaka/#map?ward=kita&amp;facility=${base.id}"`);
+    expect(body).toContain(`href="/osaka/facility/${base.id}/"`);
   });
 
   it('自分以外の区へのリンクを並べ、現在の区はパンくずにだけ出す', () => {
     const body = renderWardPageBody(data, ward);
     for (const other of data.wards.filter((w) => w.id !== ward.id)) {
-      expect(body).toContain(`<a href="/${other.id}/">${other.name}</a>`);
+      expect(body).toContain(`<a href="/osaka/${other.id}/">${other.name}</a>`);
     }
-    expect(body.match(/href="\/kita\/"/g)).toHaveLength(1);
+    expect(body.match(/href="\/osaka\/kita\/"/g)).toHaveLength(1);
   });
 
   it('空きのある施設とない施設を分けて並べる', () => {
@@ -145,10 +145,15 @@ describe('区ページ', () => {
     const head = renderWardPageHead(single([base]), ward);
     const json = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     expect(json.map((j) => j['@type'])).toEqual(['BreadcrumbList', 'ItemList']);
+    expect(json[0].itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://find-childcare.app/' },
+      { '@type': 'ListItem', position: 2, name: '大阪市', item: 'https://find-childcare.app/osaka/' },
+      { '@type': 'ListItem', position: 3, name: '北区', item: 'https://find-childcare.app/osaka/kita/' },
+    ]);
     expect(json[1].itemListElement[0].item).toMatchObject({
       '@type': 'ChildCare',
       name: base.name,
-      url: `https://find-childcare.app/facility/${base.id}/`,
+      url: `https://find-childcare.app/osaka/facility/${base.id}/`,
       telephone: base.phone,
       geo: { latitude: base.lat, longitude: base.lng },
     });

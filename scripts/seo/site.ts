@@ -3,6 +3,7 @@ import { vacancyCount } from '../../src/lib/vacancy.ts';
 import type { OgImageMeta } from './og-image.ts';
 
 export const SITE_ORIGIN = 'https://find-childcare.app';
+export const PORTAL_SITE_NAME = '保育園 空き状況マップ';
 export const SITE_NAME = '大阪市の保育園 空き状況マップ';
 
 export type FacilityIndexPolicy = 'noindex' | 'open-only' | 'all';
@@ -58,15 +59,17 @@ export function renderSocialMeta({
   description,
   url,
   ogImage,
+  siteName = SITE_NAME,
 }: {
   title: string;
   description: string;
   url: string;
   ogImage: OgImageMeta;
+  siteName?: string;
 }): string[] {
   return [
     '<meta property="og:type" content="website" />',
-    `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     `<meta property="og:url" content="${escapeHtml(url)}" />`,

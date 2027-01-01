@@ -1,6 +1,7 @@
 import type { Dataset } from '../../schema';
 import { useMemo } from 'react';
 import { wardVacancies, type DatasetSummary } from '../../lib/dataset-summary';
+import { ABOUT_PATH, AI_GUIDE_PATH, GUIDE_PATH, SITE_ROOT_PATH, wardPath } from '../../lib/paths';
 import styles from './Sources.module.css';
 
 export function Sources({ data, summary: { wardNames, asOfLabels } }: { data: Dataset; summary: DatasetSummary }) {
@@ -20,16 +21,19 @@ export function Sources({ data, summary: { wardNames, asOfLabels } }: { data: Da
         <ul>
           {wards.map(({ ward: w, total, open }) => (
             <li key={w.id}>
-              <a href={`/${w.id}/`}>{w.name}</a> {total}施設（空きあり {open}施設）
+              <a href={wardPath(w)}>{w.name}</a> {total}施設（空きあり {open}施設）
             </li>
           ))}
         </ul>
       </nav>
       <p className={styles.guideLink}>
-        <a href="/guide/">申込みの流れ・日程・利用調整の点数を確認する（申込みガイド）</a>
+        <a href={GUIDE_PATH}>申込みの流れ・日程・利用調整の点数を確認する（申込みガイド）</a>
       </p>
       <p className={styles.guideLink}>
-        <a href="/ai/">AI エージェント（Meta Muse 等）から探す</a>
+        <a href={AI_GUIDE_PATH}>AI エージェント（Meta Muse 等）から探す</a>
+      </p>
+      <p className={styles.guideLink}>
+        <a href={ABOUT_PATH}>このサイトについて</a> ／ <a href={SITE_ROOT_PATH}>対応自治体一覧</a>
       </p>
       <ul>
         {[...data.wards.flatMap((w) => w.sources), ...data.commonSources].map((s) => (

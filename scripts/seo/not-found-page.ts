@@ -1,10 +1,10 @@
 import type { Dataset } from '../../src/schema.ts';
-import { GUIDE_PATH, wardPath } from './shared.ts';
-import { SITE_NAME, escapeHtml } from './site.ts';
+import { GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
+import { PORTAL_SITE_NAME, escapeHtml } from './site.ts';
 
 export function notFoundPageMeta() {
   return {
-    title: `ページが見つかりません｜${SITE_NAME}`,
+    title: `ページが見つかりません｜${PORTAL_SITE_NAME}`,
     description: 'お探しのページは見つかりませんでした。地図・区別の空き状況・申込みガイドから保育施設の空き状況を探せます。',
   };
 }
@@ -20,12 +20,12 @@ export function renderNotFoundPageHead(): string {
 }
 
 /** 他の静的ページと同じく、サイト名の後半をアクセント色で表示する */
-const [SITE_AREA, SITE_SUFFIX] = SITE_NAME.split(' ');
+const [SITE_LEAD, SITE_SUFFIX] = PORTAL_SITE_NAME.split(' ');
 
 export function renderNotFoundPageBody(data: Dataset): string {
   return `<div class="ward-page">
       <header class="ward-topbar">
-        <p class="ward-site"><a href="/">${SITE_AREA} <span>${SITE_SUFFIX}</span></a></p>
+        <p class="ward-site"><a href="${SITE_ROOT_PATH}">${SITE_LEAD} <span>${SITE_SUFFIX}</span></a></p>
       </header>
       <main class="ward-main">
         <section class="ward-hero" aria-labelledby="not-found-heading">
@@ -33,8 +33,9 @@ export function renderNotFoundPageBody(data: Dataset): string {
           <h1 id="not-found-heading">ページが見つかりません</h1>
           <p>お探しのページは移動または削除されたか、URL が間違っている可能性があります。</p>
           <div class="hero-cta">
-            <a class="cta" href="/"><span aria-hidden="true">📍</span>地図で空きのある施設を探す</a>
+            <a class="cta" href="${OSAKA_PATH}"><span aria-hidden="true">📍</span>地図で空きのある施設を探す</a>
             <a class="cta-secondary" href="${GUIDE_PATH}">申込み・保活ガイド</a>
+            <a class="cta-secondary" href="${SITE_ROOT_PATH}">トップページ</a>
           </div>
         </section>
 

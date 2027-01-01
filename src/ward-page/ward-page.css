@@ -1717,3 +1717,24 @@ body {
 .guide-table th code {
   overflow-wrap: normal;
 }
+
+/* ---- ポータルページの自治体カード ---- */
+.portal-city {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.guide-section .portal-city h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.portal-city .chips {
+  margin-bottom: 10px;
+}
+
+.portal-city > :last-child {
+  margin-bottom: 0;
+}

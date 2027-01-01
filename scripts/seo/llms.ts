@@ -1,6 +1,6 @@
 import type { Dataset } from '../../src/schema.ts';
-import { AI_GUIDE_PATH, GUIDE_PATH, wardPath } from './shared.ts';
-import { SITE_NAME, SITE_ORIGIN, areaLabel, hasVacancy } from './site.ts';
+import { ABOUT_PATH, AI_GUIDE_PATH, GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
+import { PORTAL_SITE_NAME, SITE_ORIGIN, areaLabel, hasVacancy } from './site.ts';
 
 const MCP_TOOLS: readonly { name: string; summary: string }[] = [
   { name: 'list_wards', summary: '24区の id・区名・空き情報の時点・施設数・空きのある施設数・区ページの URL' },
@@ -27,7 +27,7 @@ const MCP_TOOLS: readonly { name: string; summary: string }[] = [
 /** AI エージェント向けの案内（https://llmstxt.org/）。サイトの内容と Remote MCP サーバーの使い方を示す */
 export function renderLlmsTxt(data: Dataset): string {
   const lines = [
-    `# ${SITE_NAME}`,
+    `# ${PORTAL_SITE_NAME}`,
     '',
     `> 大阪市${areaLabel(data)}の保育施設（保育所・認定こども園・地域型保育事業・企業主導型保育事業所）${data.facilities.length.toLocaleString('ja-JP')}件について、各区が公表するクラス年齢別の空き人数を一覧と地図で確認できるサイトです。空き人数は公表時点の予定人数で、申込みは区の保健福祉センターや施設で確認します。`,
     '',
@@ -40,11 +40,13 @@ export function renderLlmsTxt(data: Dataset): string {
     '',
     '## 主なページ',
     '',
-    `- [空き状況マップ](${SITE_ORIGIN}/): 区・年齢・空きで絞り込み、地図と一覧で比べる`,
-    `- [申込みガイド](${SITE_ORIGIN}${GUIDE_PATH}): 申込みの流れ・スケジュール・利用調整の点数・保育料を公式資料にもとづいてまとめたページ`,
+    `- [トップ（対応自治体一覧）](${SITE_ORIGIN}${SITE_ROOT_PATH}): 対応自治体の概要と大阪市への入口`,
+    `- [このサイトについて](${SITE_ORIGIN}${ABOUT_PATH}): 出典・自動検証の仕組み・免責事項とプライバシー方針`,
     `- [AI エージェント連携ガイド](${SITE_ORIGIN}${AI_GUIDE_PATH}): Meta Muse や各種 AI エージェントからの接続手順とプロンプト例`,
+    `- [大阪市の空き状況マップ](${SITE_ORIGIN}${OSAKA_PATH}): 区・年齢・空きで絞り込み、地図と一覧で比べる`,
+    `- [大阪市の申込みガイド](${SITE_ORIGIN}${GUIDE_PATH}): 申込みの流れ・スケジュール・利用調整の点数・保育料を公式資料にもとづいてまとめたページ`,
     '',
-    '## 区ごとのページ',
+    '## 大阪市の区ごとのページ',
     '',
     ...data.wards.map((ward) => {
       const facilities = data.facilities.filter((f) => f.ward === ward.id);

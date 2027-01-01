@@ -26,8 +26,11 @@ describe('404 ページ', () => {
     expect(body).toContain('404');
     const links = hrefs(body);
     expect(links).toContain('/');
-    expect(links).toContain('/guide/');
-    expect(links.filter((href) => /^\/[a-z-]+\/$/.test(href) && href !== '/guide/')).toEqual(data.wards.map((w) => `/${w.id}/`));
+    expect(links).toContain('/osaka/');
+    expect(links).toContain('/osaka/guide/');
+    expect(links.filter((href) => /^\/osaka\/[a-z-]+\/$/.test(href) && href !== '/osaka/guide/')).toEqual(
+      data.wards.map((w) => `/osaka/${w.id}/`),
+    );
     expect(data.wards).toHaveLength(24);
   });
 });

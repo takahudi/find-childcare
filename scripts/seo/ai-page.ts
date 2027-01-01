@@ -1,7 +1,7 @@
 import type { Dataset } from '../../src/schema.ts';
+import { ABOUT_PATH, AI_GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH } from '../../src/lib/paths.ts';
 import type { OgImageMeta } from './og-image.ts';
-import { AI_GUIDE_PATH } from './shared.ts';
-import { SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
+import { PORTAL_SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
 
 export const AI_GUIDE_LASTMOD = '2026-12-07';
 
@@ -109,15 +109,16 @@ export function aiPageMeta() {
 
 export function renderAiPageHead(ogImage: OgImageMeta): string {
   const { title, description, url } = aiPageMeta();
+  const rootUrl = `${SITE_ORIGIN}${SITE_ROOT_PATH}`;
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: `${SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: rootUrl },
       { '@type': 'ListItem', position: 2, name: BREADCRUMB_NAME, item: url },
     ],
   };
-  const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}/` };
+  const publisher = { '@type': 'Organization', name: PORTAL_SITE_NAME, url: rootUrl };
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -135,7 +136,7 @@ export function renderAiPageHead(ogImage: OgImageMeta): string {
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
-    ...renderSocialMeta({ title, description, url, ogImage }),
+    ...renderSocialMeta({ title, description, url, ogImage, siteName: PORTAL_SITE_NAME }),
     jsonLdScript(breadcrumb),
     jsonLdScript(article),
   ].join('\n    ');
@@ -202,14 +203,14 @@ const list = (items: readonly string[]) =>
   `<ul class="guide-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
 
 export function renderAiPageBody(data: Dataset): string {
-  const [siteLead, siteTail] = SITE_NAME.split(' ');
+  const [siteLead, siteTail] = PORTAL_SITE_NAME.split(' ');
   const toc = SECTIONS.map((s) => `<li><a href="#${s.id}">${escapeHtml(s.title)}</a></li>`);
   return `<div class="ward-page">
       <header class="ward-topbar">
-        <p class="ward-site"><a href="/">${escapeHtml(siteLead)} <span>${escapeHtml(siteTail)}</span></a></p>
+        <p class="ward-site"><a href="${SITE_ROOT_PATH}">${escapeHtml(siteLead)} <span>${escapeHtml(siteTail)}</span></a></p>
         <nav aria-label="パンくずリスト">
           <ol class="breadcrumb">
-            <li><a href="/">大阪市</a></li>
+            <li><a href="${SITE_ROOT_PATH}">トップ</a></li>
             <li><a href="${AI_GUIDE_PATH}" aria-current="page">${BREADCRUMB_NAME}</a></li>
           </ol>
         </nav>
@@ -222,7 +223,8 @@ export function renderAiPageBody(data: Dataset): string {
           <p class="guide-note">認証不要・読み取り専用です。AI が区役所へ申し込んだり、入力した内容がこのサイトに保存されたりすることはありません。</p>
           ${promptCard({ id: 'mcp-endpoint', title: 'MCP サーバーの URL', text: MCP_URL }, 'h2')}
           <div class="hero-cta">
-            <a class="cta" href="/"><span aria-hidden="true">📍</span>地図で見る</a>
+            <a class="cta" href="${OSAKA_PATH}"><span aria-hidden="true">📍</span>地図で見る</a>
+            <a class="cta-secondary" href="${ABOUT_PATH}">このサイトについて</a>
           </div>
           <nav class="guide-toc" aria-labelledby="ai-toc-heading">
             <h2 id="ai-toc-heading">目次</h2>

@@ -270,7 +270,7 @@ describe('list_wards', () => {
     expect(structured.wards).toHaveLength(24);
     expect(structured.wards.reduce((sum, w) => sum + w.facilityCount, 0)).toBe(data.facilities.length);
     const nishi = structured.wards.find((w) => w.id === 'nishi')!;
-    expect(nishi).toMatchObject({ name: '西区', url: 'https://find-childcare.app/nishi/' });
+    expect(nishi).toMatchObject({ name: '西区', url: 'https://find-childcare.app/osaka/nishi/' });
     expect(nishi.facilityCount).toBe(data.facilities.filter((f) => f.ward === 'nishi').length);
     expect(nishi.openFacilityCount).toBe(
       data.facilities.filter((f) => f.ward === 'nishi' && f.vacancies.some((n) => (n ?? 0) > 0)).length,
@@ -292,7 +292,7 @@ describe('search_facilities', () => {
     expect(totals).toEqual([...totals].sort((a, b) => b - a));
     expect(facilities[0].walkingMinutes).toBeNull();
     expect(facilities[0].googleMapsDirectionsUrl).toBeUndefined();
-    expect(mapUrl).toMatch(/^https:\/\/find-childcare\.app\/\?list=[^&]+&age=1$/);
+    expect(mapUrl).toMatch(/^https:\/\/find-childcare\.app\/osaka\/\?list=[^&]+&age=1$/);
     expect(new URL(mapUrl).searchParams.get('list')!.split(',')).toHaveLength(10);
   });
 
@@ -318,7 +318,7 @@ describe('search_facilities', () => {
       `https://www.google.com/maps/dir/?api=1&origin=34.6828,135.4988&destination=${firstFacility.lat},${firstFacility.lng}&travelmode=walking`,
     );
     expect(structured.mapUrl).toBe(
-      `https://find-childcare.app/?list=${structured.facilities.map((f) => encodeURIComponent(f.id)).join(',')}`,
+      `https://find-childcare.app/osaka/?list=${structured.facilities.map((f) => encodeURIComponent(f.id)).join(',')}`,
     );
   });
 
@@ -419,9 +419,9 @@ describe('get_facility', () => {
       sources: ward.sources,
     });
     expect(structured.vacancyHistory).toEqual(facility.vacancyHistory.map((entry) => expect.objectContaining(entry)));
-    expect(structured.pageUrl).toBe(`https://find-childcare.app/facility/${encodeURIComponent(facility.id)}/`);
+    expect(structured.pageUrl).toBe(`https://find-childcare.app/osaka/facility/${encodeURIComponent(facility.id)}/`);
     expect(structured.mapUrl).toBe(
-      `https://find-childcare.app/?ward=${facility.ward}&facility=${encodeURIComponent(facility.id)}`,
+      `https://find-childcare.app/osaka/?ward=${facility.ward}&facility=${encodeURIComponent(facility.id)}`,
     );
     expect(structured.walking).toBeUndefined();
     expect(text).toContain(facility.name);
@@ -495,7 +495,7 @@ describe('calculate_osaka_score', () => {
       baseTotal: 180,
       adjustmentTotal: 0,
       baseDescription: '保護者1 100点＋保護者2 80点',
-      guideUrl: 'https://find-childcare.app/guide/#scoring',
+      guideUrl: 'https://find-childcare.app/osaka/guide/#scoring',
     });
   });
 
@@ -544,7 +544,7 @@ describe('get_application_guide', () => {
   it('指定した章だけを公式資料の URL つきで返す', async () => {
     const { structured, text } = await callTool('get_application_guide', { section: 'scoring' }, GuideSchema);
     expect(structured.sections.map((s) => s.id)).toEqual(['scoring']);
-    expect(structured.sections[0].url).toBe('https://find-childcare.app/guide/#scoring');
+    expect(structured.sections[0].url).toBe('https://find-childcare.app/osaka/guide/#scoring');
     expect(structured.sections[0].officialLinks.map((l) => l.url)).toContain(
       'https://www.city.osaka.lg.jp/kodomo/cmsfiles/contents/0000682/682656/15.tyouseikijyun.pdf',
     );
@@ -554,7 +554,7 @@ describe('get_application_guide', () => {
 
   it('section を省くとすべての章を返す', async () => {
     const { structured } = await callTool('get_application_guide', {}, GuideSchema);
-    expect(structured.guideUrl).toBe('https://find-childcare.app/guide/');
+    expect(structured.guideUrl).toBe('https://find-childcare.app/osaka/guide/');
     expect(structured.sections.map((s) => s.id)).toEqual(['flow', 'schedule', 'types', 'scoring', 'fee', 'faq']);
   });
 });

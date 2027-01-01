@@ -21,9 +21,12 @@ describe('llms.txt', () => {
     expect(text).toContain('maxWalkingMinutes');
   });
 
-  it('トップ・申込みガイド・全区のページへリンクする', () => {
+  it('トップ・このサイトについて・AI 連携・大阪市・申込みガイド・全区のページへリンクする', () => {
     expect(text).toContain('(https://find-childcare.app/)');
-    expect(text).toContain('(https://find-childcare.app/guide/)');
-    for (const ward of data.wards) expect(text).toContain(`[${ward.name}](https://find-childcare.app/${ward.id}/)`);
+    expect(text).toContain('(https://find-childcare.app/about/)');
+    expect(text).toContain('(https://find-childcare.app/ai/)');
+    expect(text).toContain('(https://find-childcare.app/osaka/)');
+    expect(text).toContain('(https://find-childcare.app/osaka/guide/)');
+    for (const ward of data.wards) expect(text).toContain(`[${ward.name}](https://find-childcare.app/osaka/${ward.id}/)`);
   });
 });

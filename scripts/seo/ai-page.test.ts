@@ -55,7 +55,7 @@ describe('AI エージェント連携ガイド', () => {
 
   it('パンくずと記事の構造化データを出す', () => {
     expect(jsonLd('BreadcrumbList').itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: 'https://find-childcare.app/' },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://find-childcare.app/' },
       { '@type': 'ListItem', position: 2, name: 'AI エージェント連携ガイド', item: 'https://find-childcare.app/ai/' },
     ]);
     const article = jsonLd('Article');
@@ -98,6 +98,8 @@ describe('AI エージェント連携ガイド', () => {
       expect(body).toContain(`<pre class="prompt-text" id="${target}"`);
       expect(tag).toContain(' hidden');
     }
+    expect(body).toContain('<a class="cta" href="/osaka/">');
+    expect(body).toContain('href="/about/"');
     expect(body).toContain('data-copy-status');
   });
 });

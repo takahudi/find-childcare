@@ -1,21 +1,11 @@
 import type { Dataset, Facility, VacancyHistoryEntry, Ward } from '../../src/schema.ts';
 import { FACILITY_TYPE_LABELS, facilityTypeBadges, LICENSING_LABELS } from '../../src/lib/facility-labels.ts';
 import { distanceMeters, formatDistance, walkMinutes } from '../../src/lib/geo.ts';
+import { OSAKA_PATH, SITE_ROOT_PATH, facilityPath, mapLink, wardPath } from '../../src/lib/paths.ts';
 import { AGES, vacancyCount } from '../../src/lib/vacancy.ts';
 import { vacancyExpiryMessage } from '../../src/lib/vacancy-expiry.ts';
 import { formatMonthFull, formatVacancyChangeBadge, vacancyChange } from '../../src/lib/vacancy-history.ts';
-import {
-  LEGEND,
-  admissionLabel,
-  mapLink,
-  facilityPath,
-  formatHours,
-  hiddenText,
-  renderBadges,
-  renderSourcesFooter,
-  vacancyCells,
-  wardPath,
-} from './shared.ts';
+import { LEGEND, admissionLabel, formatHours, hiddenText, renderBadges, renderSourcesFooter, vacancyCells } from './shared.ts';
 import type { OgImageMeta } from './og-image.ts';
 import {
   FACILITY_INDEX_POLICY,
@@ -91,9 +81,10 @@ export function renderFacilityPageHead(
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '大阪市', item: `${SITE_ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: ward.name, item: wardUrl },
-      { '@type': 'ListItem', position: 3, name: facility.name, item: url },
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: `${SITE_ORIGIN}${SITE_ROOT_PATH}` },
+      { '@type': 'ListItem', position: 2, name: '大阪市', item: `${SITE_ORIGIN}${OSAKA_PATH}` },
+      { '@type': 'ListItem', position: 3, name: ward.name, item: wardUrl },
+      { '@type': 'ListItem', position: 4, name: facility.name, item: url },
     ],
   };
   const childCare = {
@@ -272,10 +263,11 @@ export function renderFacilityPageBody(
 
   return `<div class="ward-page">
       <header class="ward-topbar">
-        <p class="ward-site"><a href="/">大阪市の保育園 <span>空き状況マップ</span></a></p>
+        <p class="ward-site"><a href="${OSAKA_PATH}">大阪市の保育園 <span>空き状況マップ</span></a></p>
         <nav aria-label="パンくずリスト">
           <ol class="breadcrumb">
-            <li><a href="/">大阪市</a></li>
+            <li><a href="${SITE_ROOT_PATH}">トップ</a></li>
+            <li><a href="${OSAKA_PATH}">大阪市</a></li>
             <li><a href="${escapeHtml(wardPath(ward))}">${wardName}</a></li>
             <li><a href="${escapeHtml(facilityPath(facility))}" aria-current="page">${name}</a></li>
           </ol>
@@ -352,5 +344,3 @@ export function renderFacilityPageBody(
       </main>
     </div>`;
 }
-
-export { facilityPath };
