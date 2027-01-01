@@ -17,7 +17,17 @@ import {
   wardPath,
 } from './shared.ts';
 import type { OgImageMeta } from './og-image.ts';
-import { SITE_NAME, SITE_ORIGIN, escapeHtml, hasVacancy, jsonLdScript, renderSocialMeta } from './site.ts';
+import {
+  FACILITY_INDEX_POLICY,
+  SITE_NAME,
+  SITE_ORIGIN,
+  escapeHtml,
+  hasVacancy,
+  isFacilityIndexable,
+  jsonLdScript,
+  renderSocialMeta,
+  type FacilityIndexPolicy,
+} from './site.ts';
 
 const NEARBY_LIMIT = 6;
 const jaCollator = new Intl.Collator('ja');
@@ -69,7 +79,12 @@ export function facilityPageMeta(facility: Facility, ward: Ward) {
   return { total, title, description, url: SITE_ORIGIN + facilityPath(facility) };
 }
 
-export function renderFacilityPageHead(facility: Facility, ward: Ward, ogImage: OgImageMeta): string {
+export function renderFacilityPageHead(
+  facility: Facility,
+  ward: Ward,
+  ogImage: OgImageMeta,
+  policy: FacilityIndexPolicy = FACILITY_INDEX_POLICY,
+): string {
   const { title, description, url } = facilityPageMeta(facility, ward);
   const wardUrl = SITE_ORIGIN + wardPath(ward);
   const breadcrumb = {
@@ -101,6 +116,7 @@ export function renderFacilityPageHead(facility: Facility, ward: Ward, ogImage: 
   return [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
+    ...(!isFacilityIndexable(facility, policy) ? ['<meta name="robots" content="noindex, follow" />'] : []),
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     ...renderSocialMeta({ title, description, url, ogImage }),
     jsonLdScript(breadcrumb),

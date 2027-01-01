@@ -7,7 +7,15 @@ import { DatasetSchema, type Dataset, type Facility, type Ward } from '../../src
 import { AI_GUIDE_LASTMOD } from './ai-page.ts';
 import { GUIDE_LASTMOD } from './guide-content.ts';
 import { ogImageMeta } from './og-image.ts';
-import { commonVacancyFor, commonVacancyLabel, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
+import {
+  commonVacancyFor,
+  commonVacancyLabel,
+  escapeHtml,
+  hasVacancy,
+  isFacilityIndexable,
+  jsonLdScript,
+  renderSocialMeta,
+} from './site.ts';
 import { renderSitemap, sitemapEntries } from './sitemap.ts';
 import { renderTopPageHead, renderTopPageRoot, topPageMeta } from './top-page.ts';
 
@@ -131,18 +139,45 @@ describe('トップページ', () => {
   });
 });
 
+describe('isFacilityIndexable', () => {
+  it('noindex / open-only / all の各方針で対象施設を判定する', () => {
+    const base = data.facilities[0];
+    const open: Facility = { ...base, vacancies: [1, 0, 0, 0, 0, 0], sharedVacancy: null };
+    const full: Facility = { ...base, vacancies: [0, 0, 0, 0, 0, null], sharedVacancy: null };
+    expect(isFacilityIndexable(open)).toBe(false);
+    expect(isFacilityIndexable(open, 'noindex')).toBe(false);
+    expect(isFacilityIndexable(full, 'noindex')).toBe(false);
+    expect(isFacilityIndexable(open, 'open-only')).toBe(true);
+    expect(isFacilityIndexable(full, 'open-only')).toBe(false);
+    expect(isFacilityIndexable(open, 'all')).toBe(true);
+    expect(isFacilityIndexable(full, 'all')).toBe(true);
+  });
+});
+
 describe('sitemap.xml', () => {
-  it('トップページ・申込みガイド・AI エージェント連携ガイド・全区ページ・全施設ページを取得日つきで載せる', () => {
+  it('既定（noindex）ではコアページと全区だけを載せ、open-only・all で施設ページを含める', () => {
     const latest = data.wards
       .map((w) => w.snapshot)
       .sort()
       .at(-1);
     const snapshotByWard = new Map(data.wards.map((w) => [w.id, w.snapshot]));
-    expect(sitemapEntries(data)).toEqual([
+    const core = [
       { path: '/', lastmod: latest },
       { path: '/guide/', lastmod: GUIDE_LASTMOD },
       { path: '/ai/', lastmod: AI_GUIDE_LASTMOD },
       ...data.wards.map((w) => ({ path: `/${w.id}/`, lastmod: w.snapshot })),
+    ];
+    expect(sitemapEntries(data)).toEqual(core);
+    expect(sitemapEntries(data, 'noindex')).toEqual(core);
+    expect(sitemapEntries(data, 'open-only')).toEqual([
+      ...core,
+      ...data.facilities.filter(hasVacancy).map((f) => ({
+        path: `/facility/${encodeURIComponent(f.id)}/`,
+        lastmod: snapshotByWard.get(f.ward),
+      })),
+    ]);
+    expect(sitemapEntries(data, 'all')).toEqual([
+      ...core,
       ...data.facilities.map((f) => ({
         path: `/facility/${encodeURIComponent(f.id)}/`,
         lastmod: snapshotByWard.get(f.ward),

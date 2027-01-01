@@ -38,6 +38,27 @@ describe('施設ページ', () => {
     );
   });
 
+  it('既定の公開方針では canonical と OGP を保ったまま noindex, follow を出力し、open-only・all に応じて切り替える', () => {
+    const open = facility({ vacancies: [1, 0, 0, 0, 0, 0] });
+    const full = facility({ vacancies: [0, 0, 0, 0, 0, 0] });
+
+    const defaultHead = renderFacilityPageHead(open, kita, ogImage);
+    expect(defaultHead).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(defaultHead).toContain('<link rel="canonical"');
+    expect(defaultHead).toContain('<meta property="og:url"');
+
+    expect(renderFacilityPageHead(open, kita, ogImage, 'noindex')).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(renderFacilityPageHead(full, kita, ogImage, 'noindex')).toContain('<meta name="robots" content="noindex, follow" />');
+
+    expect(renderFacilityPageHead(open, kita, ogImage, 'open-only')).not.toContain('noindex');
+    expect(renderFacilityPageHead(full, kita, ogImage, 'open-only')).toContain(
+      '<meta name="robots" content="noindex, follow" />',
+    );
+
+    expect(renderFacilityPageHead(open, kita, ogImage, 'all')).not.toContain('noindex');
+    expect(renderFacilityPageHead(full, kita, ogImage, 'all')).not.toContain('noindex');
+  });
+
   it('SNS のカードに受け取った OGP 画像を大きく出す', () => {
     const head = renderFacilityPageHead(base, kita, ogImage);
     expect(head).toContain(`<meta property="og:url" content="https://osaka.hoiku-map.com/facility/${base.id}/" />`);
