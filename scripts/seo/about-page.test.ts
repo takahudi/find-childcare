@@ -60,6 +60,10 @@ describe('このサイトについてページ', () => {
     expect(body).toContain('?list=...');
     expect(body).toContain('AIエージェント連携（MCP）利用時');
     expect(body).toContain('OSRMまたはGoogle Maps Routes API');
+    expect(body).toContain(
+      '出発地（<code>origin</code>）に住所文字列を指定した場合は、その住所文字列を国土地理院の住所検索APIへ送信します。',
+    );
+    expect(body).toContain('Cookie を使用しない Cloudflare Web Analytics');
     expect(body).toContain('国土地理院');
     expect(body).toContain('href="/"');
     expect(body).toContain('href="/osaka/"');

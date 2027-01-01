@@ -50,7 +50,7 @@ import {
 } from './guide-content.ts';
 import type { OgImageMeta } from './og-image.ts';
 import { ABOUT_PATH, GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
-import { SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
+import { PORTAL_SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
 
 const BREADCRUMB_NAME = '申込み・保活ガイド';
 
@@ -74,7 +74,7 @@ export function renderGuidePageHead(ogImage: OgImageMeta): string {
       { '@type': 'ListItem', position: 3, name: BREADCRUMB_NAME, item: url },
     ],
   };
-  const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_ORIGIN}${SITE_ROOT_PATH}` };
+  const publisher = { '@type': 'Organization', name: PORTAL_SITE_NAME, url: `${SITE_ORIGIN}${SITE_ROOT_PATH}` };
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',

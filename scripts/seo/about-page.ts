@@ -102,7 +102,8 @@ export function renderAboutPageBody(): string {
           <ul class="guide-list">
             <li><strong>通常利用（ブラウザ上）</strong>：アカウント登録は不要で、氏名・メールアドレスなどの個人情報は収集していません。設定した自宅の位置・候補リスト・テーマ設定はブラウザの <code>localStorage</code> にのみ保存されます。住所検索を実行したときのみ、入力した住所文字列を国土地理院の住所検索APIへ送信します。</li>
             <li><strong>共有URLの利用時</strong>：候補リストの共有URL（<code>?list=...</code> など）を作成して開く場合、選択した施設IDや年齢などの絞り込み条件がURLクエリとしてアクセス先に含まれます。</li>
-            <li><strong>AIエージェント連携（MCP）利用時</strong>：徒歩時間検索では出発地の座標を外部の徒歩ルート計算サービス（OSRMまたはGoogle Maps Routes API）へ送信し、丸めた座標をキャッシュキーとして一時キャッシュします。</li>
+            <li><strong>AIエージェント連携（MCP）利用時</strong>：徒歩時間検索では出発地の座標を外部の徒歩ルート計算サービス（OSRMまたはGoogle Maps Routes API）へ送信し、丸めた座標をキャッシュキーとして一時キャッシュします。出発地（<code>origin</code>）に住所文字列を指定した場合は、その住所文字列を国土地理院の住所検索APIへ送信します。</li>
+            <li><strong>アクセス計測</strong>：利用状況の把握のため、Cookie を使用しない Cloudflare Web Analytics によるアクセス計測を利用する場合があります。</li>
           </ul>
         </section>
 

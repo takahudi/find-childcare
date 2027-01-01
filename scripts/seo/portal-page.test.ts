@@ -60,21 +60,35 @@ describe('ポータルページ', () => {
     expect(head + body).not.toContain('<!-- seo:');
   });
 
-  it('入所日の期限切れ警告を隠した状態で出力し、区ごとに入所日が異なれば最も早い区を対象にする', () => {
-    const earliest = data.wards
-      .map((w) => w.admissionDate)
-      .sort()
-      .at(0);
-    expect(body).toContain(
-      `<p class="expiry" role="note" data-admission-date="${earliest}" hidden>空き情報（企業主導型を除く）は${data.wards[0].vacancyFor}のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。</p>`,
-    );
+  it('入所日の期限切れ警告を隠した状態で出力し、区ごとに入所日が異なれば入所日ごとに分けて出力する', () => {
+    const notes = (html: string) =>
+      [...html.matchAll(/<p class="expiry" role="note" data-admission-date="([^"]+)" hidden>(.*?)<\/p>/g)].map((m) => [
+        m[1],
+        m[2],
+      ]);
+    const uniform = {
+      ...data,
+      wards: data.wards.map((w) => ({ ...w, admissionDate: '2027-01-01', vacancyFor: '1月1日入所用' })),
+    };
+    expect(notes(renderPortalPageBody(uniform))).toEqual([
+      [
+        '2027-01-01',
+        '空き情報（企業主導型を除く）は1月1日入所用のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。',
+      ],
+    ]);
 
     const mixed = {
-      ...data,
-      wards: data.wards.map((w) => (w.id === 'kita' ? { ...w, admissionDate: '2026-12-01', vacancyFor: '12月1日入所用' } : w)),
+      ...uniform,
+      wards: uniform.wards.map((w) => (w.id === 'kita' ? { ...w, admissionDate: '2026-12-01', vacancyFor: '12月1日入所用' } : w)),
     };
-    expect(renderPortalPageBody(mixed)).toContain(
-      '<p class="expiry" role="note" data-admission-date="2026-12-01" hidden>北区の空き情報（企業主導型を除く）は12月1日入所用のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。</p>',
-    );
+    const [kitaNote, restNote, ...others] = notes(renderPortalPageBody(mixed));
+    expect(others).toEqual([]);
+    expect(kitaNote).toEqual([
+      '2026-12-01',
+      '北区の空き情報（企業主導型を除く）は12月1日入所用のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。',
+    ]);
+    expect(restNote[0]).toBe('2027-01-01');
+    expect(restNote[1]).not.toContain('北区');
+    expect(restNote[1]).toContain('の空き情報（企業主導型を除く）は1月1日入所用のもので、入所日を過ぎています。');
   });
 });

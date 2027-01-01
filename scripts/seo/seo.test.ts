@@ -91,7 +91,7 @@ describe('トップページ', () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
 
-  it('head に canonical と WebSite の構造化データを入れる', () => {
+  it('head に canonical とサイト全体の WebSite に属する WebPage の構造化データを入れる', () => {
     const head = renderTopPageHead(data);
     expect(head).toContain('<link rel="canonical" href="https://find-childcare.app/osaka/" />');
     expect(head).toContain('<meta property="og:url" content="https://find-childcare.app/osaka/" />');
@@ -102,7 +102,15 @@ describe('トップページ', () => {
       `<meta property="og:image:alt" content="大阪市の保育園 空き状況マップ（全24区・${data.facilities.length.toLocaleString('ja-JP')}施設・空きあり`,
     );
     expect(head).toContain('<meta name="twitter:card" content="summary_large_image" />');
-    expect(head).toContain('"@type":"WebSite"');
+    const jsonLd = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    expect(jsonLd).toEqual([
+      expect.objectContaining({
+        '@type': 'WebPage',
+        name: topPageMeta(data).title,
+        url: 'https://find-childcare.app/osaka/',
+        isPartOf: { '@type': 'WebSite', name: '保育園 空き状況マップ', url: 'https://find-childcare.app/' },
+      }),
+    ]);
     expect(head.match(/<title>/g)).toHaveLength(1);
   });
 

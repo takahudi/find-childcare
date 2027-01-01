@@ -1,8 +1,9 @@
 import { wardVacancies } from '../../src/lib/dataset-summary.ts';
-import { GUIDE_PATH, OSAKA_PATH, wardPath } from '../../src/lib/paths.ts';
+import { GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
 import type { Dataset } from '../../src/schema.ts';
 import { ogImageMeta, type OgImageMeta } from './og-image.ts';
 import {
+  PORTAL_SITE_NAME,
   SITE_NAME,
   SITE_ORIGIN,
   areaLabel,
@@ -34,7 +35,15 @@ export function renderTopPageHead(data: Dataset, ogImage: OgImageMeta = ogImageM
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...renderSocialMeta({ title, description, url, ogImage }),
-    jsonLdScript({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url, inLanguage: 'ja' }),
+    jsonLdScript({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url,
+      inLanguage: 'ja',
+      isPartOf: { '@type': 'WebSite', name: PORTAL_SITE_NAME, url: `${SITE_ORIGIN}${SITE_ROOT_PATH}` },
+    }),
   ].join('\n    ');
 }
 

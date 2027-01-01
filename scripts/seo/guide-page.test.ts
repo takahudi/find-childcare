@@ -52,6 +52,9 @@ describe('申込みガイド', () => {
     const article = jsonLd('Article');
     expect(article.headline).toBe(guidePageMeta().title);
     expect(article.dateModified).toBe(GUIDE_LASTMOD);
+    const publisher = { '@type': 'Organization', name: '保育園 空き状況マップ', url: 'https://find-childcare.app/' };
+    expect(article.author).toEqual(publisher);
+    expect(article.publisher).toEqual(publisher);
     expect(article.citation.map((c: { url: string }) => c.url)).toEqual(Object.values(OFFICIAL_LINKS).map((l) => l.url));
   });
 
