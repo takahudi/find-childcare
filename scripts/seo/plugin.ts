@@ -97,6 +97,146 @@ function decodePathname(raw: string): string {
   }
 }
 
+type DevSeoRoute =
+  | { type: 'redirect'; location: string }
+  | { type: 'portal' }
+  | { type: 'article'; page: (typeof ARTICLE_PAGES)[number] }
+  | { type: 'ward'; ward: Ward }
+  | { type: 'facility'; facility: Facility; ward: Ward };
+
+function isDirAlias(pathname: string, canonicalDir: string): boolean {
+  return pathname === canonicalDir.slice(0, -1) || pathname === `${canonicalDir}index.html`;
+}
+
+function resolveDevSeoRoute(pathname: string, search: string, data: Dataset): DevSeoRoute | null {
+  if (pathname === `${SITE_ROOT_PATH}index.html`) return { type: 'redirect', location: `${SITE_ROOT_PATH}${search}` };
+  if (pathname === SITE_ROOT_PATH) return { type: 'portal' };
+  if (isDirAlias(pathname, OSAKA_PATH)) return { type: 'redirect', location: `${OSAKA_PATH}${search}` };
+  if (pathname === '/404.html') return { type: 'redirect', location: `/404${search}` };
+
+  for (const page of ARTICLE_PAGES) {
+    if (pathname === page.path) return { type: 'article', page };
+    if (isDirAlias(pathname, page.path)) return { type: 'redirect', location: `${page.path}${search}` };
+  }
+
+  for (const ward of data.wards) {
+    const path = wardPath(ward);
+    if (pathname === path) return { type: 'ward', ward };
+    if (isDirAlias(pathname, path)) return { type: 'redirect', location: `${path}${search}` };
+  }
+
+  const decoded = decodePathname(pathname);
+  if (decoded.startsWith(FACILITY_PREFIX)) {
+    const rest = decoded.slice(FACILITY_PREFIX.length);
+    const isIndexAlias = rest.endsWith('/index.html');
+    const hasSlash = rest.endsWith('/');
+    const id = isIndexAlias ? rest.slice(0, -'/index.html'.length) : hasSlash ? rest.slice(0, -1) : rest;
+    const facility = id && !id.includes('/') ? data.facilities.find((f) => f.id === id) : undefined;
+    const ward = facility ? data.wards.find((w) => w.id === facility.ward) : undefined;
+    if (facility && ward) {
+      if (!hasSlash || isIndexAlias) return { type: 'redirect', location: `${facilityPath(facility)}${search}` };
+      return { type: 'facility', facility, ward };
+    }
+  }
+
+  return null;
+}
+
+export interface DevSeoRequest {
+  url?: string;
+}
+
+export interface DevSeoResponse {
+  statusCode: number;
+  setHeader(name: string, value: string): unknown;
+  end(chunk?: string | Uint8Array): unknown;
+}
+
+export interface DevSeoServer {
+  root: string;
+  publicDir: string;
+  transformIndexHtml: (url: string, html: string) => Promise<string>;
+}
+
+export function createDevSeoMiddleware(server: DevSeoServer, loadData: () => Dataset) {
+  let devOgImage: { fileName: string; png: Uint8Array } | undefined;
+  const isFile = (path: string) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
+  /**
+   * 本番の Workers Assets が 404.html を返す URL を、開発サーバーでも見分ける。
+   * Vite 内部・Worker が受け持つ URL と、root・public のファイル（Assets の html_handling と同じく `.html`・`index.html` を補う）は通す。
+   */
+  const servedByDevServer = (pathname: string) =>
+    /^\/(@|__|cdn-cgi\/|node_modules\/|map\/tiles\/|mcp$)/.test(pathname) ||
+    [server.root, server.publicDir].some((dir) =>
+      (pathname.endsWith('/') ? [`${pathname}index.html`] : [pathname, `${pathname}.html`, `${pathname}/index.html`]).some(
+        (candidate) => isFile(join(dir, candidate)),
+      ),
+    );
+
+  return (req: DevSeoRequest, res: DevSeoResponse, next: (error?: unknown) => void) => {
+    const rawUrl = req.url ?? '';
+    const queryIndex = rawUrl.indexOf('?');
+    const pathname = queryIndex === -1 ? rawUrl : rawUrl.slice(0, queryIndex);
+    const search = queryIndex === -1 ? '' : rawUrl.slice(queryIndex);
+    if (pathname === '/sitemap.xml') {
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.end(renderSitemap(sitemapEntries(loadData())));
+      return;
+    }
+    const data = loadData();
+    if (pathname === '/llms.txt') {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.end(renderLlmsTxt(data));
+      return;
+    }
+    if (pathname.startsWith('/assets/og-')) {
+      const ogImage = ogImageMeta(data);
+      if (pathname === ogImage.path) {
+        if (devOgImage?.fileName !== ogImage.fileName) {
+          devOgImage = { fileName: ogImage.fileName, png: renderOgPng(ogImage.svg) };
+        }
+        res.setHeader('Content-Type', 'image/png');
+        res.end(devOgImage.png);
+        return;
+      }
+    }
+    const route = resolveDevSeoRoute(pathname, search, data);
+    if (route) {
+      if (route.type === 'redirect') {
+        res.statusCode = 307;
+        res.setHeader('Location', route.location);
+        res.end();
+        return;
+      }
+      const ogImage = ogImageMeta(data);
+      server
+        .transformIndexHtml(pathname, readFileSync(resolve(server.root, WARD_TEMPLATE), 'utf8'))
+        .then((template) => {
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          if (route.type === 'portal') res.end(fillPortalPage(template, data, ogImage));
+          else if (route.type === 'article') res.end(fillArticlePage(template, route.page, data, ogImage));
+          else if (route.type === 'ward') res.end(fillWardPage(template, data, route.ward, ogImage));
+          else res.end(fillFacilityPage(template, data, route.facility, route.ward, ogImage));
+        })
+        .catch(next);
+      return;
+    }
+    const decoded = decodePathname(pathname);
+    if (!servedByDevServer(decoded)) {
+      res.statusCode = 404;
+      server
+        .transformIndexHtml(pathname, readFileSync(resolve(server.root, WARD_TEMPLATE), 'utf8'))
+        .then((template) => {
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(fillNotFoundPage(template, data));
+        })
+        .catch(next);
+      return;
+    }
+    next();
+  };
+}
+
 /**
  * 検索エンジン向けの静的な内容を施設データから生成する。
  * ポータル（/）、このサイトについて（/about/）、AI 連携ガイド（/ai/）、大阪市アプリ（/osaka/）、
@@ -107,8 +247,6 @@ export function seoPages(): Plugin {
   let root = '';
   let dataPath = '';
   const loadData = (): Dataset => v.parse(DatasetSchema, JSON.parse(readFileSync(dataPath, 'utf8')));
-  /** 開発サーバーで最後に描画した OGP 画像。データが変わってファイル名が変わるまで再利用する */
-  let devOgImage: { fileName: string; png: Uint8Array } | undefined;
 
   return {
     name: 'find-childcare:seo-pages',
@@ -132,136 +270,16 @@ export function seoPages(): Plugin {
       dataPath = resolve(root, DATA_FILE);
     },
     configureServer(server) {
-      const isFile = (path: string) => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
-      /**
-       * 本番の Workers Assets が 404.html を返す URL を、開発サーバーでも見分ける。
-       * Vite 内部・Worker が受け持つ URL と、root・public のファイル（Assets の html_handling と同じく `.html`・`index.html` を補う）は通す。
-       */
-      const servedByDevServer = (pathname: string) =>
-        /^\/(@|__|cdn-cgi\/|node_modules\/|map\/tiles\/|mcp$)/.test(pathname) ||
-        [root, server.config.publicDir].some((dir) =>
-          (pathname.endsWith('/') ? [`${pathname}index.html`] : [pathname, `${pathname}.html`, `${pathname}/index.html`]).some(
-            (candidate) => isFile(join(dir, candidate)),
-          ),
-        );
-      server.middlewares.use((req, res, next) => {
-        const rawUrl = req.url ?? '';
-        const queryIndex = rawUrl.indexOf('?');
-        const pathname = queryIndex === -1 ? rawUrl : rawUrl.slice(0, queryIndex);
-        const search = queryIndex === -1 ? '' : rawUrl.slice(queryIndex);
-        if (pathname === '/sitemap.xml') {
-          res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-          res.end(renderSitemap(sitemapEntries(loadData())));
-          return;
-        }
-        const data = loadData();
-        if (pathname === '/llms.txt') {
-          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-          res.end(renderLlmsTxt(data));
-          return;
-        }
-        if (pathname.startsWith('/assets/og-')) {
-          const ogImage = ogImageMeta(data);
-          if (pathname === ogImage.path) {
-            if (devOgImage?.fileName !== ogImage.fileName) {
-              devOgImage = { fileName: ogImage.fileName, png: renderOgPng(ogImage.svg) };
-            }
-            res.setHeader('Content-Type', 'image/png');
-            res.end(devOgImage.png);
-            return;
-          }
-        }
-        if (pathname === SITE_ROOT_PATH) {
-          const ogImage = ogImageMeta(data);
-          server
-            .transformIndexHtml(pathname, readFileSync(resolve(root, WARD_TEMPLATE), 'utf8'))
-            .then((template) => {
-              res.setHeader('Content-Type', 'text/html; charset=utf-8');
-              res.end(fillPortalPage(template, data, ogImage));
-            })
-            .catch(next);
-          return;
-        }
-        if (pathname === OSAKA_PATH.slice(0, -1)) {
-          res.statusCode = 307;
-          res.setHeader('Location', `${OSAKA_PATH}${search}`);
-          res.end();
-          return;
-        }
-        const article = ARTICLE_PAGES.find((page) => pathname === page.path || pathname === page.path.slice(0, -1));
-        if (article) {
-          if (pathname !== article.path) {
-            res.statusCode = 307;
-            res.setHeader('Location', article.path);
-            res.end();
-            return;
-          }
-          const ogImage = ogImageMeta(data);
-          server
-            .transformIndexHtml(pathname, readFileSync(resolve(root, WARD_TEMPLATE), 'utf8'))
-            .then((template) => {
-              res.setHeader('Content-Type', 'text/html; charset=utf-8');
-              res.end(fillArticlePage(template, article, data, ogImage));
-            })
-            .catch(next);
-          return;
-        }
-        const ward = data.wards.find((w) => pathname === wardPath(w) || pathname === wardPath(w).slice(0, -1));
-        if (ward) {
-          if (!pathname.endsWith('/')) {
-            res.statusCode = 307;
-            res.setHeader('Location', wardPath(ward));
-            res.end();
-            return;
-          }
-          const ogImage = ogImageMeta(data);
-          server
-            .transformIndexHtml(pathname, readFileSync(resolve(root, WARD_TEMPLATE), 'utf8'))
-            .then((template) => {
-              res.setHeader('Content-Type', 'text/html; charset=utf-8');
-              res.end(fillWardPage(template, data, ward, ogImage));
-            })
-            .catch(next);
-          return;
-        }
-        const decoded = decodePathname(pathname);
-        if (decoded.startsWith(FACILITY_PREFIX)) {
-          const rest = decoded.slice(FACILITY_PREFIX.length);
-          const hasSlash = rest.endsWith('/');
-          const id = hasSlash ? rest.slice(0, -1) : rest;
-          const facility = id && !id.includes('/') ? data.facilities.find((f) => f.id === id) : undefined;
-          const facilityWard = facility ? data.wards.find((w) => w.id === facility.ward) : undefined;
-          if (facility && facilityWard) {
-            if (!hasSlash) {
-              res.statusCode = 307;
-              res.setHeader('Location', facilityPath(facility));
-              res.end();
-              return;
-            }
-            const ogImage = ogImageMeta(data);
-            server
-              .transformIndexHtml(pathname, readFileSync(resolve(root, WARD_TEMPLATE), 'utf8'))
-              .then((template) => {
-                res.setHeader('Content-Type', 'text/html; charset=utf-8');
-                res.end(fillFacilityPage(template, data, facility, facilityWard, ogImage));
-              })
-              .catch(next);
-            return;
-          }
-        }
-        if (!servedByDevServer(decoded)) {
-          res.statusCode = 404;
-          server
-            .transformIndexHtml(pathname, readFileSync(resolve(root, WARD_TEMPLATE), 'utf8'))
-            .then((template) => {
-              res.setHeader('Content-Type', 'text/html; charset=utf-8');
-              res.end(fillNotFoundPage(template, data));
-            })
-            .catch(next);
-          return;
-        }
-        return next();
-      });
+      server.middlewares.use(
+        createDevSeoMiddleware(
+          {
+            root,
+            publicDir: server.config.publicDir,
+            transformIndexHtml: (url, html) => server.transformIndexHtml(url, html),
+          },
+          loadData,
+        ),
+      );
     },
     buildStart() {
       this.addWatchFile(dataPath);
