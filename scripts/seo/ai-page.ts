@@ -3,7 +3,7 @@ import { ABOUT_PATH, AI_GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH } from '../../src
 import type { OgImageMeta } from './og-image.ts';
 import { PORTAL_SITE_NAME, SITE_ORIGIN, escapeHtml, jsonLdScript, renderSocialMeta } from './site.ts';
 
-export const AI_GUIDE_LASTMOD = '2026-12-07';
+export const AI_GUIDE_LASTMOD = '2027-01-01';
 
 const BREADCRUMB_NAME = 'AI エージェント連携ガイド';
 const MCP_URL = `${SITE_ORIGIN}/mcp`;

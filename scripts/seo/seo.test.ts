@@ -8,6 +8,7 @@ import { ABOUT_LASTMOD } from './about-page.ts';
 import { AI_GUIDE_LASTMOD } from './ai-page.ts';
 import { GUIDE_LASTMOD } from './guide-content.ts';
 import { ogImageMeta } from './og-image.ts';
+import { PORTAL_LASTMOD } from './portal-page.ts';
 import {
   commonVacancyFor,
   commonVacancyLabel,
@@ -160,10 +161,11 @@ describe('sitemap.xml', () => {
     const latest = data.wards
       .map((w) => w.snapshot)
       .sort()
-      .at(-1);
+      .at(-1)!;
+    const portalLastmod = PORTAL_LASTMOD > latest ? PORTAL_LASTMOD : latest;
     const snapshotByWard = new Map(data.wards.map((w) => [w.id, w.snapshot]));
     const core = [
-      { path: '/', lastmod: latest },
+      { path: '/', lastmod: portalLastmod },
       { path: '/about/', lastmod: ABOUT_LASTMOD },
       { path: '/ai/', lastmod: AI_GUIDE_LASTMOD },
       { path: '/osaka/', lastmod: latest },
@@ -187,6 +189,12 @@ describe('sitemap.xml', () => {
         lastmod: snapshotByWard.get(f.ward),
       })),
     ]);
+    const newerSnapshot = '2027-02-01';
+    const newer = withWards(
+      data.wards.map((w) => ({ ...w, snapshot: newerSnapshot })),
+      data.facilities,
+    );
+    expect(sitemapEntries(newer)[0]).toEqual({ path: '/', lastmod: newerSnapshot });
     expect(renderSitemap([{ path: '/', lastmod: '2026-11-22' }])).toBe(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>

@@ -1,5 +1,6 @@
 import type { Dataset } from '../../src/schema.ts';
 import { ABOUT_PATH, AI_GUIDE_PATH, GUIDE_PATH, OSAKA_PATH, SITE_ROOT_PATH, wardPath } from '../../src/lib/paths.ts';
+import { vacancyExpiryMessage } from '../../src/lib/vacancy-expiry.ts';
 import { ogImageMeta, type OgImageMeta } from './og-image.ts';
 import {
   PORTAL_SITE_NAME,
@@ -12,6 +13,8 @@ import {
   jsonLdScript,
   renderSocialMeta,
 } from './site.ts';
+
+export const PORTAL_LASTMOD = '2027-01-01';
 
 export function portalPageMeta(data: Dataset) {
   const count = formatCount(data.facilities.length);
@@ -44,6 +47,12 @@ export function renderPortalPageBody(data: Dataset): string {
   const totalCount = formatCount(data.facilities.length);
   const openCount = formatCount(data.facilities.filter(hasVacancy).length);
   const vacancyLabel = commonVacancyLabel(data.wards);
+  const earliestAdmissionDate = data.wards.reduce(
+    (earliest, ward) => (ward.admissionDate < earliest ? ward.admissionDate : earliest),
+    data.wards[0]?.admissionDate ?? '',
+  );
+  const earliestWards = earliestAdmissionDate ? data.wards.filter((ward) => ward.admissionDate === earliestAdmissionDate) : [];
+  const expiry = vacancyExpiryMessage(earliestWards, data.wards.length);
   return `<div class="ward-page">
       <header class="ward-topbar">
         <p class="ward-site"><a href="${SITE_ROOT_PATH}">${escapeHtml(PORTAL_LEAD)} <span>${escapeHtml(PORTAL_TAIL)}</span></a></p>
@@ -63,12 +72,14 @@ export function renderPortalPageBody(data: Dataset): string {
           <article class="portal-city" aria-labelledby="osaka-city-heading">
             <h3 id="osaka-city-heading"><a class="facility-title-link" href="${OSAKA_PATH}">大阪市</a></h3>
             <ul class="chips" aria-label="大阪市の概要">
-              ${vacancyLabel ? `<li class="chip chip-strong">${escapeHtml(vacancyLabel)}</li>` : ''}
+              ${vacancyLabel ? `<li class="chip chip-strong">認可保育施設<span>${escapeHtml(vacancyLabel)}</span></li>` : ''}
               <li class="chip">${escapeHtml(areaLabel(data))}</li>
               <li class="chip">${totalCount}施設</li>
               <li class="chip chip-open">空きあり ${openCount}施設</li>
             </ul>
+            ${expiry ? `<p class="expiry" role="note" data-admission-date="${earliestAdmissionDate}" hidden>${escapeHtml(expiry)}</p>` : ''}
             <p>大阪市${escapeHtml(areaLabel(data))}の保育施設${totalCount}施設について、0〜5歳クラス別の空き人数・自宅や駅からの直線距離・前月からの推移を地図と一覧で確認できます。</p>
+            <p class="hero-note">企業主導型保育事業所（地域枠）は区ごとに公表時点が異なる場合があります。</p>
             <div class="hero-cta">
               <a class="cta" href="${OSAKA_PATH}"><span aria-hidden="true">📍</span>大阪市の地図を開く</a>
               <a class="cta-secondary" href="${GUIDE_PATH}">申込み・保活ガイド</a>

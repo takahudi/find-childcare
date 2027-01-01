@@ -49,7 +49,17 @@ describe('このサイトについてページ', () => {
     expect(body).toContain('非公式');
     expect(body).toContain('https://github.com/takahudi/find-childcare');
     expect(body).toContain('https://github.com/takahudi/find-childcare/issues');
+    expect(body).toContain('大阪市のマップ画面や区ページ・施設ページの上部とフッター');
+    expect(body).toContain('大阪市域の緯度経度範囲');
+    expect(body).toContain('ジオコーディング結果と施設座標を照合');
+    expect(body).not.toContain('施設IDの変動');
+    expect(body).not.toContain('対象区の領域内');
+    expect(body).toContain('通常利用（ブラウザ上）');
     expect(body).toContain('localStorage');
+    expect(body).toContain('共有URLの利用時');
+    expect(body).toContain('?list=...');
+    expect(body).toContain('AIエージェント連携（MCP）利用時');
+    expect(body).toContain('OSRMまたはGoogle Maps Routes API');
     expect(body).toContain('国土地理院');
     expect(body).toContain('href="/"');
     expect(body).toContain('href="/osaka/"');

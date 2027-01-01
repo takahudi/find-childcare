@@ -48,7 +48,14 @@ export function Sources({ data, summary: { wardNames, asOfLabels } }: { data: Da
           <a href="https://msearch.gsi.go.jp/address-search/AddressSearch" target="_blank" rel="noreferrer">
             国土地理院 住所検索API
           </a>
-          ／ 地図：国土地理院 地理院タイル（淡色地図）
+          ／ 地図：
+          <a href="https://protomaps.com" target="_blank" rel="noreferrer">
+            Protomaps Basemap
+          </a>
+          {' / '}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+            OpenStreetMap contributors
+          </a>
         </li>
       </ul>
     </footer>

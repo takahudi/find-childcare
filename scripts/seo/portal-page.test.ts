@@ -3,8 +3,8 @@ import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 import { DatasetSchema } from '../../src/schema.ts';
 import { ogImageMeta } from './og-image.ts';
-import { portalPageMeta, renderPortalPageBody, renderPortalPageHead } from './portal-page.ts';
-import { escapeHtml, hasVacancy } from './site.ts';
+import { PORTAL_LASTMOD, portalPageMeta, renderPortalPageBody, renderPortalPageHead } from './portal-page.ts';
+import { commonVacancyLabel, escapeHtml, hasVacancy } from './site.ts';
 
 const data = v.parse(DatasetSchema, JSON.parse(readFileSync('src/data/facilities.json', 'utf8')));
 const ogImage = ogImageMeta(data);
@@ -42,7 +42,11 @@ describe('ポータルページ', () => {
 
   it('大阪市の統計値と各主要ページ・全24区ページへのリンクを出力する', () => {
     const openCount = data.facilities.filter(hasVacancy).length.toLocaleString('ja-JP');
+    const vacancyLabel = commonVacancyLabel(data.wards);
+    expect(PORTAL_LASTMOD).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(body).toContain('<h1 id="portal-heading">保育園 空き状況マップ</h1>');
+    expect(body).toContain(`<li class="chip chip-strong">認可保育施設<span>${vacancyLabel}</span></li>`);
+    expect(body).toContain('企業主導型保育事業所（地域枠）は区ごとに公表時点が異なる場合があります。');
     expect(body).toContain(`${data.facilities.length.toLocaleString('ja-JP')}施設`);
     expect(body).toContain(`空きあり ${openCount}施設`);
     expect(body).toContain('href="/osaka/"');
@@ -54,5 +58,23 @@ describe('ポータルページ', () => {
       expect(body).toContain(`<a href="/osaka/${ward.id}/">${ward.name}</a>`);
     }
     expect(head + body).not.toContain('<!-- seo:');
+  });
+
+  it('入所日の期限切れ警告を隠した状態で出力し、区ごとに入所日が異なれば最も早い区を対象にする', () => {
+    const earliest = data.wards
+      .map((w) => w.admissionDate)
+      .sort()
+      .at(0);
+    expect(body).toContain(
+      `<p class="expiry" role="note" data-admission-date="${earliest}" hidden>空き情報（企業主導型を除く）は${data.wards[0].vacancyFor}のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。</p>`,
+    );
+
+    const mixed = {
+      ...data,
+      wards: data.wards.map((w) => (w.id === 'kita' ? { ...w, admissionDate: '2026-12-01', vacancyFor: '12月1日入所用' } : w)),
+    };
+    expect(renderPortalPageBody(mixed)).toContain(
+      '<p class="expiry" role="note" data-admission-date="2026-12-01" hidden>北区の空き情報（企業主導型を除く）は12月1日入所用のもので、入所日を過ぎています。最新の空き状況は各区役所に確認してください。</p>',
+    );
   });
 });

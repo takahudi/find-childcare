@@ -11,6 +11,7 @@ import {
 import { ABOUT_LASTMOD } from './about-page.ts';
 import { AI_GUIDE_LASTMOD } from './ai-page.ts';
 import { GUIDE_LASTMOD } from './guide-content.ts';
+import { PORTAL_LASTMOD } from './portal-page.ts';
 import { FACILITY_INDEX_POLICY, SITE_ORIGIN, escapeHtml, isFacilityIndexable, type FacilityIndexPolicy } from './site.ts';
 
 interface SitemapEntry {
@@ -25,7 +26,7 @@ export function sitemapEntries(data: Dataset, policy: FacilityIndexPolicy = FACI
   const snapshotByWard = new Map(data.wards.map((w) => [w.id, w.snapshot]));
   const latestSnapshot = latest(data.wards.map((w) => w.snapshot));
   return [
-    { path: SITE_ROOT_PATH, lastmod: latestSnapshot },
+    { path: SITE_ROOT_PATH, lastmod: latest([PORTAL_LASTMOD, latestSnapshot]) },
     { path: ABOUT_PATH, lastmod: ABOUT_LASTMOD },
     { path: AI_GUIDE_PATH, lastmod: AI_GUIDE_LASTMOD },
     { path: OSAKA_PATH, lastmod: latestSnapshot },
