@@ -1,9 +1,9 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/19-hannnan.pdf": {
-      "sha256": "779d70605253cc2618568851d0a46c0b519f182f28cb6815e8b0902dda26aa6a",
-      "size": 143829
+      "sha256": "53e43823ba23c97b7aa8fadd5444aec549330f0811491144515692957c3c5d74",
+      "size": 144395
     },
     "facility-pdfs/h19-1-asahi.pdf": {
       "sha256": "6bb73570a46893f7610acf26c6f9a69973c5a4853556cd5e828837cf9ee0eae5",
@@ -206,8 +206,8 @@
       "size": 67937
     },
     "kigyo_page.html": {
-      "sha256": "1fa59d7a4c74bf140b06ada36fbe93e483ea9cddb5db67e6a255d3b96d195e25",
-      "size": 36512
+      "sha256": "1f70e72be6d06b718fd4c03ae1db4cb9d187f1554685eeebf51c86a3c2259749",
+      "size": 36510
     },
     "list.pdf": {
       "sha256": "b2bb29d57fe68c5e29cb6de31d239ac2e27bb360960851a799c6a3fe92f77b42",
@@ -218,8 +218,8 @@
       "size": 14180
     },
     "vacancy_page.html": {
-      "sha256": "b7f89d2033e25ab9311e42f2b17b0834b9561407bc885ad1ca8a32d2c01d9136",
-      "size": 56850
+      "sha256": "96cb6bff7f4991714db00cdc2f69f5661c02281a305d27f01190cd6e6942e904",
+      "size": 56849
     }
   }
 }

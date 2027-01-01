@@ -49,7 +49,10 @@ test('トップ（ポータル）ページは JavaScript なしで主要リン�
 
 test('トップ（ポータル）ページはライト・ダークの両方でアクセシビリティ違反がなく大阪市アプリへ進める', async ({ page }) => {
   const cspViolations = collectCspViolations(page);
-  await page.clock.install({ time: new Date('2026-12-31T23:59:00+09:00') });
+  const admissionDates = data.wards.map((w) => w.admissionDate).sort();
+  const beforeAdmission = Date.parse(`${admissionDates[0]}T00:00:00+09:00`) - 60_000;
+  const atAdmission = Date.parse(`${admissionDates.at(-1)}T00:00:00+09:00`);
+  await page.clock.install({ time: beforeAdmission });
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   await expect(page).toHaveTitle(/^保育園 空き状況マップ｜/);
@@ -58,7 +61,7 @@ test('トップ（ポータル）ページはライト・ダークの両方で�
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expectAccessible(page);
 
-  await page.clock.setFixedTime(new Date('2027-01-01T00:00:00+09:00'));
+  await page.clock.setFixedTime(atAdmission);
   await page.goto('/');
   await expect(page.locator('.expiry')).toBeVisible();
   await expectAccessible(page);

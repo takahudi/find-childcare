@@ -7,7 +7,7 @@ import type { KigyoDetail } from '../data-schema.ts';
 import type { Reporter, TableCell } from './types.ts';
 import { SRC } from './inputs.ts';
 import type { WardInputs } from './inputs.ts';
-import { addressKey, comparableAddressKey, normName, stripNoteRef, parseShared, vacancy } from './text.ts';
+import { addressKey, comparableAddressKey, normName, stripNoteRef, parseShared, parseSharedFootnotes, vacancy } from './text.ts';
 import { decode, tableRows, isHeaderRow } from './html.ts';
 import { xlsxTable } from './xlsx.ts';
 import { pdfTableRows } from './pdf.ts';
@@ -106,6 +106,13 @@ export async function buildKigyo(ward: WardConfig, input: WardInputs, report: Re
     headers = (tableRows(table).find(isHeaderRow) ?? []).map((c) => c.text);
     kigyoRows = tableRows(table);
   }
+  // ページ本文にある「※は0～2歳で合計1名」（福島区）などの脚注共有枠
+  const sharedFootnotes = parseSharedFootnotes(
+    kigyoHtml
+      .split(/<\/?(?:p|li|div|tr|br)\b[^>]*>/gi)
+      .map(decode)
+      .join('\n'),
+  );
   const operatorCol = headers.indexOf('設置者');
   // 表の先頭に全列を結合した表題の行がある区（住吉区）もあるので、1セルだけの行は除く
   const rows = kigyoRows.filter((cells) => cells.length > 1 && !isHeaderRow(cells));
@@ -185,8 +192,14 @@ export async function buildKigyo(ward: WardConfig, input: WardInputs, report: Re
     const pendingAges: number[] = [];
     for (const c of ageCells) {
       const ages = Array.from({ length: c.span }, (_, k) => vacancies.length + k);
-      // 結合せずに各年齢のセルへ「1～2歳児で合計4人」と書く区もある（西区）
-      const shared = parseShared(c.text);
+      const cellText = c.text.normalize('NFKC').trim();
+      // 結合せずに各年齢のセルへ「1～2歳児で合計4人」と書く区（西区）や、「※」で脚注の共有枠を指す区（福島区）がある
+      const footnoteMarker = /^※\d*$/.test(cellText) ? cellText : null;
+      const shared = footnoteMarker ? (sharedFootnotes.get(footnoteMarker) ?? null) : parseShared(c.text);
+      if (footnoteMarker && !shared)
+        throw new Error(`${ward.name}: 企業主導型の空きセルの注記「${footnoteMarker}」を共有枠として解釈できない: ${name}`);
+      if (footnoteMarker && shared && !ages.every((age) => shared.ages.includes(age)))
+        throw new Error(`${ward.name}: 企業主導型の注記「${footnoteMarker}」の対象年齢がセル位置と一致しない: ${name}`);
       // 凡例が「空欄は空きなし」の区（東淀川区）は、空欄を0とする（受入れのないクラスは「×」）
       const v = c.text === '調整中' ? null : shared ? shared.count : vacancy(ward.blankIsZero && c.text === '' ? '0' : c.text);
       if (c.text === '調整中') pendingAges.push(...ages);

@@ -1,21 +1,21 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/10-hirota.pdf": {
       "sha256": "e1a5d19612897d9201adfbe500c41f696be3795887f0fa7aaefe03367e827b2e",
       "size": 986827
     },
     "facility-pdfs/10-naniwadai1.pdf": {
-      "sha256": "e2632fcb2cd5959cd8b98b7dbed6dcaff046e7d190e4df3227956511b41140a3",
-      "size": 143135
+      "sha256": "590cd52d7316a9a503312db3e0a50a04ebe63a149d254195903f34209acac320",
+      "size": 143771
     },
     "facility-pdfs/10-naniwadai5.pdf": {
-      "sha256": "077114a0c71729fea59109a606b8de52f3a71fef3beb6b53d1ef0d8c0558c420",
-      "size": 143842
+      "sha256": "2c623ea4d756cedf394f71cdb3cc5d2d61a6de34eb1587f2e35f89d50b8193ca",
+      "size": 144479
     },
     "facility-pdfs/10-odamati.pdf": {
-      "sha256": "e1f8095aa2628af106e89b6641e438d74a6bc9ae6bcdb5dfb124cc7d7306113d",
-      "size": 144402
+      "sha256": "ffd8a3a85fbb95b42ec398147a16144f719dc41b3c7662cba57421139b841325",
+      "size": 145055
     },
     "facility-pdfs/h10-10-sukusukuebisuhonmati.pdf": {
       "sha256": "34df4e658d9b05dc6188b9dee2c2cfcdd8472783b8b8724945c3fa6bf90e069e",
@@ -78,23 +78,15 @@
       "size": 963770
     },
     "homepage-sources/1.html": {
-      "sha256": "a09c0c709b3d5d6264331c80721fc71ce9d51202d2e9bb454e19e0535d06f876",
-      "size": 62881
-    },
-    "homepage-sources/2.html": {
       "sha256": "1f3bff6622037bcf8b90d724bd5907a26af405ad5e4516d04f29377da1024891",
       "size": 48019
     },
-    "homepage-sources/3.html": {
+    "homepage-sources/2.html": {
       "sha256": "1e9e726784f885af1cfcf644f3f95e9f8afc7381356f2445c1f1cbe928697e7b",
       "size": 56245
     },
-    "homepage-sources/4.html": {
-      "sha256": "fb2d6af2974779b168a4eb65b84aa73001829b6ddbfee228c1b0884f3d5ae88d",
-      "size": 38478
-    },
-    "homepage-sources/5.html": {
-      "sha256": "8e6fba88eee9bbfc214c015f0084c9f97678b7cd8145d77c4cae03341370ab8e",
+    "homepage-sources/3.html": {
+      "sha256": "5f3e1b69ec99b61009117d9d9af0467c3ae16b7fe392c367095244366d68f2d6",
       "size": 66687
     },
     "kigyo_info_page.html": {
@@ -102,8 +94,8 @@
       "size": 58374
     },
     "kigyo_page.html": {
-      "sha256": "1051e7d3b742bd991c83e9ad789f2aa567dc9b20401fb033805a95644f31ca1b",
-      "size": 37220
+      "sha256": "f9c79cefb0f7312cfb05522b90cdb6ab576073077aca4cdaf0fdd1692b54431e",
+      "size": 37216
     },
     "list.pdf": {
       "sha256": "1e2c14f4a1708153e7c7464762c75be4b3a4dab15c2a6206d9e7fa1b74c993e5",
@@ -114,12 +106,12 @@
       "size": 12097
     },
     "vacancy.pdf": {
-      "sha256": "cea3209b7e2b30c1ea2db6f69c7d2fcc52b3bec5a8cf8b00ff8b723dd8c5615b",
-      "size": 431189
+      "sha256": "8a2c8b89dde132a5e184c708917387d9730ef658ea9a6b2f7ec3fdd88b7fb004",
+      "size": 431225
     },
     "vacancy_page.html": {
-      "sha256": "341c9cc6a284716305ea311454d974d99682d30f4ef4ba679ddede6415db765c",
-      "size": 36248
+      "sha256": "18daa71e7d73542f0a18d2c02e7ddb16e552460ae6e05a9e8a8f108b2deae9e0",
+      "size": 36245
     }
   }
 }

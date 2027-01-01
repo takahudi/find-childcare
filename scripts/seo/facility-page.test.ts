@@ -179,17 +179,21 @@ describe('施設ページ', () => {
         { month: '2026-12', vacancies: [1, 0, 0, 1, null, 0], sharedVacancy: null },
       ],
     });
+    const [year, month] = kita.admissionDate.split('-').map(Number);
+    const currentMonth = `${year}年${month}月`;
     const body = renderFacilityPageBody(datasetWith([f]), f, kita);
     expect(body).toContain('<li class="chip chip-increased">前月比 +2</li>');
     expect(body).toContain('<h3 id="history-heading">空き人数の推移</h3>');
-    const months = ['2026年11月', '2026年12月', '2027年1月'].map((m) =>
+    const months = ['2026年11月', '2026年12月', currentMonth].map((m) =>
       body.indexOf(`<th scope="row" class="history-month">${m}</th>`),
     );
     expect(months.every((i) => i > 0)).toBe(true);
     expect(months).toEqual([...months].sort((a, b) => a - b));
     const current = body.slice(body.indexOf('<tr class="history-current">'));
     expect(current).toMatch(
-      /^<tr class="history-current"><th scope="row" class="history-month">2027年1月<\/th><td>0<\/td><td colspan="2" class="history-open">1<span class="history-shared"/,
+      new RegExp(
+        `^<tr class="history-current"><th scope="row" class="history-month">${currentMonth}</th><td>0</td><td colspan="2" class="history-open">1<span class="history-shared"`,
+      ),
     );
     expect(current).toContain('<td class="history-total">4</td></tr>');
     expect(body).toContain('<td class="history-na"><span aria-hidden="true">—</span>');

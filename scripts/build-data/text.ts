@@ -23,7 +23,7 @@ export function addressKey(address: string, wardName: string) {
     .replace(/靭/g, '靱')
     .replace(/[一二三四五六七八九](?=丁目)/g, (n) => String('一二三四五六七八九'.indexOf(n) + 1))
     .replace(/(\d)(?:丁目|番地?)(?=\d)/g, '$1-')
-    .replace(/[－ー―]/g, '-')
+    .replace(/[‐‑－ー―]/g, '-')
     .match(/^\D+\d+(?:-\d+)*/)?.[0];
 }
 /**
@@ -58,17 +58,31 @@ export const vacancy = (v: CellValue): number | null => {
   return n;
 };
 
-/** 「1～2歳児で合計4人」「３歳～5歳で２名」のように複数の年齢で共有する空きの表記 */
+/** 「1～2歳児で合計4人」「３歳～5歳で２名」「1から2歳で合計1名」のように複数の年齢で共有する空きの表記 */
 export const parseShared = (v: CellValue): Facility['sharedVacancy'] => {
   const m = String(v ?? '')
     .normalize('NFKC')
     // 西区の表は「1 ~ 2 歳 児 で 合 計 3 人」のように1文字ずつ空白を挟むことがある
     .replace(/\s+/g, '')
-    .match(/^(\d)歳?児?[～~〜-](\d)歳児?で(?:合計)?(\d+)[人名]$/);
+    .match(/^(\d)歳?児?(?:[～~〜-]|から)(\d)歳児?で(?:合計)?(\d+)[人名]$/);
   if (!m) return null;
   const [from, to, count] = m.slice(1).map(Number);
   return { ages: Array.from({ length: to - from + 1 }, (_, k) => from + k), count };
 };
+
+/** ページ本文にある「※は0～2歳で合計1名」のような共有枠の脚注を記号ごとに抽出する */
+export function parseSharedFootnotes(text: string): Map<string, NonNullable<Facility['sharedVacancy']>> {
+  const result = new Map<string, NonNullable<Facility['sharedVacancy']>>();
+  for (const line of text.normalize('NFKC').split(/\r?\n/)) {
+    const m = line
+      .trim()
+      .match(/^(※\d*)\s*(?:は|[:：])?\s*(\d\s*歳?児?\s*(?:[～~〜-]|から)\s*\d\s*歳児?\s*で\s*(?:合計)?\s*\d+\s*[人名])$/);
+    if (!m) continue;
+    const shared = parseShared(m[2]);
+    if (shared) result.set(m[1], shared);
+  }
+  return result;
+}
 
 /** 区の表の施設名に付く「（注1）」などの注記参照や「【認定こども園】」（福島区）を外す */
 export const stripNoteRef = (s: string) => s.replace(/[（(]注\d*[)）]/g, '').replace(/【[^】]*】/g, '');

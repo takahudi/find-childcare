@@ -84,8 +84,7 @@
     "saturday": "07:30〜19:30",
     "services": [
       "延長保育",
-      "障がい児保育",
-      "地域子育て支援事業"
+      "障がい児保育"
     ],
     "url": null,
     "approvedOn": "1972年11月1日"
@@ -130,8 +129,7 @@
     "services": [
       "延長保育",
       "一時預かり",
-      "障がい児保育",
-      "地域子育て支援事業"
+      "障がい児保育"
     ],
     "url": null,
     "approvedOn": "1966年6月1日"
@@ -378,27 +376,6 @@
     ],
     "url": "https://www.awaji-k.ed.jp",
     "approvedOn": "2016年4月1日"
-  },
-  "h13-20-asuka.pdf": {
-    "kana": "あすかほいくえん",
-    "capacity": {
-      "total": 87,
-      "byAge": [
-        6,
-        15,
-        15,
-        17,
-        17,
-        17
-      ]
-    },
-    "weekday": "07:30〜18:30",
-    "saturday": "07:30〜18:30",
-    "services": [
-      "障がい児保育"
-    ],
-    "url": null,
-    "approvedOn": "2017年4月1日"
   },
   "h13-22-mothershipskamishinjo.pdf": {
     "kana": "まざーしっぷかみしんじょうほいくえん",

@@ -1,13 +1,13 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/14-higashinakamoto.pdf": {
       "sha256": "f5189a9280ac0d36975b6280a595ae374566b5e0a2d91714bab0bfe324bcb525",
       "size": 973368
     },
     "facility-pdfs/14-higasiobase.pdf": {
-      "sha256": "77de5b162c7930c8b7c3737c49a84145e281d4c5dc67400ec4015bf03f635c68",
-      "size": 143075
+      "sha256": "0bb7d192c9558993a53280b1def38306394c1541b4429aed10e455b8894d35ee",
+      "size": 143694
     },
     "facility-pdfs/14-taisei.pdf": {
       "sha256": "0dc15f0269a4808e7724e1a1ac7cb2cf0c5a7bbbf476ac958571e27f7f82c7a7",
@@ -54,8 +54,8 @@
       "size": 1290570
     },
     "facility-pdfs/k14-2-akenomoritamatu.pdf": {
-      "sha256": "55c83f331f80aa30f5f1a53a5b492baab2c1726d520b1f231c3a1d6d08388f6a",
-      "size": 1277754
+      "sha256": "5fe96c5bbead38b34561c8e243f43f8dae2aa49bca5db677e6e41c1490dc2340",
+      "size": 1279684
     },
     "facility-pdfs/t14-2-higashimnakamotomirai.pdf": {
       "sha256": "a2e6e7eadebb881185c801892ed78743b5c81ba36c6f64348967e59e8cdaf903",
@@ -102,8 +102,8 @@
       "size": 474998
     },
     "kigyo_page.html": {
-      "sha256": "65bfa7dbee6df4df6897f4fb606f454a65ed3852f77523ba4cdf470cbefe94b8",
-      "size": 34750
+      "sha256": "d44825dc5173d98c9ed2e907ae9709c08441de879ab3483fb3dd624ac7a3f6c2",
+      "size": 34745
     },
     "list.pdf": {
       "sha256": "57ec8de72dfaf9c231b2fe93a6b7df7051f663a0e5ac74e35849818bdd7945a6",
@@ -114,12 +114,12 @@
       "size": 12308
     },
     "vacancy.xlsx": {
-      "sha256": "5ae1252ab351f1691197b0df8ee6692116feee6a9a94ecd5c1e4d168e1e88ed9",
-      "size": 12539
+      "sha256": "ca6e44f49efd8a259dc8938124e27e9cfa4306c4bd9c0bb7802bb8afbe987d6f",
+      "size": 12527
     },
     "vacancy_page.html": {
-      "sha256": "10822871d1ceec12377ab4d2dc4095f6eff1590a8c6d46580d69aaf3bdc57c6d",
-      "size": 37337
+      "sha256": "527078b88a4589ec9e1488799666e9e2aafd47cad9473f4ed6a99622ce60c258",
+      "size": 37330
     }
   }
 }

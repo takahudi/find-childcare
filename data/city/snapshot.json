@@ -1,13 +1,13 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "ninkagai_detail.pdf": {
-      "sha256": "951254d45b31d38d6f8ab4c94c1ceaec0d03ad260e23a9a4a8622fec4306c177",
-      "size": 1042157
+      "sha256": "c3840b6858cf69118a7bf1b80032492f74f1b99a969d1da6a37b0ab649c078e7",
+      "size": 1045821
     },
     "sukusukudata.csv": {
-      "sha256": "ae334dbb2e1524b51861a27cb31ce580764fe4d414a8a7c3abd91e1c542fd6f3",
-      "size": 245751
+      "sha256": "04e321902fd8600374e2c7d2480ecc07924f9097e46e933e8fdf1a59a153f73b",
+      "size": 244689
     }
   }
 }

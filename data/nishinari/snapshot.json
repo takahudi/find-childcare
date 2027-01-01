@@ -1,25 +1,25 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/24-kitatumori.pdf": {
       "sha256": "7509da0e838541f0d6502d2f2d8568a22dff84a4a68f2751361ec8a7943c3c7e",
       "size": 975227
     },
     "facility-pdfs/24-matunomiya.pdf": {
-      "sha256": "1acdf3e0c216bf6e45e6c96637f0a04d30d303736a26a3a6285ce9ac9a61d867",
-      "size": 143880
+      "sha256": "05be6d2eb3aef08340292e298afc0d7965fd2d7c9fc082066d24b4ff3307daa5",
+      "size": 144373
     },
     "facility-pdfs/24-minamitumori.pdf": {
-      "sha256": "08841b8915cf027fdeaf720ba8931556899ba26e1a6326433a7892ef01a582c4",
-      "size": 143345
+      "sha256": "68cc49001569cc875431147e36709d7f91870df6aeccdf4bdb9932aefe4ca6c0",
+      "size": 143985
     },
     "facility-pdfs/24-sanno.pdf": {
       "sha256": "cbe703b696f45907ec9b2fc7d6d9bc50d403a7e438af162be4a09e481aff71bd",
       "size": 989818
     },
     "facility-pdfs/24-sennbon.pdf": {
-      "sha256": "da8e70d42fcd6a17c82727431be390302b24bf57bd016801cfcf5aac8c59776a",
-      "size": 143904
+      "sha256": "45897485e1b8e15834e7ff5a756cf97a23e795ee849102667788334334e4d31e",
+      "size": 144542
     },
     "facility-pdfs/24-tenngatyaya.pdf": {
       "sha256": "bfe540410f887e46b74d8989c117b1313dd36e42025167c17b02922721d702cb",
@@ -70,8 +70,8 @@
       "size": 969604
     },
     "kigyo_page.html": {
-      "sha256": "d036d0fd1301dc327b74bfd9b73510417f6ef4ac6a837ebf5ae2cf6ffe7f27b4",
-      "size": 28676
+      "sha256": "a8f8f18a4d3ba51c99248f60b9b4c6fe100b15371a0ecf6494f5b68489f74b7c",
+      "size": 28674
     },
     "list.pdf": {
       "sha256": "9d53801a43b520fcc33ee700143590493111af4567e0400f051fa71bb44aaf24",
@@ -82,8 +82,8 @@
       "size": 11853
     },
     "vacancy_page.html": {
-      "sha256": "1ec4ae1c7f99ea7e7169d57247243883add227bdfad0b5dad78bdeb29f2c7426",
-      "size": 30374
+      "sha256": "1f1fbaff29b00ce0f8ccb2de26081cfeee035607f81cc481db2d0c216af5c517",
+      "size": 30373
     }
   }
 }

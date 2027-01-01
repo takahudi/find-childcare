@@ -1,17 +1,17 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/03-ebie.pdf": {
-      "sha256": "20a63a7b0d39591d5d5cc3c7697dcdddf96586cc7dbc9f54af507939d7134f18",
-      "size": 143462
+      "sha256": "9c047bef99acc99c8abae0c1385c89344488ca602597abe01ed80993fcfac0bc",
+      "size": 144085
     },
     "facility-pdfs/03-noda.pdf": {
-      "sha256": "57ed35fd7917f086858367966f751b33b28cd97bae156ec1013daa1f44d57d2a",
-      "size": 143187
+      "sha256": "b29fa36b5f0e56473a099092e125817c8e8827c66e8aa13e50cf701a513a4204",
+      "size": 143826
     },
     "facility-pdfs/03-nukieda.pdf": {
-      "sha256": "274c34cb5ac47e50418f38f3f52b5c1c2267f51c0fd9544b99d52bfac16992e4",
-      "size": 253245
+      "sha256": "de3dfb0555f0b79e9a2313dbe9ab9f5c8c9afbf2e7205f6f4ffb90accf3194c5",
+      "size": 173854
     },
     "facility-pdfs/3-yoshino.pdf": {
       "sha256": "842bd57a82215bdaebe16599c605de9b994abca6354566794b560385580c5ad9",
@@ -166,8 +166,8 @@
       "size": 1060586
     },
     "kigyo_page.html": {
-      "sha256": "726c7f278440188c9f4ede718754c05c6c1d8b5b15a0dceb908517589b958a8f",
-      "size": 31325
+      "sha256": "42be47f875fad51329f6c6e3b9d5dbd18fa6f81246f4e0eff03956a965d48e16",
+      "size": 31356
     },
     "list.pdf": {
       "sha256": "dff660ffcbdaf12c48e7fe5e39779ca859d816917617851f179938290aca3ea4",
@@ -178,8 +178,8 @@
       "size": 13608
     },
     "vacancy_page.html": {
-      "sha256": "9d7eec935131f76e5b1d838d6fb2ed1710e55abc90d0d2fff7a42118376efe63",
-      "size": 40164
+      "sha256": "13b377fcccc59bcf3b81879f6ade1ef58732028ae10e582e89ab01317c15c3d0",
+      "size": 40160
     }
   }
 }

@@ -1,13 +1,13 @@
 {
-  "fetchedOn": "2026-12-04",
+  "fetchedOn": "2027-01-01",
   "files": {
     "facility-pdfs/05-minamiooe.pdf": {
-      "sha256": "66316fc887cf1be1af897d2354297bbdc9d62c71f60659981a7e595c146c2294",
-      "size": 143767
+      "sha256": "e4201cc2ce9bc7eb904c1f42a9fa990d9f0de25b4190de33babf0877c0f33d55",
+      "size": 144409
     },
     "facility-pdfs/05-tamatukuri.pdf": {
-      "sha256": "0598b7667ce5536a702a277a029004a944a62d9a45a1e7f956a2b190d7228ba6",
-      "size": 236194
+      "sha256": "f64b14a9f1a7e8745a3a2de603737b59cc8b1ce05572bade44a97f7c0e21651d",
+      "size": 92403
     },
     "facility-pdfs/h5-1-ayumi.pdf": {
       "sha256": "b5a0260d5ccf5adcf63d4230ef8de5b64d885ccedfbba93e82afbc75d8b6dce4",
@@ -52,10 +52,6 @@
     "facility-pdfs/h5-22-bioskidsnipponbashi.pdf": {
       "sha256": "7c70f0f837ab0021c29477b33f3557956d2222291f4a61c97a59b6c6edc0c5e6",
       "size": 993057
-    },
-    "facility-pdfs/h5-23-naniwanomiya.pdf": {
-      "sha256": "795e3a4c50352af9259f0414369ebc47652414b1ec6ead569ec8704286f94893",
-      "size": 998662
     },
     "facility-pdfs/h5-24-ohisamanakaooe.pdf": {
       "sha256": "0e8792e031091618ccd679599eed03b17a169d8fee5dbbe24f73c58f6b96b44f",
@@ -354,24 +350,24 @@
       "size": 533636
     },
     "kigyo_page.html": {
-      "sha256": "4075b05bde60dbd337b1015c76ca944c12f06ac1fcdee42c9f72133a47683908",
-      "size": 38096
+      "sha256": "990d1bb4f9784a10c456ed51e0240cac660a844ed24cae9330bcae422e340de0",
+      "size": 38093
     },
     "list.pdf": {
-      "sha256": "d0f4994a4b21646b81f26b3d688b35c5f21e26422e93de97a75028496899a0af",
-      "size": 663620
+      "sha256": "62909dcc05ecab58c93ba21c115831d09a314166f78db9f33739662906d5c61c",
+      "size": 663613
     },
     "list.xlsx": {
-      "sha256": "84683f60ae6750c66df4fff2f481a8662fbb8324f40b47b2d04c801de9e4cf6a",
-      "size": 14795
+      "sha256": "7b3e74a60b3073213761ab2f9450eeb5630b9d176897c5f504d32a2f1f7aa12b",
+      "size": 14783
     },
     "vacancy.pdf": {
-      "sha256": "b93e9ee3333a82efa66f860be781def991524ddff4f7f6dc8cf422280304b1aa",
-      "size": 156506
+      "sha256": "531a7f01014e884c19aab7cdccccb7c6c8016e528d5409e3ea7e0c0b6ab42e1a",
+      "size": 156379
     },
     "vacancy_page.html": {
-      "sha256": "a6539395be5352c1d26f952cc584956e9a75012745e26c33646bc9348fb19989",
-      "size": 41702
+      "sha256": "443b0e9a44696f39ae82d46a2a9dd32489034c32aeda0c05f394c8a7286c0155",
+      "size": 41696
     }
   }
 }
