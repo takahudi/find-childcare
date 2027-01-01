@@ -48,10 +48,11 @@ for (const id of ['higashiyodogawa-133106', 'kita-13311', 'nishi-kigyo-01']) {
       await testInfo.attach('drawn-and-hit-centres', { body: JSON.stringify(samples), contentType: 'application/json' });
       for (const pin of samples) expect(Math.hypot(pin.dx, pin.dy), pin.id).toBeLessThanOrEqual(0.5);
       const pin = samples[0];
-      const color = await pixelAt(page, pin.x + 7, pin.y);
+      // 2桁の数字（例: "10"）は左右 ±8px まで広がるため、文字（±5px）と枠線（13px）の間の塗りつぶし領域を測る
+      const color = await pixelAt(page, pin.x, pin.y - 9);
       const fill = await cssColor(page, pin.vacancy > 0 ? '--open' : '--full-bg');
       expect(color.every((c, i) => Math.abs(c - fill[i]) < 20)).toBe(true);
-      await page.mouse.click(pin.x + 7, pin.y);
+      await page.mouse.click(pin.x, pin.y - 9);
       await expect(page.locator('article[aria-current="true"]')).toHaveAttribute('data-facility-id', pin.id);
       await expectSelectedPinCount(page, 1);
     });
