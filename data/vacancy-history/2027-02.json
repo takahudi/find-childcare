@@ -195,7 +195,7 @@
     "fukushima-kigyo-01": {"vacancies":[0,0,1,null,null,null],"sharedVacancy":null},
     "fukushima-kigyo-02": {"vacancies":[0,0,0,null,null,null],"sharedVacancy":null},
     "fukushima-kigyo-03": {"vacancies":[0,0,0,null,null,null],"sharedVacancy":null},
-    "fukushima-kigyo-04": {"vacancies":[null,null,null,null,null,null],"sharedVacancy":null},
+    "fukushima-kigyo-04": {"vacancies":[1,1,1,null,null,null],"sharedVacancy":{"ages":[0,1,2],"count":1}},
     "fukushima-kigyo-05": {"vacancies":[0,0,0,null,null,null],"sharedVacancy":null},
     "higashinari-142301": {"vacancies":[0,0,0,0,0,0],"sharedVacancy":null},
     "higashinari-142302": {"vacancies":[0,0,0,0,0,0],"sharedVacancy":null},

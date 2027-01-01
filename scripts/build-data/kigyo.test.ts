@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { KigyoDetail } from '../data-schema.ts';
 import { matchKigyo } from './kigyo.ts';
-import { comparableAddressKey, parseShared } from './text.ts';
+import { comparableAddressKey, parseShared, parseSharedFootnotes } from './text.ts';
 
 const detail = (name: string, address: string, phone: string | null): KigyoDetail => ({
   wardTag: '(06西区)',
@@ -90,5 +90,12 @@ describe('複数年齢の共有枠（parseShared）', () => {
     expect(parseShared('1～2歳児で合計4人')).toEqual({ ages: [1, 2], count: 4 });
     expect(parseShared('３歳～5歳で２名')).toEqual({ ages: [3, 4, 5], count: 2 });
     expect(parseShared('1から2歳で合計1名')).toEqual({ ages: [1, 2], count: 1 });
+  });
+
+  it('脚注形式の共有枠を記号ごとに抽出する', () => {
+    const notes = parseSharedFootnotes('空き状況\n※は0～2歳で合計1名\n※1：1から2歳で合計2人\n※その他の注意書き');
+    expect(notes.get('※')).toEqual({ ages: [0, 1, 2], count: 1 });
+    expect(notes.get('※1')).toEqual({ ages: [1, 2], count: 2 });
+    expect(notes.size).toBe(2);
   });
 });

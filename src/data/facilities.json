@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:13:00.733Z",
+  "generatedAt": "2027-01-01T13:14:10.323Z",
   "citySnapshot": "2027-01-01",
   "wards": [
     {
@@ -42940,14 +42940,21 @@
       "lat": 34.697002,
       "lng": 135.470428,
       "vacancies": [
-        null,
-        null,
-        null,
+        1,
+        1,
+        1,
         null,
         null,
         null
       ],
-      "sharedVacancy": null,
+      "sharedVacancy": {
+        "ages": [
+          0,
+          1,
+          2
+        ],
+        "count": 1
+      },
       "capacity": {
         "total": 12,
         "byAge": []
@@ -42961,7 +42968,7 @@
         "国の無償化対象"
       ],
       "approvedOn": null,
-      "note": "月極保育の対象は2歳まで。事業開始 平成31年4月1日。地図の位置は住所から推定しています。",
+      "note": "0・1・2歳クラスの空きはあわせて1人です（区の一覧で結合表記）。月極保育の対象は2歳まで。事業開始 平成31年4月1日。地図の位置は住所から推定しています。",
       "website": null,
       "websiteLabel": null,
       "infoPdfUrl": "https://www.city.osaka.lg.jp/kodomo/cmsfiles/contents/0000585/585842/21_sisetu_itiran_tiikiwaku_ari.pdf#page=27",

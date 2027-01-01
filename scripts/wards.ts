@@ -250,7 +250,7 @@ export const WARDS: WardConfig[] = [
     vacancyPage: `${ORIGIN}/asahi/page/0000324254.html`,
     vacancyFile: /\/(?:aki\d+|R\d+\.\d+)\.pdf$/,
     kigyoPage: `${ORIGIN}/asahi/page/0000436879.html`,
-    kigyoFile: /\/(?:kisyu|aki)?\d+\.pdf$/,
+    kigyoFile: /\/(?:(?:kisyu|aki)\d+|\d{4})\.pdf$/,
     // 区の資料（幼稚園・保育園(所)情報フェア https://www.city.osaka.lg.jp/asahi/page/0000509466.html の施設PDFは画像のみ、
     // 保育施設等一覧 https://www.city.osaka.lg.jp/asahi/page/0000680318.html ）には公式サイトの記載がない
     homepageSources: [],

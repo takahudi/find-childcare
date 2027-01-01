@@ -70,5 +70,19 @@ export const parseShared = (v: CellValue): Facility['sharedVacancy'] => {
   return { ages: Array.from({ length: to - from + 1 }, (_, k) => from + k), count };
 };
 
+/** ページ本文にある「※は0～2歳で合計1名」のような共有枠の脚注を記号ごとに抽出する */
+export function parseSharedFootnotes(text: string): Map<string, NonNullable<Facility['sharedVacancy']>> {
+  const result = new Map<string, NonNullable<Facility['sharedVacancy']>>();
+  for (const line of text.normalize('NFKC').split(/\r?\n/)) {
+    const m = line
+      .trim()
+      .match(/^(※\d*)\s*(?:は|[:：])?\s*(\d\s*歳?児?\s*(?:[～~〜-]|から)\s*\d\s*歳児?\s*で\s*(?:合計)?\s*\d+\s*[人名])$/);
+    if (!m) continue;
+    const shared = parseShared(m[2]);
+    if (shared) result.set(m[1], shared);
+  }
+  return result;
+}
+
 /** 区の表の施設名に付く「（注1）」などの注記参照や「【認定こども園】」（福島区）を外す */
 export const stripNoteRef = (s: string) => s.replace(/[（(]注\d*[)）]/g, '').replace(/【[^】]*】/g, '');
